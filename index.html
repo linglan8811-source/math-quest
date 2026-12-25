@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Quest</title>
+<meta name="description" content="Four interactive math courses with short lessons, worked examples and quizzes: algebra, counting and probability, geometry, and number theory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11131f);--ink:light-dark(#171a2e,#eef0fb);--mute:light-dark(#565b78,#adb2cf)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Lexend,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:clamp(32px,7vw,72px) 20px 40px}
+h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 .3em}
+main>p{max-width:36em;color:var(--mute);margin:0 0 2em;font-size:1.1rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+a{display:flex;flex-direction:column;height:100%;min-height:200px;padding:24px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;transition:transform .15s}
+a:hover{transform:translateY(-3px)}
+a:focus-visible{outline:4px solid #ffd43b;outline-offset:3px}
+h2{font-size:1.6rem;line-height:1.2;margin:0 0 .4em;font-weight:800}
+a p{margin:0 0 1.2em}
+a span{margin-top:auto;font-weight:600;color:#ffd43b}
+footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){a{transition:none}a:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Math Quest</h1>
+<p>Pick a course and follow the map. Every chapter has a short lesson, worked examples and a five-question quiz.</p>
+<ul>
+<li><a href="algebra/" style="--c:#2b44d9"><h2>Algebra</h2><p>From expressions and equations to quadratics, functions and sequences.</p><span>22 chapters, 110 questions</span></a></li>
+<li><a href="counting/" style="--c:#0b6b7c"><h2>Counting &amp; Probability</h2><p>Count without listing, then use it to work out your chances.</p><span>15 chapters, 75 questions</span></a></li>
+<li><a href="geometry/" style="--c:#6a35b5"><h2>Geometry</h2><p>Angles, triangles, circles and solids, with to-scale diagrams.</p><span>19 chapters, 95 questions</span></a></li>
+<li><a href="number-theory/" style="--c:#984305"><h2>Number Theory</h2><p>Primes, divisors, number bases and clock arithmetic.</p><span>15 chapters, 75 questions</span></a></li>
+</ul>
+</main>
+<footer>Your progress is saved in this browser.</footer>
+</body>
+</html>

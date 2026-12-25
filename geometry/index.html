@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Quest</title>
+<meta name="claude:search" content="An interactive geometry course that follows the 19 chapters of an Introduction to Geometry textbook. Students walk a quest map, read short lessons with to-scale diagrams and examples, drag a triangle, an inscribed angle, a power of a point line and a unit circle, then take 5-question quizzes with hints, cheers, second tries, stars and XP. A geometry study companion and practice quiz app for middle and high school math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170f26);--ink:light-dark(#22143a,#f1ebfb);--mute:light-dark(#62557a,#b8abcf);--co:light-dark(#6a35b5,#6531a8);--coi:#ffffff;--hi:#ffd43b;--soft:light-dark(#f1ebfb,#281a40);--line:light-dark(#ddd0f0,#43306a);--fg:light-dark(#6a35b5,#c4a5ff);--good:light-dark(#0b8a67,#3fd3a3);--bad:light-dark(#d63a2e,#ff7a6e);--badbg:light-dark(#fff0ee,#3a1a2a);--goodbg:light-dark(#e8f8f2,#103a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.blue{background:var(--co);color:var(--coi);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.pri{background:var(--hi);color:#141a3a}
+.pri:hover{filter:brightness(1.05)}
+.sec{background:transparent;color:inherit;border-color:currentColor}
+.ghost{background:var(--soft);color:var(--ink)}
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip b{color:var(--co)}
+:root[data-theme=dark] .chip b{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip b{color:var(--hi)}}
+header button{min-height:40px;padding:6px 14px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--hi);border-radius:99px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.blue .sec{color:#fff}
+#map{width:100%;height:auto;display:block}
+#map .node{cursor:pointer}
+#map .node:focus{outline:none}
+#map .node:focus circle.ring{stroke:var(--hi);stroke-width:4}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.steps3 div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps3 b{display:block;font-size:16px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* units */
+.unit{margin-top:34px}
+.unit:first-child{margin-top:0}
+.unit-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.unit-h span{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card:hover{border-color:var(--co)}
+.card .n{font-weight:800;color:var(--co);font-size:14px}
+:root[data-theme=dark] .card .n{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .n{color:var(--hi)}}
+.card h3{margin:2px 0 6px}
+.card .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.stars{letter-spacing:2px;color:var(--line);font-size:16px}
+.stars .on{color:#f5b400}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
+.tips h3{margin-bottom:4px}
+.tips p{color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+/* chapter */
+.ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
+.ch-top h1{margin:6px 0 10px}
+.ch-top .hook{font-size:18px;max-width:40em}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.15);color:#fff}
+.tabs button[aria-selected=true]{background:var(--hi);color:#141a3a}
+.secs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.secs span{background:rgba(255,255,255,.14);border-radius:8px;padding:3px 10px;font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.idea{background:var(--soft);border-radius:16px;padding:16px 18px}
+.idea h3{margin-bottom:6px}
+.idea{display:flex;flex-direction:column}
+.eg{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.egl{font-weight:800;font-size:14px;color:var(--co)}
+:root[data-theme=dark] .egl{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .egl{color:var(--hi)}}
+.eg p{margin:.3em 0}
+.egb{background:var(--bg);color:var(--ink);border-color:var(--line);min-height:40px;padding:6px 14px;font-size:14px}
+.egb:hover{border-color:var(--co)}
+.egs{background:var(--bg);border-radius:10px;padding:8px 12px}
+.idea .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ex{border:2px solid var(--line);border-radius:16px;padding:18px}
+.ex ol{padding-left:22px;margin:10px 0}
+.ex li{margin:6px 0}
+.ex li.hide{display:none}
+.warn{background:var(--badbg);border-radius:16px;padding:16px 18px}
+.warn h3{color:var(--bad);margin-bottom:4px}
+.book{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:16px}
+.plot{border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:34px}
+.plot svg{width:100%;display:block;touch-action:pan-y}
+.fig{display:block;max-width:100%;height:auto;margin:10px auto}
+.qbox .fig,.ex .fig{margin:4px auto 14px}
+.fig text,.plot svg text{font:600 14px Lexend,system-ui,sans-serif;fill:var(--ink)}
+.fig .pt{font-weight:800}.fig .an,.fig .ln{font-size:13px}
+.poly,.plain,.shade,.circ,.disk,.hdisk{stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.poly{fill:color-mix(in srgb,var(--fg) 12%,transparent)}
+.shade,.hdisk{fill:color-mix(in srgb,var(--hi) 55%,transparent)}
+.circ{fill:none}.disk,.plain{fill:var(--bg)}
+.seg,.dash,.thin,.arc,.ell,.axis,.cosl{fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round}
+.dash{stroke-dasharray:5 5;stroke-width:1.6}.thin,.arc{stroke:var(--ink);stroke-width:1.5}.axis{stroke:var(--line)}.cosl{stroke-width:6}
+.hiseg,.hiarc{fill:none;stroke:light-dark(#e0a800,#ffd43b);stroke-width:4;stroke-linecap:round}.hiarc{stroke-width:6}
+.dot{fill:var(--ink)}.pdot,.hd{fill:var(--hi);stroke:var(--ink);stroke-width:2}
+.handle{cursor:grab;touch-action:none}.handle:focus{outline:none}.handle:focus-visible .hd{stroke-width:5}
+.plot svg .hl{fill:#22143a;font-size:13px;font-weight:800}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 18px;margin-top:10px}
+.sliders label{display:block;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--co);height:32px}
+.eq{font-size:22px;font-weight:800;margin:4px 0 8px;color:var(--co)}
+:root[data-theme=dark] .eq{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eq{color:var(--hi)}}
+.hist{display:flex;gap:6px;align-items:flex-end;height:200px;margin:12px 0 4px}
+.hist .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
+.hist .bx{position:relative;flex:1;width:100%;display:flex;align-items:flex-end}
+.hist .bx i{display:block;width:100%;background:var(--co);border-radius:6px 6px 0 0;transition:height .2s}
+.hist .bx b{position:absolute;left:-2px;right:-2px;height:3px;background:var(--hi);border-radius:2px}
+.hist span{font-size:13px;font-weight:600;margin-top:4px}
+.tri{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;width:max-content;min-width:100%}
+.trow{display:flex;gap:4px}
+.tc{min-width:40px;min-height:40px;padding:0 4px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}
+.tc.odd{background:var(--co);color:#fff}
+.tc.on{background:var(--hi);color:#141a3a;border-color:var(--ink)}
+.tc.par{border-color:var(--hi);border-width:3px}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--co)}
+@media(prefers-reduced-motion:reduce){.hist .bx i{transition:none}}
+.go{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.go .pri,.qbox .pri{background:var(--co);color:#fff}
+/* quiz */
+.qwrap{max-width:780px;margin:0 auto}
+.dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dots i{width:34px;height:8px;border-radius:99px;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}.dots i.cur{background:var(--co)}
+.qbox{border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.qbox .from{color:var(--mute);font-size:14px;font-weight:600}
+.qtext{font-size:20px;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--soft);color:var(--ink);font-weight:400;font-size:17px;display:flex;gap:12px;align-items:center;padding:10px 14px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--co)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:10px;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:18px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;flex:1 1 180px}
+.small{font-size:14px;color:var(--mute);margin-top:6px}
+.hint{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--goodbg)}.fb.no{background:var(--badbg)}.fb.try{background:var(--soft)}
+.fb.try strong{color:var(--co)}
+.fb .xpt{font-weight:600;font-size:14px;color:var(--good)}
+.fb .pop{font-size:24px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fb .pop{animation:none}}
+.fb strong{display:block;font-size:18px}
+.fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}
+.qact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.res{text-align:center}
+.big-stars{font-size:56px;letter-spacing:8px;color:var(--line);line-height:1.2}
+.big-stars .on{color:#f5b400}
+.score{font-size:20px;margin:6px 0 2px}
+.rev{text-align:left;margin-top:24px;display:grid;gap:10px}
+.rev div{border-radius:12px;padding:12px 14px;background:var(--soft)}
+.rev .no{background:var(--badbg)}
+.res .qact{justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.katex{font-size:1.08em}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#6a35b5"/><path d="M6 23 L24 23 L12 7Z" fill="#ffd43b"/><circle cx="14" cy="18" r="4" fill="#6a35b5"/></svg>Geometry Quest</a>
+  <span class="chip">XP <b id="xp">0</b></span>
+  <span class="chip">★ <b id="st">0</b>/57</span>
+  <button class="ghost" id="mixBtn">Mixed review</button>
+</div></header>
+
+<main id="app"><div class="band"><div class="wrap"><p>Loading the quest map…</p></div></div></main>
+
+<footer class="band"><div class="wrap">Lessons and questions are original and follow the chapter order of <em>Introduction to Geometry</em>. Page numbers point to the matching pages in the book, so you can read the full section and try its exercises. Progress is saved in this browser only.</div></footer>
+
+<script type="text/plain" id="book">
+@ch 1
+title: What's in a Name?
+pages: 1–12
+after: This opening chapter has no Review Problems in the book, so try the exercises inside its sections, then move on to Chapter 2.
+sec: Why Names and Symbols?; Points, Lines, and Planes; Round and Round; Construction: Copy a Segment; The Burden of Proof
+hook: Geometry tells stories with pictures. Before the story starts, every character needs a name.
+idea: Points, segments, rays, lines :: Segment \(\overline{AB}\) stops at \(A\) and \(B\). Ray \(\overrightarrow{AB}\) starts at \(A\) and goes through \(B\) forever. Line \(\overleftrightarrow{AB}\) goes on forever both ways. The length of the segment is written \(AB\).
+eg: Points \(A\), \(B\), \(C\) lie on a line in that order, with \(AB=5\) and \(BC=3\). What is \(AC\)? >> \(AC=AB+BC=5+3=8\).
+fig: A 0,0; B 5,0; C 8,0; seg AC; dot ABC; t AB 5; t BC 3
+idea: Where lines meet :: Two different lines meet in at most one point. If they lie in the same plane and never meet, they are parallel.
+eg: What is the largest number of points where 3 lines can cross? >> Each pair of lines crosses at most once, and there are 3 pairs: 3 points.
+idea: Circles :: A circle is all the points in a plane at the same distance, the radius, from its center. A chord joins two points on the circle. A chord through the center is a diameter, and it is twice the radius.
+eg: A circle has radius 7. How long is its longest chord? >> The longest chord is a diameter: \(2\cdot7=14\).
+fig: O 0,0; A O+5@180; B O+5@0; .C O+5@110; .D O+5@35; circ O 5; seg AB; seg CD; dot OAB; txt 1.1,2.9 chord; txt 0,-1.3 diameter
+idea: Why we prove things :: A picture or a pattern can suggest that something is true. Only a proof makes it certain.
+eg: Join 1, 2, 3, 4, 5 points on a circle in every way. You get at most 1, 2, 4, 8, 16 regions. Do 6 points give 32? >> No! The most you can get is 31. A pattern is not a proof.
+ex: Points \(A\), \(B\), \(C\), \(D\) lie on a line in that order. \(AC=10\), \(BD=12\) and \(AD=17\). Find \(BC\).
+fig: A 0,0; B 5,0; C 10,0; D 17,0; seg AD; dot ABCD
+step: Add the two overlapping pieces: \(AC+BD=10+12=22\).
+step: Together they cover all of \(AD\), but they cover \(BC\) twice. So \(AC+BD=AD+BC\).
+step: \(22=17+BC\), so \(BC=5\).
+warn: Don't trust how a diagram looks. Two segments that look equal might not be. Use only what you are told or can prove.
+q: \(M\) is the midpoint of \(\overline{AB}\) and \(N\) is the midpoint of \(\overline{AM}\). If \(AB=18\), what is \(NB\)?
+fig: A 0,0; N 4.5,0; M 9,0; B 18,0; seg AB; dot ANMB
+a: 13.5
+h: Find \(AM\) first, then \(AN\).
+s: \(AM=9\) and \(AN=4.5\), so \(NB=18-4.5=13.5\).
+q: A circle has a diameter of 26. What is its radius?
+a: 13
+h: A diameter is two radii in a row.
+s: \(26\div2=13\).
+q: What is the largest number of points where 5 lines can cross each other?
+a: 10
+h: Each new line can cross every line already there.
+s: The 2nd line adds 1 point, the 3rd adds 2, the 4th adds 3, the 5th adds 4: \(1+2+3+4=10\).
+q: \(A\), \(B\) and \(C\) lie on one line, with \(AB=9\) and \(BC=4\). What can \(AC\) be?
+c: *5 or 13 || only 13 || only 5 || anything from 5 to 13
+h: You aren't told the order of the points.
+s: If \(B\) is between \(A\) and \(C\), then \(AC=9+4=13\). If \(C\) is between \(A\) and \(B\), then \(AC=9-4=5\).
+q: Two circles each have radius 6, and each one passes through the center of the other. How far apart are the centers?
+fig: P 0,0; Q 6,0; circ P 6; circ Q 6; seg PQ; dot PQ
+a: 6
+h: One center is a point on the other circle.
+s: \(Q\) lies on the circle centered at \(P\), so \(PQ\) is a radius: 6.
+
+@ch 2
+title: Angles
+pages: 13–48
+rev: 46
+widget: tri
+sec: What is an Angle?; Measuring Angles; Straight and Vertical Angles; Parallel Lines; Angles in a Triangle; Exterior Angles; Parallel Lines Revisited
+hook: Know one angle in a picture and you can often chase down all the others.
+idea: Kinds of angles :: Acute angles are less than 90°, right angles are exactly 90°, and obtuse angles are between 90° and 180°. Two angles that add to 90° are complementary. Two that add to 180° are supplementary.
+eg: What is the complement of a 35° angle? >> \(90^\circ-35^\circ=55^\circ\).
+idea: Vertical angles :: When two lines cross, the angles across from each other are equal. Angles side by side on a line add to 180°.
+eg: Two lines cross and one of the angles is 48°. What are the other three? >> The one across is 48°. The neighbors are \(180^\circ-48^\circ=132^\circ\) each.
+fig: .X 0,0; .A X+4@0; .B X+4@48; .C X+4@180; .D X+4@228; seg AC; seg BD; ang AXB 48°; ang CXD ?; ang BXC ?
+idea: Parallel lines :: When a line crosses two parallel lines, corresponding angles are equal, alternate interior angles are equal, and same-side interior angles add to 180°.
+eg: One same-side interior angle is 70°. What is the other? >> \(180^\circ-70^\circ=110^\circ\).
+fig: .A 0,0; .B 8,0; .C 0,3; .D 8,3; .P 3,0; .Q 4.092,3; .E 2.454,-1.5; .F 4.638,4.5; seg AB; seg CD; seg EF; ang BPQ 70°; ang DQP ?
+idea: Angles in a triangle :: The three angles of a triangle add to 180°. An exterior angle equals the sum of the two interior angles that are not next to it.
+eg: Two angles of a triangle are 50° and 60°. What is the exterior angle at the third corner? >> \(50^\circ+60^\circ=110^\circ\). Check: the third angle is 70°, and \(180^\circ-70^\circ=110^\circ\).
+ex: The angles of a triangle are in the ratio \(2:3:4\). Find all three.
+step: Call the angles \(2x\), \(3x\) and \(4x\).
+step: They add to 180°: \(9x=180^\circ\), so \(x=20^\circ\).
+step: The angles are 40°, 60° and 80°.
+warn: The parallel line rules work only if the lines really are parallel. It also works backwards: if the corresponding angles are equal, the lines must be parallel.
+q: Two angles are supplementary, and one is 3 times the other. How many degrees is the smaller angle?
+a: 45
+h: Call them \(x\) and \(3x\).
+s: \(4x=180\), so \(x=45\).
+q: Two angles of a triangle measure 47° and 68°. How many degrees is the third?
+fig: A 0,0; B 6,0; C 6.14@47; poly ABC; ang BAC 47°; ang ABC 68°; ang ACB ?
+a: 65
+h: All three add to 180°.
+s: \(180-47-68=65\).
+q: Two lines cross. A pair of vertical angles measure \((3x+10)^\circ\) and \((5x-20)^\circ\). What is \(x\)?
+a: 15
+h: Vertical angles are equal.
+s: \(3x+10=5x-20\), so \(30=2x\) and \(x=15\).
+q: Two parallel lines are crossed by a third line. Two same-side interior angles measure \(2x^\circ\) and \((x+30)^\circ\). What is \(x\)?
+fig: .A 0,0; .B 9,0; .C 0,3; .D 9,3; .P 4,0; .Q 3.4710,3; .E 4.2645,-1.5; .F 3.2065,4.5; seg AB; seg CD; seg EF; ang BPQ 2x°; ang DQP (x+30)°
+a: 50
+h: Same-side interior angles add to 180°.
+s: \(2x+x+30=180\), so \(3x=150\) and \(x=50\).
+q: In triangle \(ABC\), the exterior angle at \(C\) is 125° and \(\angle A=52^\circ\). How many degrees is \(\angle B\)?
+fig: A 0,0; C 6,0; .D 9,0; B 5.1394@52; poly ABC; seg CD; ang BAC 52°; ang DCB 125°; ang ABC ?
+a: 73
+h: The exterior angle equals the sum of the two far interior angles.
+s: \(125-52=73\).
+
+@ch 3
+title: Congruent Triangles
+pages: 49–80
+rev: 75
+sec: Introduction; SSS Congruence; SAS Congruence; ASA and AAS Congruence; SSA Not-Necessarily Congruence; Isosceles and Equilateral Triangles; Construction: Equilateral Triangle and Perpendicular Bisector
+hook: How little do you need to know about two triangles to be sure they are exact copies?
+idea: What congruent means :: Congruent figures have the same size and shape. If \(\triangle ABC\cong\triangle DEF\), then matching sides are equal and matching angles are equal.
+eg: \(\triangle ABC\cong\triangle DEF\), \(AB=5\) and \(\angle C=40^\circ\). What do you know about \(\triangle DEF\)? >> Match the letters in order: \(DE=AB=5\) and \(\angle F=\angle C=40^\circ\).
+idea: Four shortcuts :: Two triangles are congruent if they match in SSS (three sides), SAS (two sides and the angle between them), ASA or AAS (two angles and a matching side).
+eg: Two triangles both have sides 5 and 7 with a 40° angle between them. Must they be congruent? >> Yes, by SAS.
+fig: .A 0,0; .B 7,0; .C 5@40; poly ABC; t AB 7; t AC 5; ang BAC 40°
+idea: SSA is not enough :: Two sides and an angle that is not between them can fit two different triangles.
+eg: \(\angle A=30^\circ\), \(AB=10\), \(BC=6\). How many different triangles fit? >> Two. From \(B\), the distance to the other side of the angle is 5. A swing of length 6 reaches it in two places.
+fig: A 0,0; B 8.660,5; C 5.3435,0; D 11.977,0; .E 13.5,0; seg AE; seg AB; seg BC; seg BD; t AB 10; t BD 6; t- BC 6; ang CAB 30°
+idea: Isosceles triangles :: If two sides are equal, the angles across from them are equal, and the other way around. Every angle of an equilateral triangle is 60°.
+eg: An isosceles triangle has a 40° angle between its equal sides. What are the other angles? >> \(\frac{180^\circ-40^\circ}{2}=70^\circ\) each.
+ex: In \(\triangle ABC\), \(AB=AC\), and \(D\) is the midpoint of \(\overline{BC}\). Prove that \(\overline{AD}\perp\overline{BC}\).
+fig: A 3,5; B 0,0; C 6,0; D 3,0; poly ABC; seg AD; tick AB 1; tick AC 1; tick BD 2; tick DC 2
+step: \(AB=AC\) (given), \(BD=CD\) (midpoint) and \(AD=AD\) (shared side).
+step: So \(\triangle ABD\cong\triangle ACD\) by SSS.
+step: Matching angles are equal: \(\angle ADB=\angle ADC\).
+step: Those two angles also add to 180°, so each is 90°. That means \(\overline{AD}\perp\overline{BC}\).
+warn: The order of the letters matters. \(\triangle ABC\cong\triangle DEF\) says \(A\) matches \(D\), \(B\) matches \(E\) and \(C\) matches \(F\).
+q: Each base angle of an isosceles triangle is 35°. How many degrees is the third angle?
+a: 110
+h: There are two base angles.
+s: \(180-35-35=110\).
+q: Which of these is not enough to prove that two triangles are congruent?
+c: *Three equal angles || Three equal sides || Two equal sides and the equal angle between them || Two equal angles and a matching equal side
+h: Can a small triangle and a big one have the same angles?
+s: A small and a large equilateral triangle have the same three angles, but they aren't congruent.
+q: \(\triangle ABC\cong\triangle PQR\). \(AB=2x+1\), \(PQ=13\) and \(BC=x+4\). What is \(QR\)?
+a: 10
+h: \(AB\) matches \(PQ\), and \(BC\) matches \(QR\).
+s: \(2x+1=13\), so \(x=6\). Then \(QR=BC=6+4=10\).
+q: \(ABCD\) is a square, and \(E\) is a point inside it so that \(\triangle ABE\) is equilateral. How many degrees is \(\angle ADE\)?
+fig: A 0,0; B 6,0; C 6,6; D 0,6; E 3,5.196; poly ABCD; seg AE; seg BE; seg DE; ang ADE ?
+a: 75
+h: Find \(\angle DAE\). Which two sides of \(\triangle ADE\) are equal?
+s: \(\angle DAE=90^\circ-60^\circ=30^\circ\). Since \(AD=AB=AE\), triangle \(ADE\) is isosceles: \(\frac{180-30}{2}=75\).
+q: In \(\triangle ABC\), \(AB=AC\) and \(\angle A=36^\circ\). \(\overline{BD}\) bisects \(\angle B\), with \(D\) on \(\overline{AC}\). How many degrees is \(\angle BDC\)?
+fig: A 0,6.155; B -2,0; C 2,0; D 0.7639,3.804; poly ABC; seg BD; ang BAC 36°; ang BDC ?
+a: 72
+h: Find \(\angle B\) first. Then use triangle \(BDC\).
+s: \(\angle B=\angle C=72^\circ\), so \(\angle DBC=36^\circ\). In triangle \(BDC\): \(180-36-72=72\).
+
+@ch 4
+title: Perimeter and Area
+pages: 81–98
+rev: 93
+sec: Perimeter; Area; Same Base/Same Altitude; Summary
+hook: Fence a yard and you need its perimeter. Plant grass in it and you need its area.
+idea: Perimeter :: The perimeter is the total distance around a figure. A rectangle with length \(l\) and width \(w\) has perimeter \(2l+2w\).
+eg: A rectangle has perimeter 30 and length 9. What is its width? >> Length plus width is half of 30, which is 15. So the width is 6.
+idea: Area of a triangle :: A rectangle has area \(lw\). A triangle has area \(\frac12bh\), where the height \(h\) is perpendicular to the base \(b\).
+eg: A triangle has base 10 and height 6. What is its area? >> \(\frac12\cdot10\cdot6=30\).
+fig: .A 3,6; .B 0,0; .C 10,0; .D 3,0; poly ABC; dash AD; right ADC; t- AD 6; t BC 10
+idea: Same height :: If two triangles share a height, the ratio of their areas equals the ratio of their bases.
+eg: \(D\) is on \(\overline{BC}\) with \(BD=2\) and \(DC=3\). Triangle \(ABC\) has area 20. What is the area of \(ABD\)? >> \(BD\) is \(\frac25\) of \(BC\), so the area is \(\frac25\cdot20=8\).
+fig: A 1.5,3.6; B 0,0; C 5,0; D 2,0; poly ABC; shade ABD; t BD 2; t DC 3
+idea: Same base :: Slide the top corner of a triangle along a line parallel to the base. The base and the height stay the same, so the area does too.
+eg: Triangle \(ABC\) has area 14. \(A\) slides along a line parallel to \(\overline{BC}\). What is the new area? >> Still 14.
+fig: A 1,3; D 7,3; B 2,0; C 5,0; .P -0.5,3; .Q 8.5,3; dash PQ; poly ABC; seg DB; seg DC
+ex: A right triangle has legs 6 and 8 and hypotenuse 10. How long is the altitude to the hypotenuse?
+fig: C 3.6,4.8; A 0,0; B 10,0; H 3.6,0; poly ABC; dash CH; right ACB; right CHB; t AC 6; t BC 8; t AB 10
+step: Use the legs as base and height: the area is \(\frac12\cdot6\cdot8=24\).
+step: Now use the hypotenuse as the base: the area is \(\frac12\cdot10\cdot h=5h\).
+step: The area is the same both ways: \(5h=24\), so \(h=4.8\).
+warn: The height must be perpendicular to the base. A slanted side is not the height, and in an obtuse triangle the height can fall outside the triangle.
+q: A rectangle has perimeter 34, and its length is 3 more than its width. What is its area?
+a: 70
+h: Length plus width is 17.
+s: \(w+(w+3)=17\), so \(w=7\) and the length is 10. The area is \(7\cdot10=70\).
+q: A triangle has area 36 and base 9. What is its height?
+a: 8
+h: \(\frac12\cdot9\cdot h=36\).
+s: \(9h=72\), so \(h=8\).
+q: \(D\) is on side \(\overline{BC}\) of \(\triangle ABC\), with \(BD=4\) and \(DC=6\). Triangle \(ABD\) has area 10. What is the area of \(\triangle ABC\)?
+fig: A 3,5; B 0,0; C 10,0; D 4,0; poly ABC; shade ABD; t BD 4; t DC 6
+a: 25
+h: Both triangles have the same height from \(A\).
+s: \(BC=10\), so \(ABC\) has \(\frac{10}{4}\) times the area of \(ABD\): \(\frac{10}{4}\cdot10=25\).
+q: A square has the same perimeter as a 5-by-11 rectangle. What is the area of the square?
+a: 64
+h: Find the perimeter, then divide by 4.
+s: The perimeter is \(2(5+11)=32\), so each side is 8 and the area is 64.
+q: A 4-by-3 rectangle is cut out of one corner of a 10-by-8 rectangle, leaving an L shape. What is the perimeter of the L?
+fig: .A 0,0; .B 10,0; .C 10,5; .D 6,5; .E 6,8; .F 0,8; poly ABCDEF; t AB 10; t AF 8; t- CD 4; t- DE 3
+a: 36
+h: Compare the two new edges with the two missing pieces.
+s: The new edges have the same lengths as the pieces removed, so the perimeter doesn't change: \(2(10+8)=36\).
+
+@ch 5
+title: Similar Triangles
+pages: 99–132
+rev: 126
+sec: What is Similarity?; AA Similarity; SAS Similarity; SSS Similarity; Using Similarity in Problems; Construction: Angles and Parallels
+hook: Same shape, different size. That one idea lets you measure a tree without climbing it.
+idea: What similar means :: Similar figures have equal matching angles, and their matching sides are all in the same ratio. We write \(\triangle ABC\sim\triangle DEF\).
+eg: A triangle with sides 3, 4, 5 is similar to one whose shortest side is 9. What are the other sides? >> The scale factor is \(\frac93=3\), so the sides are 12 and 15.
+idea: AA similarity :: If two angles of one triangle equal two angles of another, the triangles are similar. A line parallel to one side of a triangle always makes a smaller similar triangle.
+eg: \(\overline{DE}\parallel\overline{BC}\), \(AD=4\), \(DB=2\) and \(DE=6\). What is \(BC\)? >> \(\triangle ADE\sim\triangle ABC\) with \(\frac{AD}{AB}=\frac46\). So \(BC=6\cdot\frac64=9\).
+fig: A 3,5.196; B 0,0; C 9,0; D 1,1.732; E 7,1.732; poly ABC; seg DE; t AD 4; t DB 2; t- DE 6
+idea: SAS and SSS similarity :: Triangles are also similar if two pairs of sides have the same ratio and the angles between them are equal, or if all three pairs of sides have the same ratio.
+eg: Are triangles with sides 4, 6, 8 and 6, 9, 12 similar? >> \(\frac46=\frac69=\frac8{12}=\frac23\). Yes, by SSS.
+idea: Areas :: If the sides are in the ratio \(k\), the areas are in the ratio \(k^2\).
+eg: Two similar triangles have sides in the ratio \(2:5\). The small one has area 12. What is the area of the large one? >> \(12\cdot\left(\frac52\right)^2=12\cdot\frac{25}{4}=75\).
+ex: A person 6 feet tall casts a 4-foot shadow. At the same moment, a tree casts a 30-foot shadow. How tall is the tree?
+step: The sun's rays are parallel, so each object and its shadow make a right triangle with the same angles. The triangles are similar by AA.
+step: Set up matching ratios: \(\frac{\text{height}}{30}=\frac64\).
+step: The height is \(30\cdot\frac64=45\) feet.
+warn: When a line is parallel to a side, compare \(AD\) with the whole side \(AB\), not with the leftover piece \(DB\).
+q: A triangle has sides 5, 7 and 10. A similar triangle has longest side 25. What is the perimeter of the larger triangle?
+a: 55
+h: Perimeters scale just like sides do.
+s: The scale factor is \(\frac{25}{10}=2.5\), and \(22\cdot2.5=55\).
+q: In \(\triangle ABC\), \(D\) is on \(\overline{AB}\), \(E\) is on \(\overline{AC}\) and \(\overline{DE}\parallel\overline{BC}\). \(AD=6\), \(DB=3\) and \(BC=12\). What is \(DE\)?
+fig: A 4,8.0623; B 0,0; C 12,0; D 1.3333,2.6874; E 9.3333,2.6874; poly ABC; seg DE; t AD 6; t DB 3; t BC 12; t- DE ?
+a: 8
+h: Compare \(AD\) with \(AB\), which is 9.
+s: \(\frac{DE}{12}=\frac69\), so \(DE=8\).
+q: Two similar triangles have matching sides in the ratio \(3:4\). The larger one has area 48. What is the area of the smaller one?
+a: 27
+h: Square the ratio.
+s: \(48\cdot\frac{9}{16}=27\).
+q: \(\overline{AB}\parallel\overline{CD}\), and \(\overline{AC}\) and \(\overline{BD}\) cross at \(E\). \(AB=6\), \(CD=10\) and \(AE=4.5\). What is \(EC\)?
+fig: A 2,7.2; B 8,7.2; D 0,0; C 10,0; E 5,4.5; seg AB; seg CD; seg AC; seg BD; t AB 6; t CD 10
+a: 7.5
+h: \(\triangle ABE\sim\triangle CDE\).
+s: \(\frac{EC}{AE}=\frac{CD}{AB}=\frac{10}{6}\), so \(EC=4.5\cdot\frac{10}{6}=7.5\).
+q: \(D\) is on side \(\overline{AB}\) of \(\triangle ABC\), and \(\angle ACD=\angle B\). \(AD=4\) and \(AB=9\). What is \(AC\)?
+fig: A 0,0; B 9,0; D 4,0; C 6@58; poly ABC; seg CD; ang ACD ; ang ABC ; t AD 4
+a: 6
+h: Triangles \(ACD\) and \(ABC\) share angle \(A\).
+s: By AA, \(\triangle ACD\sim\triangle ABC\), so \(\frac{AC}{AB}=\frac{AD}{AC}\). Then \(AC^2=4\cdot9=36\) and \(AC=6\).
+
+@ch 6
+title: Right Triangles
+pages: 133–169
+rev: 165
+sec: Pythagorean Theorem; Two Special Right Triangles; Pythagorean Triples; Congruence and Similarity Revisited; Heron's Formula; Construction: Perpendicular Lines
+hook: One equation about right triangles unlocks half of geometry: \(a^2+b^2=c^2\).
+idea: The Pythagorean Theorem :: In a right triangle with legs \(a\) and \(b\) and hypotenuse \(c\), \(a^2+b^2=c^2\).
+eg: The legs are 6 and 8. How long is the hypotenuse? >> \(36+64=100\), so it is 10.
+fig: .C 0,0; .A 8,0; .B 0,6; poly ABC; right ACB; t AC 8; t BC 6; t AB ?
+idea: Two special triangles :: A 45-45-90 triangle has sides in the ratio \(1:1:\sqrt2\). A 30-60-90 triangle has sides in the ratio \(1:\sqrt3:2\).
+eg: A 30-60-90 triangle has hypotenuse 10. What are its legs? >> The short leg is half the hypotenuse, 5. The long leg is \(5\sqrt3\).
+fig: .A 0,0; .B 5.196,0; .C 5.196,3; poly ABC; right ABC; ang BAC 30°; ang ACB 60°; t BC 1; t AB √3; t AC 2
+idea: Pythagorean triples :: Know these by heart: 3-4-5, 5-12-13, 8-15-17, 7-24-25. Any multiple of a triple works too.
+eg: The legs are 30 and 40. How long is the hypotenuse? >> It's 10 times a 3-4-5 triangle: 50.
+idea: Heron's formula :: If the sides are \(a,b,c\) and \(s=\frac{a+b+c}{2}\), the area is \(\sqrt{s(s-a)(s-b)(s-c)}\).
+eg: Find the area of a triangle with sides 13, 14, 15. >> \(s=21\), so the area is \(\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84\).
+ex: Find the area of an equilateral triangle with side 6.
+fig: .A 3,5.196; .B 0,0; .C 6,0; .D 3,0; poly ABC; dash AD; right ADC; t BD 3; t DC 3; t AC 6
+step: Draw a height. It cuts the triangle into two 30-60-90 triangles, each with hypotenuse 6.
+step: The short leg is 3, so the height is \(3\sqrt3\).
+step: The area is \(\frac12\cdot6\cdot3\sqrt3=9\sqrt3\).
+warn: The hypotenuse is always the side across from the right angle. If you know the hypotenuse and a leg, subtract the squares instead of adding.
+q: A right triangle has hypotenuse 15 and one leg 9. How long is the other leg?
+fig: .C 0,0; .A 12,0; .B 0,9; poly ABC; right ACB; t BC 9; t AB 15; t AC ?
+a: 12
+h: Subtract: \(15^2-9^2\).
+s: \(225-81=144\), so the leg is 12.
+q: A square has a diagonal of length 10. What is its area?
+a: 50
+h: The diagonal is the hypotenuse of a right triangle with two equal legs.
+s: \(s^2+s^2=100\), so the area is \(s^2=50\).
+q: The short leg of a 30-60-90 triangle is 4. How long is the other leg?
+c: *\(4\sqrt3\) || \(8\) || \(4\sqrt2\) || \(2\sqrt3\)
+h: The sides are in the ratio \(1:\sqrt3:2\).
+s: The long leg is \(\sqrt3\) times the short leg: \(4\sqrt3\).
+q: An isosceles triangle has sides 17, 17 and 16. What is its area?
+fig: .A 8,15; .B 0,0; .C 16,0; .D 8,0; poly ABC; dash AD; right ADC; t AB 17; t AC 17; t BC 16
+a: 120
+h: The height splits the base into two pieces of 8.
+s: The height is \(\sqrt{17^2-8^2}=15\), so the area is \(\frac12\cdot16\cdot15=120\).
+q: A 25-foot ladder leans on a wall with its foot 7 feet from the wall. The foot slides out until it is 15 feet from the wall. How many feet does the top slide down?
+a: 4
+h: Find the height before and after.
+s: Before: \(\sqrt{625-49}=24\). After: \(\sqrt{625-225}=20\). It drops 4 feet.
+
+@ch 7
+title: Special Parts of a Triangle
+pages: 170–205
+rev: 202
+sec: Bisectors; Perpendicular Bisectors of a Triangle; Angle Bisectors of a Triangle; Medians; Altitudes; Challenging Problems; Construction: Bisectors
+hook: Draw three medians in any triangle and they all meet at one point. So do the altitudes, and the bisectors. Every time.
+idea: Perpendicular bisectors :: They meet at the circumcenter, which is the same distance from all three corners. In a right triangle it is the midpoint of the hypotenuse.
+eg: A right triangle has legs 6 and 8. What is the radius of the circle through its corners? >> The hypotenuse, 10, is a diameter, so the radius is 5.
+fig: .C 0,0; .A 8,0; .B 0,6; O 4,3; poly ABC; circ O 5; right ACB; dot O; t- AC 8; t- BC 6
+idea: Angle bisectors :: They meet at the incenter, the center of the circle inside that touches all three sides. If that circle has radius \(r\) and \(s\) is half the perimeter, the area is \(rs\).
+eg: Find the inradius of a 3-4-5 triangle. >> The area is 6 and \(s=6\), so \(r=1\).
+fig: .C 0,0; .A 4,0; .B 0,3; I 1,1; poly ABC; circ I 1; dot I; right ACB
+idea: Angle Bisector Theorem :: If \(\overline{AD}\) bisects \(\angle A\), with \(D\) on \(\overline{BC}\), then \(\frac{BD}{CD}=\frac{AB}{AC}\).
+eg: \(AB=6\), \(AC=9\) and \(BC=10\). Find \(BD\). >> \(BD:CD=6:9=2:3\), so \(BD=\frac25\cdot10=4\).
+idea: Medians :: A median joins a corner to the midpoint of the opposite side. The medians meet at the centroid, which is \(\frac23\) of the way from each corner.
+eg: Median \(\overline{AM}\) has length 12, and \(G\) is the centroid. What is \(AG\)? >> \(\frac23\cdot12=8\).
+fig: A 2,6; B 0,0; C 8,0; M 4,0; N 5,3; P 1,3; G 3.3333,2; poly ABC; seg AM; seg BN; seg CP; dot G
+idea: Altitudes :: An altitude goes from a corner, perpendicular to the opposite side. The altitudes meet at the orthocenter.
+eg: Where is the orthocenter of a right triangle? >> The two legs are altitudes, and they meet at the right angle. So it is that corner.
+ex: Find the inradius of a triangle with sides 13, 14 and 15.
+fig: .A 5,12; .B 0,0; .C 14,0; I 6,4; poly ABC; circ I 4; dot I; t AB 13; t AC 15; t BC 14
+step: Half the perimeter is \(s=\frac{13+14+15}{2}=21\).
+step: By Heron's formula, the area is \(\sqrt{21\cdot8\cdot7\cdot6}=84\).
+step: The area is \(rs\), so \(21r=84\) and \(r=4\).
+warn: Don't mix up the centers. Perpendicular bisectors give the circumcenter, angle bisectors the incenter, medians the centroid, and altitudes the orthocenter.
+q: Median \(\overline{AM}\) of a triangle has length 15, and \(G\) is the centroid. What is \(GM\)?
+a: 5
+h: \(G\) is \(\frac23\) of the way from \(A\) to \(M\).
+s: \(GM\) is the remaining third: \(\frac13\cdot15=5\).
+q: A right triangle has legs 5 and 12. What is its circumradius (the radius of the circle through its three corners)?
+a: 6.5
+h: The hypotenuse is a diameter of that circle.
+s: The hypotenuse is 13, so the radius is 6.5.
+q: A right triangle has legs 5 and 12. What is its inradius?
+a: 2
+h: Area \(=rs\).
+s: The area is 30 and \(s=\frac{5+12+13}{2}=15\), so \(r=2\).
+q: In \(\triangle ABC\), \(AB=8\), \(AC=12\) and \(BC=15\). \(\overline{AD}\) bisects \(\angle A\), with \(D\) on \(\overline{BC}\). What is \(BD\)?
+fig: B 0,0; C 15,0; A 4.8333,6.3748; D 6,0; poly ABC; seg AD; t AB 8; t AC 12
+a: 6
+h: \(BD:CD=8:12\).
+s: \(BD:CD=2:3\), so \(BD=\frac25\cdot15=6\).
+q: \(I\) is the incenter of \(\triangle ABC\), and \(\angle A=70^\circ\). How many degrees is \(\angle BIC\)?
+fig: B 0,0; C 6,0; A 4.8912@60; I 3.0955@30; poly ABC; seg BI; seg CI; ang BAC 70°; ang BIC ?
+a: 125
+h: \(\overline{BI}\) and \(\overline{CI}\) cut angles \(B\) and \(C\) in half.
+s: \(\angle B+\angle C=110^\circ\), so half of each adds to 55°. Then \(\angle BIC=180-55=125\).
+
+@ch 8
+title: Quadrilaterals
+pages: 206–243
+rev: 239
+sec: Quadrilateral Basics; Trapezoids; Parallelograms; Rhombi; Rectangles; Squares; If and Only If; Quadrilateral Problems
+hook: Four sides, one big family. A square is a rectangle, a rhombus and a parallelogram all at once.
+idea: Angle sum :: A diagonal cuts a quadrilateral into two triangles, so its angles add to \(2\cdot180^\circ=360^\circ\).
+eg: Three angles of a quadrilateral are 80°, 95° and 110°. What is the fourth? >> \(360^\circ-285^\circ=75^\circ\).
+idea: Trapezoids :: A trapezoid has two parallel sides, called bases. Its area is the average of the bases times the height: \(\frac{b_1+b_2}{2}\cdot h\).
+eg: The bases are 6 and 10, and the height is 5. What is the area? >> \(\frac{6+10}{2}\cdot5=40\).
+fig: .A 0,0; .B 10,0; .C 8.5,5; .D 2.5,5; .H 2.5,0; poly ABCD; dash DH; right DHB; t AB 10; t CD 6; t- DH 5
+idea: Parallelograms :: Opposite sides are equal and parallel, opposite angles are equal, and the diagonals cut each other in half. The area is base times height.
+eg: One angle of a parallelogram is 65°. What are the others? >> The opposite angle is 65°. The other two are \(180^\circ-65^\circ=115^\circ\) each.
+idea: Rhombi, rectangles, squares :: A rhombus has four equal sides. Its diagonals are perpendicular, and its area is \(\frac12d_1d_2\). A rectangle has four right angles and equal diagonals. A square is both.
+eg: A rhombus has diagonals 6 and 8. Find its area and side length. >> The area is \(\frac12\cdot6\cdot8=24\). The half-diagonals 3 and 4 make a side of 5.
+fig: .A -4,0; .B 0,-3; .C 4,0; .D 0,3; .X 0,0; poly ABCD; seg AC; seg BD; right CXD; t- XC 4; t- XD 3; t CD ?
+ex: An isosceles trapezoid has bases 8 and 18 and legs 13. Find its area.
+fig: .A 0,0; .B 18,0; .C 13,12; .D 5,12; .H 5,0; .K 13,0; poly ABCD; dash DH; dash CK; right DHB; t CD 8; t AD 13; t BC 13; t AB 18
+step: Drop heights from the ends of the short base. The extra \(18-8=10\) splits evenly, 5 on each side.
+step: Each end piece is a right triangle with leg 5 and hypotenuse 13, so the height is 12.
+step: The area is \(\frac{8+18}{2}\cdot12=156\).
+warn: Every square is a rectangle, but not every rectangle is a square. Check which direction a statement goes.
+q: A trapezoid has area 54 and bases 7 and 11. What is its height?
+a: 6
+h: The average of the bases is 9.
+s: \(9h=54\), so \(h=6\).
+q: Two neighboring angles of a parallelogram are \(3x^\circ\) and \((x+20)^\circ\). What is \(x\)?
+fig: .A 0,0; .B 7,0; .C 5.5,2.6; .D -1.5,2.6; poly ABCD; ang BAD 3x°; ang ABC (x+20)°
+a: 40
+h: Neighboring angles are same-side interior angles.
+s: \(3x+x+20=180\), so \(4x=160\) and \(x=40\).
+q: A rhombus has diagonals 10 and 24. What is its perimeter?
+a: 52
+h: The half-diagonals are the legs of a right triangle.
+s: The half-diagonals are 5 and 12, so each side is 13. The perimeter is \(4\cdot13=52\).
+q: Which fact guarantees that a parallelogram is a rectangle?
+c: *Its diagonals are equal || Its diagonals are perpendicular || Its diagonals cut each other in half || Its opposite angles are equal
+h: Three of these are true for some parallelograms that aren't rectangles.
+s: If the diagonals of a parallelogram are equal, SSS shows that neighboring angles are equal. They add to 180°, so each is 90°.
+q: Rectangle \(ABCD\) has sides 9 and 12. Its diagonals meet at \(X\). What is \(AX\)?
+fig: A 0,0; B 12,0; C 12,9; D 0,9; X 6,4.5; poly ABCD; seg AC; seg BD; t AB 12; t BC 9
+a: 7.5
+h: Find the whole diagonal first.
+s: \(AC=\sqrt{81+144}=15\), and the diagonals cut each other in half: 7.5.
+
+@ch 9
+title: Polygons
+pages: 244–265
+rev: 261
+sec: Introduction to Polygons; Angles in a Polygon; Polygon Area; Polygon Problems; Construction: Regular Polygons
+hook: Cut any polygon into triangles and it gives up all its secrets.
+idea: Interior angles :: A polygon with \(n\) sides cuts into \(n-2\) triangles, so its interior angles add to \(180(n-2)\) degrees.
+eg: How big is each angle of a regular hexagon? >> The sum is \(180\cdot4=720^\circ\), so each angle is \(720^\circ\div6=120^\circ\).
+fig: .A 0+4@0; .B 0+4@60; .C 0+4@120; .D 0+4@180; .E 0+4@240; .F 0+4@300; poly ABCDEF; dash AC; dash AD; dash AE; ang BCD ?
+idea: Exterior angles :: Walk once around a convex polygon and you make one full turn. So the exterior angles, one at each corner, add to 360°.
+eg: Each exterior angle of a regular polygon is 40°. How many sides does it have? >> \(360\div40=9\).
+idea: Area of a regular polygon :: Cut it into equal triangles from the center. The area is half the perimeter times the apothem, the distance from the center to a side.
+eg: What is the area of a regular hexagon with side 2? >> It's 6 equilateral triangles, each with area \(\sqrt3\): \(6\sqrt3\).
+fig: O 0,0; .A O+2@0; .B O+2@60; .C O+2@120; .D O+2@180; .E O+2@240; .F O+2@300; .M 0,-1.732; poly ABCDEF; seg OE; seg OF; dash OM; right OMF; t EF 2; dot O
+idea: Diagonals :: Each corner connects by diagonals to \(n-3\) others, and each diagonal has two ends. So there are \(\frac{n(n-3)}{2}\) diagonals.
+eg: How many diagonals does a pentagon have? >> \(\frac{5\cdot2}{2}=5\).
+ex: Each interior angle of a regular polygon is 5 times its exterior angle. How many sides does it have?
+step: Call the exterior angle \(x\). The interior angle is \(5x\).
+step: Together they make a straight angle: \(6x=180^\circ\), so \(x=30^\circ\).
+step: The exterior angles add to 360°: \(360\div30=12\) sides.
+warn: Count only one exterior angle at each corner when you use the 360° rule.
+q: How many degrees is each interior angle of a regular octagon?
+a: 135
+h: Each exterior angle is \(360\div8\).
+s: The exterior angle is 45°, so the interior angle is \(180-45=135\).
+q: The interior angles of a polygon add to 1800°. How many sides does it have?
+a: 12
+h: \(180(n-2)=1800\).
+s: \(n-2=10\), so \(n=12\).
+q: How many diagonals does a 10-sided polygon have?
+a: 35
+h: \(\frac{n(n-3)}{2}\)
+s: \(\frac{10\cdot7}{2}=35\).
+q: What is the area of a regular hexagon with side 4?
+c: *\(24\sqrt3\) || \(48\) || \(16\sqrt3\) || \(12\sqrt3\)
+h: Split it into 6 equilateral triangles.
+s: Each triangle has area \(\frac12\cdot4\cdot2\sqrt3=4\sqrt3\), so the total is \(24\sqrt3\).
+q: A square, a regular pentagon and a regular hexagon meet at one point without overlapping. How many degrees is the angle of the gap that is left?
+a: 42
+h: Find one interior angle of each shape. A full turn is 360°.
+s: \(360-90-108-120=42\).
+
+@ch 10
+title: Geometric Inequalities
+pages: 266–283
+rev: 281
+sec: Sides and Angles of a Triangle; Pythagoras – Not Just For Right Triangles?; The Triangle Inequality
+hook: Can sticks of length 2, 3 and 10 make a triangle? Try it. The short ones can't reach.
+idea: Bigger angle, longer side :: In any triangle, the longest side is across from the largest angle, and the shortest side is across from the smallest angle.
+eg: \(\angle A=50^\circ\), \(\angle B=60^\circ\), \(\angle C=70^\circ\). Which side is longest? >> The side across from \(C\), which is \(\overline{AB}\).
+idea: Acute, right or obtuse? :: Let \(c\) be the longest side. If \(a^2+b^2>c^2\) the triangle is acute, if they are equal it is right, and if \(a^2+b^2<c^2\) it is obtuse.
+eg: What kind of triangle has sides 5, 6 and 8? >> \(25+36=61\), which is less than 64, so it is obtuse.
+fig: .A 0,0; .B 8,0; .C 3.3125,3.7453; poly ABC; t AB 8; t AC 5; t BC 6
+idea: The Triangle Inequality :: The sum of any two sides is greater than the third side. So the third side is more than the difference of the other two and less than their sum.
+eg: Two sides are 4 and 9. What can the third side be? >> More than \(9-4=5\) and less than \(9+4=13\).
+fig: .A 0,0; .B 9,0; .C 4@70; circ A 4; seg AB; seg AC; dash CB; t AC 4; t AB 9; dot AB
+ex: A triangle has sides 3 and 7, and the third side is a whole number. How many lengths are possible?
+step: The third side is greater than \(7-3=4\).
+step: It is less than \(7+3=10\).
+step: The whole numbers strictly between are 5, 6, 7, 8 and 9. That's 5 lengths.
+warn: The third side can't equal the sum or the difference. Then the triangle would be squashed flat into a segment.
+q: Two sides of a triangle are 6 and 11. The third side is a whole number. How many lengths are possible?
+a: 11
+h: More than 5, and less than 17.
+s: The lengths 6 through 16 all work: \(16-6+1=11\).
+q: What kind of triangle has sides 7, 9 and 12?
+c: *Obtuse || Acute || Right || There is no such triangle
+h: Compare \(7^2+9^2\) with \(12^2\).
+s: \(49+81=130<144\), so the triangle is obtuse.
+q: An isosceles triangle has sides of length 4 and 9. What is its perimeter?
+a: 22
+h: Is the third side 4 or 9? Test both.
+s: Sides 4, 4, 9 fail because \(4+4<9\). So the sides are 4, 9, 9 and the perimeter is 22.
+q: How many different triangles have whole-number sides and a perimeter of 12?
+a: 3
+h: The longest side must be less than half the perimeter.
+s: The longest side is at most 5: 5-5-2, 5-4-3 and 4-4-4. That's 3.
+q: An obtuse triangle has sides 6, 8 and \(x\), where \(x\) is a whole number and the longest side. How many values of \(x\) are possible?
+a: 3
+h: You need \(x^2>6^2+8^2\), and the triangle must exist.
+s: \(x>10\) and \(x<14\), so \(x\) is 11, 12 or 13.
+
+@ch 11
+title: Circles
+pages: 284–303
+rev: 300
+sec: Arc Measure, Arc Length, and Circumference; Area; Funky Areas
+hook: Every circle, from a coin to a Ferris wheel, hides the same number: \(\pi\).
+idea: Circumference :: The distance around a circle is \(2\pi r\), which is the same as \(\pi d\).
+eg: A circle has radius 5. What is its circumference? >> \(2\pi\cdot5=10\pi\).
+idea: Arc length :: An arc's measure is its central angle in degrees. Its length is that fraction of the circumference: \(\frac{\theta}{360}\cdot2\pi r\).
+eg: How long is a 60° arc of a circle with radius 6? >> \(\frac{60}{360}\cdot12\pi=2\pi\).
+fig: O 0,0; .A O+6@0; .B O+6@60; circ O 6; seg OA; seg OB; ang AOB 60°; t OA 6; dot O
+idea: Area and sectors :: The area of a circle is \(\pi r^2\). A sector is a slice of the circle, with area \(\frac{\theta}{360}\cdot\pi r^2\).
+eg: What is the area of a 90° sector of a circle with radius 4? >> \(\frac14\cdot16\pi=4\pi\).
+idea: Funky areas :: For odd shapes, add and subtract shapes you know.
+eg: A circle fits snugly inside a square with side 4. What is the area inside the square but outside the circle? >> \(4^2-\pi\cdot2^2=16-4\pi\).
+fig: .A 0,0; .B 4,0; .C 4,4; .D 0,4; .O 2,2; shade ABCD; disk O 2; t AB 4
+ex: A 90° sector of a circle has radius 6. Its two ends are joined by a chord. Find the area between the chord and the arc.
+fig: O 0,0; A 6,0; B 0,6; sector O 6 0 90; plain OAB; right AOB; t OA 6; t OB 6
+step: The sector has area \(\frac14\cdot36\pi=9\pi\).
+step: The triangle has legs 6 and 6, so its area is 18.
+step: Subtract the triangle from the sector: \(9\pi-18\).
+warn: Check whether you were given the radius or the diameter. And don't mix up arc measure (degrees) with arc length (a distance).
+q: A circle has circumference \(18\pi\). Its area is \(k\pi\). What is \(k\)?
+a: 81
+h: Find the radius first.
+s: \(2\pi r=18\pi\), so \(r=9\) and the area is \(81\pi\).
+q: A 40° arc of a circle with radius 9 has length \(k\pi\). What is \(k\)?
+a: 2
+h: 40° is \(\frac19\) of the circle.
+s: \(\frac19\cdot18\pi=2\pi\).
+q: A sector of a circle with radius 6 has area \(6\pi\). How many degrees is its central angle?
+a: 60
+h: What fraction of the whole circle is it?
+s: The whole circle has area \(36\pi\). The sector is \(\frac16\) of it: \(360\div6=60\).
+q: Two circles share a center and have radii 5 and 7. The ring between them has area \(k\pi\). What is \(k\)?
+fig: O 0,0; .A O+7@25; .B O+5@155; ring O 7 5; seg OA; seg OB; t- OA 7; t- OB 5; dot O
+a: 24
+h: Large area minus small area.
+s: \(49\pi-25\pi=24\pi\).
+q: A square is drawn inside a circle of radius 5, with its corners on the circle. What is the area inside the circle but outside the square?
+fig: .O 0,0; .A O+5@45; .B O+5@135; .C O+5@225; .D O+5@315; hdisk O 5; plain ABCD
+c: *\(25\pi-50\) || \(25\pi-25\) || \(100-25\pi\) || \(10\pi-50\)
+h: The square's diagonal is a diameter.
+s: The diagonal is 10, so the square's area is \(\frac12\cdot10\cdot10=50\). The circle's area is \(25\pi\).
+
+@ch 12
+title: Circles and Angles
+pages: 304–339
+rev: 333
+widget: insc
+sec: Inscribed Angles; Angles Inside and Outside Circles; Tangents; Problems; Construction: Tangents
+hook: Slide a point around a circle and watch an angle that refuses to change.
+idea: Inscribed angles :: An angle with its corner on the circle is half the arc it cuts off.
+eg: An inscribed angle cuts off a 100° arc. How big is the angle? >> \(100^\circ\div2=50^\circ\).
+fig: .O 0,0; A O+5@220; B O+5@320; P O+5@100; circ O 5; seg PA; seg PB; ang APB ?; txt 0,-4.1 100° arc
+idea: Angle in a semicircle :: If \(\overline{AB}\) is a diameter and \(C\) is any other point on the circle, then \(\angle ACB=90^\circ\).
+eg: \(\overline{AB}\) is a diameter, \(AC=6\) and \(BC=8\). What is the radius? >> There is a right angle at \(C\), so \(AB=10\) and the radius is 5.
+fig: .O 0,0; A O+5@180; B O+5@0; C -1.4,4.8; circ O 5; poly ABC; right ACB; t- AC 6; t- BC 8
+idea: Inside and outside :: Two chords crossing inside a circle make an angle equal to half the sum of the two arcs. Two lines meeting outside make half the difference.
+eg: Two lines cut off arcs of 80° and 40°. What angle do they make if they meet inside? Outside? >> Inside: \(\frac{80+40}{2}=60^\circ\). Outside: \(\frac{80-40}{2}=20^\circ\).
+idea: Tangents :: A tangent touches the circle at one point and is perpendicular to the radius there. The two tangents from an outside point are equal.
+eg: \(P\) is 13 from the center of a circle with radius 5. How long is the tangent from \(P\)? >> \(\sqrt{13^2-5^2}=12\).
+fig: O 0,0; P 13,0; T 1.923,4.615; circ O 5; seg OT; seg TP; seg OP; right OTP; t- OT 5; t OP 13; dot OPT
+ex: \(ABCD\) has all four corners on a circle, and \(\angle A=75^\circ\). Find \(\angle C\).
+fig: .O 0,0; A O+5@215; B O+5@320; C O+5@60; D O+5@110; circ O 5; poly ABCD; ang DAB 75°; ang BCD ?
+step: \(\angle A\) is inscribed, so arc \(BCD\) is \(2\cdot75^\circ=150^\circ\).
+step: The rest of the circle, arc \(BAD\), is \(360^\circ-150^\circ=210^\circ\).
+step: \(\angle C\) cuts off arc \(BAD\), so \(\angle C=105^\circ\). Notice that \(\angle A+\angle C=180^\circ\). This always happens.
+warn: A central angle equals its arc. An inscribed angle is half its arc. Check where the corner of the angle is.
+q: An inscribed angle measures 35°. How many degrees is the arc it cuts off?
+a: 70
+h: The angle is half the arc.
+s: \(2\cdot35=70\).
+q: \(\overline{PA}\) and \(\overline{PB}\) are tangent to a circle with center \(O\), touching it at \(A\) and \(B\). \(\angle APB=50^\circ\). How many degrees is \(\angle AOB\)?
+fig: O 0,0; P 11.831,0; A O+5@65; B O+5@-65; circ O 5; seg OA; seg OB; seg PA; seg PB; right OAP; right OBP; ang APB 50°; ang AOB ?
+a: 130
+h: \(OAPB\) is a quadrilateral with two right angles.
+s: \(360-90-90-50=130\).
+q: Two chords cross inside a circle. One of the angles they make cuts off an arc of 64°, and its vertical angle cuts off an arc of 110°. How many degrees is the angle?
+a: 87
+h: Inside means half the sum.
+s: \(\frac{64+110}{2}=87\).
+q: Two lines meet outside a circle and cut off arcs of 120° and 46°. How many degrees is the angle between them?
+fig: .O 0,0; P 10.443,0; .A O+5@23; .B O+5@-23; .C O+5@120; .D O+5@-120; circ O 5; seg PC; seg PD; ang CPD ?
+a: 37
+h: Outside means half the difference.
+s: \(\frac{120-46}{2}=37\).
+q: \(ABCD\) has all four corners on a circle. \(\angle A=3x^\circ\) and \(\angle C=(2x+30)^\circ\). What is \(x\)?
+a: 30
+h: Opposite angles of an inscribed quadrilateral add to 180°.
+s: \(3x+2x+30=180\), so \(5x=150\) and \(x=30\).
+
+@ch 13
+title: Power of a Point
+pages: 340–355
+rev: 353
+widget: power
+sec: What is Power of a Point?; Power of a Point Problems
+hook: Pick a point and draw any line through it that hits a circle twice. Multiply the two distances. You always get the same number.
+idea: Two chords :: If chords \(\overline{AB}\) and \(\overline{CD}\) cross at \(P\), then \(PA\cdot PB=PC\cdot PD\).
+eg: \(PA=3\), \(PB=8\) and \(PC=4\). What is \(PD\)? >> \(3\cdot8=4\cdot PD\), so \(PD=6\).
+fig: P 0,0; A -3,0; B 8,0; C 4@62; D 6@242; .O 2.5,-2.4622; circ O 6.0259; seg AB; seg CD; dot P; t PA 3; t PB 8; t PC 4; t PD ?
+idea: Two secants :: If two lines from an outside point \(P\) hit the circle at \(A,B\) and at \(C,D\), then \(PA\cdot PB=PC\cdot PD\).
+eg: \(PA=4\), \(PB=9\) and \(PC=3\). What is \(PD\)? >> \(4\cdot9=3\cdot PD\), so \(PD=12\).
+idea: A tangent and a secant :: If \(\overline{PT}\) is tangent to the circle, then \(PT^2=PA\cdot PB\).
+eg: \(PA=4\) and \(PB=9\). How long is the tangent \(\overline{PT}\)? >> \(PT^2=36\), so \(PT=6\).
+fig: P 0,0; T 6,0; .O 6,3.5; A 4@9.606; B 9@9.606; circ O 3.5; seg PT; seg PB; dot PTAB; .X 8.5,0; seg TX; t PT ?
+idea: Distance from the center :: If \(P\) is \(d\) from the center of a circle with radius \(r\), every product \(PA\cdot PB\) equals \(|d^2-r^2|\).
+eg: \(P\) is 5 from the center of a circle with radius 13. What is \(PA\cdot PB\) for any chord through \(P\)? >> \(169-25=144\).
+ex: \(P\) is 13 from the center of a circle with radius 5. A line through \(P\) hits the circle first at \(A\), then at \(B\), and \(PA=9\). Find \(AB\).
+step: The power of \(P\) is \(13^2-5^2=144\).
+step: \(PA\cdot PB=144\), so \(9\cdot PB=144\) and \(PB=16\).
+step: \(AB=PB-PA=16-9=7\).
+warn: For outside points, always measure from \(P\). Use \(PB\), the whole distance, not just the piece \(AB\) inside the circle.
+q: Chords \(\overline{AB}\) and \(\overline{CD}\) cross at \(P\). \(PA=6\), \(PB=10\) and \(PC=4\). What is \(PD\)?
+a: 15
+h: \(PA\cdot PB=PC\cdot PD\).
+s: \(60=4\cdot PD\), so \(PD=15\).
+q: From \(P\), a line hits a circle first at \(A\), then at \(B\), with \(PA=3\) and \(AB=9\). \(\overline{PT}\) is tangent to the circle. What is \(PT\)?
+a: 6
+h: Find \(PB\) first. It isn't 9.
+s: \(PB=12\), so \(PT^2=3\cdot12=36\) and \(PT=6\).
+q: Two secants from \(P\) hit a circle at \(A,B\) and at \(C,D\), with \(A\) and \(C\) closer to \(P\). \(PA=5\), \(AB=7\) and \(PC=4\). What is \(CD\)?
+a: 11
+h: Find \(PD\), then subtract \(PC\).
+s: \(PA\cdot PB=5\cdot12=60\), so \(PD=15\) and \(CD=15-4=11\).
+q: \(P\) is 6 from the center of a circle with radius 10. A chord \(\overline{AB}\) passes through \(P\). What is \(PA\cdot PB\)?
+a: 64
+h: The answer is the same for every chord, so pick the diameter through \(P\).
+s: Along the diameter, the pieces are \(10-6=4\) and \(10+6=16\): \(4\cdot16=64\).
+q: A chord is perpendicular to a diameter and cuts it into pieces of length 2 and 18. How long is the chord?
+fig: .O 0,0; .A -10,0; .B 10,0; .P -8,0; C -8,6; D -8,-6; circ O 10; seg AB; seg CD; right BPC; t- PB 18
+a: 12
+h: The diameter cuts the chord in half.
+s: If half the chord is \(x\), then \(x^2=2\cdot18=36\). So \(x=6\) and the chord is 12.
+
+@ch 14
+title: Three-Dimensional Geometry
+pages: 356–379
+rev: 376
+sec: Planes; Prisms; Pyramids; Regular Polyhedra
+hook: Step off the page. Most 3-D problems are really flat problems, once you find the right slice.
+idea: Planes :: Three points that are not on one line determine exactly one plane. Two different planes that meet do so in a line.
+eg: Why does a three-legged stool never wobble? >> The tips of its legs are 3 points, and there is always a plane, the floor, through 3 points.
+idea: Prisms :: A prism has two congruent, parallel bases. Its volume is base area times height, \(V=Bh\). The surface area is the total area of all the faces.
+eg: A box is 3 by 4 by 12. How long is the segment joining opposite corners? >> The diagonal of the 3-by-4 base is 5. Then \(\sqrt{5^2+12^2}=13\).
+fig: .A 0,0; .B 8,0; .C 8,3; .D 0,3; .E 2,1.6; .F 10,1.6; .G 10,4.6; .H 2,4.6; poly ABCD; seg BF; seg CG; seg DH; seg FG; seg GH; dash AE; dash EF; dash EH; hiseg AG; t AB 12; t AD 3; t BF 4
+idea: Pyramids :: A pyramid rises from a base to a single point. Its volume is \(\frac13Bh\).
+eg: A pyramid has a 6-by-6 square base and height 4. What is its volume? >> \(\frac13\cdot36\cdot4=48\).
+idea: Regular polyhedra :: There are only five: tetrahedron, cube, octahedron, dodecahedron and icosahedron. For any convex polyhedron, vertices − edges + faces = 2.
+eg: An octahedron has 8 faces and 6 vertices. How many edges does it have? >> \(6-E+8=2\), so \(E=12\).
+ex: A pyramid has a square base with side 6, and its top is 4 above the center of the base. Find its total surface area.
+fig: .A 0,0; .B 6,0; .C 8,2.2; .D 2,2.2; T 4,6.1; .O 4,1.1; .M 7,1.1; poly ABT; seg BC; seg CT; dash AD; dash DC; dash DT; dash TO; dash OM; hiseg TM; right TOM; t- TO 4; t AB 6; dot O
+step: Slice from the top, through the center, to the middle of a side. That right triangle has legs 4 and 3, so the slant height is 5.
+step: Each triangular face has area \(\frac12\cdot6\cdot5=15\), and there are four: 60.
+step: Add the base, 36. The total is 96.
+warn: Use the height for volume and the slant height for the triangular faces. They are not the same length.
+q: A box measures 2 by 5 by 7. What is its total surface area?
+a: 118
+h: There are three pairs of matching faces.
+s: \(2(2\cdot5+2\cdot7+5\cdot7)=2\cdot59=118\).
+q: A cube has a total surface area of 54. What is its volume?
+a: 27
+h: There are 6 equal faces.
+s: Each face has area 9, so the side is 3 and the volume is 27.
+q: A pyramid has a square base with side 10, and its top is 12 above the center of the base. What is its total surface area?
+a: 360
+h: Find the slant height with a right triangle that has legs 5 and 12.
+s: The slant height is 13. Four faces: \(4\cdot\frac12\cdot10\cdot13=260\). Add the base: \(260+100=360\).
+q: A cube has side 5. How far apart are two opposite corners, measured through the inside of the cube?
+c: *\(5\sqrt3\) || \(5\sqrt2\) || \(15\) || \(10\)
+h: Find the diagonal of a face, then use the Pythagorean Theorem again.
+s: \(\sqrt{5^2+5^2+5^2}=5\sqrt3\).
+q: A prism has height 10, and its bases are right triangles with legs 3 and 4. What is its total surface area?
+a: 132
+h: Two triangles and three rectangles.
+s: The triangles total \(2\cdot6=12\). The rectangles total \(10(3+4+5)=120\). Together: 132.
+
+@ch 15
+title: Curved Surfaces
+pages: 380–407
+rev: 404
+sec: Cylinders; Cones; Spheres; Problems
+hook: Unroll a soup can's label and you get a rectangle. Curved surfaces are friendlier than they look.
+idea: Cylinders :: Volume: \(\pi r^2h\). The curved side unrolls into a rectangle with area \(2\pi rh\). Add \(2\pi r^2\) for the two ends.
+eg: A cylinder has radius 3 and height 5. Find its volume and curved area. >> The volume is \(45\pi\) and the curved area is \(30\pi\).
+fig: .A -3,0; .B 3,0; .C 3,5; .D -3,5; .O 0,5; ell 0,0 3 0.8; ell 0,5 3 0.8; seg AD; seg BC; seg OC; t- OC 3; t BC 5
+idea: Cones :: Volume: \(\frac13\pi r^2h\). With slant height \(l\), the curved area is \(\pi rl\), and \(l^2=r^2+h^2\).
+eg: A cone has radius 3 and height 4. Find its volume and curved area. >> The volume is \(\frac13\cdot9\pi\cdot4=12\pi\). The slant height is 5, so the curved area is \(15\pi\).
+fig: .A -3,0; .B 3,0; .T 0,4; .O 0,0; ell 0,0 3 0.7; seg AT; seg BT; dash TO; dash OB; right TOB; t- TO 4; t OB 3; t BT ?
+idea: Spheres :: Volume: \(\frac43\pi r^3\). Surface area: \(4\pi r^2\).
+eg: Find the volume and surface area of a sphere with radius 3. >> The volume is \(\frac43\cdot27\pi=36\pi\). The surface area is \(4\cdot9\pi=36\pi\).
+idea: Unroll it :: To find the shortest path on a cylinder or a cone, unroll the surface flat and draw a straight line.
+eg: A can has circumference 8 and height 3. An ant walks on the curved side from the bottom edge to the point on the top edge directly opposite. How far is it? >> Unrolled, the ant goes 4 across and 3 up: 5.
+fig: .A 0,0; .B 8,0; .C 8,3; .D 0,3; .M 4,3; .N 4,0; poly ABCD; dash MN; hiseg AM; dot AM; t AN 4; t MN 3; t- AM ?
+ex: A ball of radius 3 fits snugly inside a cylinder, touching the top, the bottom and the side. What fraction of the cylinder does the ball fill?
+fig: .A -3,0; .B 3,0; .C 3,6; .D -3,6; O 0,3; ell 0,0 3 0.6; ell 0,6 3 0.6; seg AD; seg BC; circ O 3; dot O
+step: The cylinder has radius 3 and height 6, so its volume is \(9\pi\cdot6=54\pi\).
+step: The ball's volume is \(\frac43\pi\cdot27=36\pi\).
+step: The fraction is \(\frac{36\pi}{54\pi}=\frac23\). This works for every radius.
+warn: Check whether a question wants the total surface area, including the flat ends, or only the curved part.
+q: A cylinder has radius 4 and height 10. Its volume is \(k\pi\). What is \(k\)?
+a: 160
+h: \(\pi r^2h\)
+s: \(16\cdot10=160\).
+q: A cone has radius 5 and height 12. Its total surface area, including the base, is \(k\pi\). What is \(k\)?
+a: 90
+h: Find the slant height first.
+s: The slant height is 13. Curved: \(5\cdot13=65\). Base: 25. Total: 90.
+q: A sphere has surface area \(100\pi\). Its volume is \(k\pi\). What is \(k\)? (Give a fraction.)
+a: 500/3
+h: Find the radius first.
+s: \(4r^2=100\), so \(r=5\). Then \(\frac43\cdot125=\frac{500}{3}\).
+q: A cone with radius 6 and height 9 is full of water. The water is poured into an empty cylinder with radius 6. How deep is the water in the cylinder?
+a: 3
+h: Same radius. How do the volume formulas compare?
+s: The cone holds \(\frac13\) of a cylinder with the same base and height, so the depth is \(9\div3=3\).
+q: You double the radius of a cylinder and cut its height in half. The new volume is how many times the old volume?
+a: 2
+h: The radius is squared in the formula.
+s: \(\pi(2r)^2\cdot\frac h2=2\pi r^2h\), so it is 2 times as big.
+
+@ch 16
+title: The More Things Change...
+pages: 408–434
+rev: 431
+sec: Translations; Rotations; Reflections; Dilation; Changing the Question; Construction: Transformations
+hook: Slide it, spin it, flip it, stretch it. Sometimes moving a figure turns a hard problem into an easy one.
+idea: Translations :: A translation slides every point the same distance in the same direction. Lengths and angles stay the same.
+eg: Slide \((2,3)\) right 4 and down 1. Where does it land? >> \((2+4,\,3-1)=(6,2)\).
+idea: Rotations :: A rotation turns every point through the same angle around a center. A 90° counterclockwise turn about the origin sends \((x,y)\) to \((-y,x)\).
+eg: Rotate \((3,1)\) by 90° counterclockwise about the origin. >> \((-1,3)\).
+fig: O 0,0; A 3,1; B -1,3; .X 3.6,0; .Y -1.6,0; .U 0,3.6; dash YX; dash OU; seg OA; seg OB; right AOB; dot OAB
+idea: Reflections :: A reflection flips a figure over a line. The line is the perpendicular bisector of the segment from each point to its image.
+eg: Reflect \((4,-2)\) over the \(y\)-axis. >> \((-4,-2)\).
+idea: Dilations :: A dilation stretches or shrinks a figure from a center. With scale factor \(k\), lengths are multiplied by \(k\) and areas by \(k^2\).
+eg: A triangle has area 5 and is dilated by a factor of 3. What is the new area? >> \(5\cdot3^2=45\).
+fig: O 0,0; A 2,0.4; B 1.4,1.5; C 6,1.2; D 4.2,4.5; .E 3,1.6; .F 9,4.8; dash OC; dash OD; dash OF; poly ABE; poly CDF; dot O
+ex: You walk from \(A(0,2)\) to the \(x\)-axis, and then to \(B(6,6)\). What is the shortest possible trip?
+fig: A 0,2; B 6,6; D 0,-2; P 1.5,0; .X -1,0; .Y 7,0; seg XY; hiseg AP; hiseg PB; dash DP; dash AD; dot ABPD
+step: Reflect \(A\) over the \(x\)-axis to get \(D(0,-2)\). For any point \(P\) on the axis, \(AP=DP\).
+step: So the trip \(AP+PB\) equals \(DP+PB\). That is shortest when \(D\), \(P\) and \(B\) are on one line.
+step: \(DB=\sqrt{6^2+8^2}=10\).
+warn: Translations, rotations and reflections keep size and shape. Dilations keep the shape but change the size.
+q: Slide the point \((5,-1)\) left 3 and up 4. Where does it land?
+c: *\((2,3)\) || \((8,3)\) || \((2,-5)\) || \((9,-4)\)
+h: Left makes \(x\) smaller. Up makes \(y\) bigger.
+s: \((5-3,\,-1+4)=(2,3)\).
+q: Rotate \((2,5)\) by 180° about the origin. Where does it land?
+c: *\((-2,-5)\) || \((-5,2)\) || \((5,2)\) || \((2,-5)\)
+h: The origin ends up as the midpoint.
+s: A half turn sends \((x,y)\) to \((-x,-y)\).
+q: A triangle has area 7. It is dilated by a scale factor of 3. What is the new area?
+a: 63
+h: Areas are multiplied by the square of the scale factor.
+s: \(7\cdot9=63\).
+q: You walk from \((0,3)\) to the \(x\)-axis, and then to \((8,3)\). What is the length of the shortest possible trip?
+a: 10
+h: Reflect one of the points over the \(x\)-axis.
+s: The distance from \((0,-3)\) to \((8,3)\) is \(\sqrt{64+36}=10\).
+q: The point \((7,2)\) is reflected over the vertical line \(x=3\). What is the \(x\)-coordinate of its image?
+a: -1
+h: How far is the point from the line?
+s: It is 4 to the right of the line, so its image is 4 to the left: \(3-4=-1\).
+
+@ch 17
+title: Analytic Geometry
+pages: 435–477
+rev: 475
+sec: Lines; Circles; Basic Analytic Geometry Problems; Proofs with Analytic Geometry; Distance Between a Point and a Line; Advanced Analytic Geometry Problems
+hook: Put a figure on a grid, and geometry problems turn into algebra problems.
+idea: Lines and slope :: The slope through two points is \(\frac{y_2-y_1}{x_2-x_1}\). Parallel lines have equal slopes. Slopes of perpendicular lines multiply to \(-1\).
+eg: Find the slope through \((1,2)\) and \((4,8)\), and the slope of a perpendicular line. >> The slope is \(\frac63=2\). A perpendicular line has slope \(-\frac12\).
+idea: Distance and midpoint :: The distance is \(\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\). For the midpoint, average the coordinates.
+eg: Find the distance and midpoint for \((1,2)\) and \((4,6)\). >> The distance is \(\sqrt{9+16}=5\). The midpoint is \((2.5,4)\).
+fig: A 1,2; B 4,6; .C 4,2; seg AB; dash AC; dash CB; right ACB; t AC 3; t CB 4; t AB ?; dot AB
+idea: Circles :: A circle with center \((h,k)\) and radius \(r\) has equation \((x-h)^2+(y-k)^2=r^2\).
+eg: What are the center and radius of \((x-2)^2+(y+1)^2=9\)? >> Center \((2,-1)\) and radius 3.
+idea: Point to line :: The distance from \((x_0,y_0)\) to the line \(ax+by+c=0\) is \(\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}\).
+eg: How far is the origin from \(3x+4y-10=0\)? >> \(\frac{|-10|}{\sqrt{9+16}}=\frac{10}{5}=2\).
+ex: Find the center and radius of the circle \(x^2+y^2-6x+4y=12\).
+step: Group the terms: \((x^2-6x)+(y^2+4y)=12\).
+step: Complete each square by adding 9 and 4 to both sides: \((x-3)^2+(y+2)^2=25\).
+step: The center is \((3,-2)\) and the radius is 5.
+warn: Watch the signs in a circle's equation. \((y+1)^2\) means the center's \(y\)-coordinate is \(-1\). And the right side is \(r^2\), not \(r\).
+q: How far apart are \((-2,1)\) and \((4,9)\)?
+a: 10
+h: Find the change in \(x\) and the change in \(y\).
+s: \(\sqrt{6^2+8^2}=10\).
+q: What is the slope of a line perpendicular to \(y=\frac13x+5\)?
+a: -3
+h: The slopes multiply to \(-1\).
+s: \(\frac13\cdot(-3)=-1\), so the slope is \(-3\).
+q: What is the radius of the circle \(x^2+y^2-8x+2y+8=0\)?
+a: 3
+h: Complete both squares.
+s: \((x-4)^2+(y+1)^2=16+1-8=9\), so the radius is 3.
+q: A triangle has corners \((0,0)\), \((6,0)\) and \((2,5)\). What is its area?
+fig: A 0,0; B 6,0; C 2,5; .D 2,0; poly ABC; dash CD; right CDB
+a: 15
+h: Use the side on the \(x\)-axis as the base.
+s: The base is 6 and the height is 5: \(\frac12\cdot6\cdot5=15\).
+q: How far is the point \((3,1)\) from the line \(5x+12y-1=0\)?
+a: 2
+h: Plug the point into \(\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}\).
+s: \(\frac{|15+12-1|}{13}=\frac{26}{13}=2\).
+
+@ch 18
+title: Introduction to Trigonometry
+pages: 478–504
+rev: 501
+widget: trig
+sec: Trigonometry and Right Triangles; Not Just For Right Triangles; Law of Sines and Law of Cosines
+hook: All right triangles with a 40° angle are similar, so their side ratios never change. Trigonometry gives those ratios names.
+idea: Sine, cosine, tangent :: In a right triangle, \(\sin\theta=\frac{\text{opposite}}{\text{hypotenuse}}\), \(\cos\theta=\frac{\text{adjacent}}{\text{hypotenuse}}\) and \(\tan\theta=\frac{\text{opposite}}{\text{adjacent}}\).
+eg: In a 3-4-5 triangle, \(\theta\) is across from the side of length 3. Find all three values. >> \(\sin\theta=\frac35\), \(\cos\theta=\frac45\), \(\tan\theta=\frac34\).
+fig: .A 0,0; .B 4,0; .C 4,3; poly ABC; right ABC; ang BAC θ; t AB 4; t BC 3; t AC 5
+idea: Values to know :: From the special triangles: \(\sin30^\circ=\frac12\), \(\sin45^\circ=\frac{\sqrt2}{2}\), \(\sin60^\circ=\frac{\sqrt3}{2}\). Also, \(\cos\theta=\sin(90^\circ-\theta)\).
+eg: What is \(\tan45^\circ\)? >> In a 45-45-90 triangle the legs are equal, so \(\tan45^\circ=1\).
+idea: Past 90° :: On a circle of radius 1 centered at the origin, the point at angle \(\theta\) is \((\cos\theta,\sin\theta)\). So \(\sin(180^\circ-\theta)=\sin\theta\) and \(\cos(180^\circ-\theta)=-\cos\theta\).
+eg: What is \(\cos120^\circ\)? >> \(-\cos60^\circ=-\frac12\).
+idea: Law of Sines :: In any triangle, \(\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R\), where \(R\) is the circumradius. The area is \(\frac12ab\sin C\).
+eg: \(\angle A=30^\circ\), \(\angle B=90^\circ\) and \(a=5\). What is \(b\)? >> \(\frac{5}{1/2}=\frac{b}{1}\), so \(b=10\).
+idea: Law of Cosines :: \(c^2=a^2+b^2-2ab\cos C\). When \(C=90^\circ\), this is the Pythagorean Theorem.
+eg: \(a=5\), \(b=8\) and \(\angle C=60^\circ\). What is \(c\)? >> \(25+64-2\cdot5\cdot8\cdot\frac12=49\), so \(c=7\).
+fig: C 0,0; B 5@60; A 8,0; poly ABC; ang ACB 60°; t BC 5; t AC 8; t AB ?
+ex: In \(\triangle ABC\), \(\angle A=30^\circ\), \(\angle B=45^\circ\) and \(BC=6\). Find \(AC\).
+fig: A 0,0; B 11.591,0; C 8.4853@30; poly ABC; ang BAC 30°; ang ABC 45°; t BC 6; t AC ?
+step: \(BC\) is across from \(A\), and \(AC\) is across from \(B\). Use the Law of Sines: \(\frac{6}{\sin30^\circ}=\frac{AC}{\sin45^\circ}\).
+step: \(\frac{6}{1/2}=12\), so \(AC=12\sin45^\circ\).
+step: \(AC=12\cdot\frac{\sqrt2}{2}=6\sqrt2\).
+warn: "Opposite" and "adjacent" depend on which angle you use. If you use a calculator, set it to degrees.
+q: A right triangle has sides 5, 12 and 13. What is the tangent of its smallest angle? (Give a fraction.)
+a: 5/12
+h: The smallest angle is across from the shortest side.
+s: Opposite over adjacent: \(\frac{5}{12}\).
+q: What is \(\sin30^\circ+\cos60^\circ\)?
+a: 1
+h: \(\cos60^\circ=\sin30^\circ\).
+s: \(\frac12+\frac12=1\).
+q: Two sides of a triangle are 3 and 5, and the angle between them is 120°. How long is the third side?
+fig: .C 0,0; .A 5,0; .B 3@120; poly ABC; ang ACB 120°; t AC 5; t BC 3; t AB ?
+a: 7
+h: \(\cos120^\circ=-\frac12\).
+s: \(9+25-2\cdot3\cdot5\cdot\left(-\frac12\right)=34+15=49\), so the side is 7.
+q: Two sides of a triangle are 6 and 10, and the angle between them is 30°. What is the area?
+a: 15
+h: \(\frac12ab\sin C\)
+s: \(\frac12\cdot6\cdot10\cdot\frac12=15\).
+q: In \(\triangle ABC\), \(\angle A=30^\circ\) and \(BC=10\). What is the radius of the circle through \(A\), \(B\) and \(C\)?
+a: 10
+h: \(\frac{a}{\sin A}=2R\).
+s: \(2R=\frac{10}{1/2}=20\), so \(R=10\).
+
+@ch 19
+title: Problem Solving Strategies in Geometry
+pages: 505–524
+after: Then work through the book's Challenge Problems, starting on page 521.
+sec: The Extra Line; Assigning Variables; Proofs
+hook: The final boss: hard problems that crack open when you draw one more line or name one more length.
+idea: The extra line :: Stuck? Add a line that makes something you know: a radius to a key point, a height, or a line parallel to a side.
+eg: A chord of length 16 lies in a circle of radius 10. How far is it from the center? >> Draw a radius to one end and a perpendicular to the chord. The right triangle has hypotenuse 10 and leg 8, so the distance is 6.
+fig: O 0,0; .A 8,-6; .B -8,-6; .M 0,-6; circ O 10; seg AB; dash OA; dash OM; right OMA; t- OA 10; t MA 8; dot O
+idea: Assign variables :: Name an unknown length \(x\), write the other lengths in terms of it, then find an equation.
+eg: A square sits in the right-angle corner of a right triangle with legs 3 and 6, with its opposite corner on the hypotenuse. How long is its side? >> The small triangle above the square is similar to the whole: \(\frac{x}{6}=\frac{3-x}{3}\). So \(x=2\).
+fig: .C 0,0; .A 6,0; .B 0,3; .D 2,0; .E 2,2; .F 0,2; poly ABC; shade CDEF; t AC 6; t BC 3
+idea: Find it two ways :: Compute the same thing, often an area, in two different ways and set the results equal.
+eg: A right triangle has legs 15 and 20. How long is the altitude to the hypotenuse? >> The hypotenuse is 25. \(\frac12\cdot15\cdot20=\frac12\cdot25h\), so \(h=12\).
+idea: Proofs from both ends :: Work forward from what you know and backward from what you want until the two meet.
+eg: You want to prove that two segments are equal. What is a good thing to look for? >> A pair of congruent triangles that have those segments as matching sides.
+ex: Circles with radii 9 and 4 touch each other, and both sit on a line. How far apart are the points where they touch the line?
+fig: P 0,9; Q 12,4; A 0,0; B 12,0; .H 0,4; .X -9,0; .Y 16,0; circ P 9; circ Q 4; seg XY; seg PA; seg QB; seg PQ; dash QH; right PHQ; dot PQAB
+step: Draw the radii to the line and join the centers. The centers are \(9+4=13\) apart.
+step: Add one more line: through the small center, parallel to the ground. It makes a right triangle with hypotenuse 13 and one leg \(9-4=5\).
+step: The other leg is \(\sqrt{169-25}=12\), and that is the distance along the line.
+warn: Don't assume what you are trying to prove. Every step needs a reason that doesn't depend on the conclusion.
+q: A chord of length 24 lies in a circle of radius 13. How far is the chord from the center?
+a: 5
+h: Draw a radius to one end of the chord.
+s: \(\sqrt{13^2-12^2}=5\).
+q: A square sits in the right-angle corner of a right triangle with legs 6 and 12, with its opposite corner on the hypotenuse. How long is the side of the square?
+fig: .C 0,0; .A 12,0; .B 0,6; .D 4,0; .E 4,4; .F 0,4; poly ABC; shade CDEF; t AC 12; t BC 6
+a: 4
+h: Call the side \(x\) and use similar triangles.
+s: \(\frac{x}{12}=\frac{6-x}{6}\), so \(x=12-2x\) and \(x=4\).
+q: Circles with radii 8 and 2 touch each other, and both sit on a line. How far apart are the points where they touch the line?
+fig: .P 0,8; .Q 8,2; A 0,0; B 8,0; .X -8,0; .Y 11,0; circ P 8; circ Q 2; seg XY; dash PA; dash QB; dot AB; t- PA 8
+a: 8
+h: Join the centers, then draw a line through the small center parallel to the ground.
+s: The hypotenuse is 10 and one leg is \(8-2=6\), so the distance is 8.
+q: A right triangle has legs 8 and 15. How long is the altitude to the hypotenuse? (Give a fraction.)
+a: 120/17
+h: Find the area two ways.
+s: The hypotenuse is 17. \(8\cdot15=17h\), so \(h=\frac{120}{17}\).
+q: In quadrilateral \(ABCD\), \(AB=3\), \(BC=4\), \(CD=12\), \(DA=13\) and \(\angle B=90^\circ\). What is its area? (No side crosses another, and all the angles are less than 180°.)
+fig: A 0,3; B 0,0; C 4,0; D 11.2,9.6; poly ABCD; dash AC; right ABC; t AB 3; t BC 4; t CD 12; t AD 13
+a: 36
+h: Draw \(\overline{AC}\).
+s: \(AC=5\), and 5-12-13 is a right triangle. The areas are \(6+30=36\).
+</script>
+
+<script>
+{
+const UNITS=[{n:'Lines, angles, triangles',d:'Naming things, chasing angles and proving triangles congruent',ch:[1,2,3]},{n:'Area and similarity',d:'Measuring, scaling and the Pythagorean Theorem',ch:[4,5,6]},{n:'Triangles and polygons',d:'Centers of a triangle, quadrilaterals, polygons and inequalities',ch:[7,8,9,10]},{n:'Circles',d:'Arcs, sectors, inscribed angles, tangents and power of a point',ch:[11,12,13]},{n:'Solids and motion',d:'Prisms, pyramids, spheres and transformations',ch:[14,15,16]},{n:'Coordinates, trig and strategy',d:'Geometry on a grid, sine and cosine, and the final challenge',ch:[17,18,19]}];
+const CH=[];
+{let cur,q,tgt;
+for(const line of document.getElementById('book').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  if(t.startsWith('@ch')){tgt=null;cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
+  if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push(tgt={t:a.trim(),d:b.trim()})}
+  else if(k==='fig')tgt.fig=v;
+  else if(k==='ex'){cur.ex=v;tgt=cur}
+  else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
+  else if(k==='step')cur.steps.push(v);
+  else if(k==='q'){q=tgt={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
+  else if(k==='a'||k==='h'||k==='s')q[k]=v;
+  else cur[k]=v;
+}}
+const unitOf=n=>UNITS.findIndex(u=>u.ch.includes(n));
+const $=id=>document.getElementById(id);
+const app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='geometry-quest-v1';
+let P={done:{},xp:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
+const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
+const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+function val(s){s=String(s).trim().replace(/[\s,$%°]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
+  if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){const[a,b]=s.split('/');return a/b}
+  return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
+
+/* session (quiz state) */
+let S=null;
+
+/* ---------- home ---------- */
+function mapSVG(){
+  const W=640,cols=6,rows=Math.ceil(CH.length/cols),gx=(W-80)/(cols-1),gy=92,H=rows*gy+30;
+  const pts=CH.map((c,i)=>{const r=Math.floor(i/cols),k=i%cols,col=r%2?cols-1-k:k;return{x:40+col*gx,y:46+r*gy,c}});
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+    if(a.y===b.y)d+=` L${b.x} ${b.y}`;else{const dir=a.x>W/2?1:-1;d+=` C${a.x+dir*70} ${a.y},${b.x+dir*70} ${b.y},${b.x} ${b.y}`}}
+  const nx=nextCh().n;
+  const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
+    const fill=dn?'#ffd43b':cur?'#ffffff':'#8453c9',tc=dn||cur?'#141a3a':'#ffffff';
+    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
+      ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
+      <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${tc}">${p.c.n}</text>${st}
+      <title>Chapter ${p.c.n}: ${esc(p.c.title)}</title></g>`}).join('');
+  const flag=pts[pts.length-1],fl=pts.length>1&&pts[pts.length-2].x<flag.x?flag.x+34:flag.x-64;
+  return `<svg id="map" viewBox="-22 0 ${W+44} ${H+10}" role="group" aria-label="Quest map of ${CH.length} chapters">
+    <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(${fl} ${flag.y-40})"><path d="M0 0 V40" stroke="#fff" stroke-width="3"/><path d="M0 0 L26 8 L0 16Z" fill="#ffd43b"/></g>
+    ${nodes}</svg>`;
+}
+function home(){
+  const n=nextCh(),done=Object.keys(P.done).length,started=done>0;
+  app.innerHTML=`
+  <section class="band blue"><div class="wrap hero">
+    <div>
+      <h1>Geometry Quest</h1>
+      <p class="lead">A guided path through <em>Introduction to Geometry</em>: 19 chapters, each with a short lesson, diagrams, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <div style="margin-top:18px;font-weight:600">${done} of ${CH.length} chapters complete</div>
+      <div class="bar"><i style="width:${done/CH.length*100}%"></i></div>
+      <div class="cta">
+        <button class="pri" id="goNext">${started?'Continue':'Start'}: Chapter ${n.n}</button>
+        <button class="sec" id="goMix">Mixed review</button>
+      </div>
+      <div class="steps3"><div><b>Learn</b>Key ideas in plain words</div><div><b>Watch</b>Step-by-step examples</div><div><b>Quiz</b>Hints, answers, stars</div></div>
+    </div>
+    <div>${mapSVG()}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+        <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+  </div></section>
+  <section class="band" style="background:var(--soft)"><div class="wrap">
+    <h2>How to study with the book</h2>
+    <div class="tips">
+      <div><h3>Draw it yourself</h3><p>The book poses problems first. Copy each figure onto paper, mark what you know, and try it before you read the solution.</p></div>
+      <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+    </div>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+  </div></section>`;
+  $('goNext').onclick=()=>go('ch-'+n.n);
+  $('goMix').onclick=()=>go('review');
+  app.querySelectorAll('[data-ch]').forEach(el=>{el.onclick=()=>go('ch-'+el.dataset.ch);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('ch-'+el.dataset.ch)}}});
+}
+
+/* ---------- chapter ---------- */
+function chTop(c,tab){
+  const u=UNITS[unitOf(c.n)];
+  return `<section class="band blue ch-top"><div class="wrap">
+    <div class="kick">Chapter ${c.n} of ${CH.length} · Unit ${unitOf(c.n)+1}: ${u.n} · Book pp. ${esc(c.pages)}</div>
+    <h1>${esc(c.title)}</h1>
+    <p class="hook">${esc(c.hook)}</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button class="sec" id="tHome" style="color:#fff">Quest map</button>
+    </div>
+  </div></section>`;
+}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function learn(c){
+  app.innerHTML=chTop(c,'learn')+`
+  <section class="band"><div class="wrap">
+    <div class="unit-h"><h2>Key ideas, with examples</h2><span>Try each example before you open its solution.</span><button class="ghost" id="allEg" style="margin-left:auto">Show all solutions</button></div>
+    <div class="ideas${c.ideas.length===5?' five':''}">${c.ideas.map((d,i)=>`<div class="idea"><h3><span class="k">${i+1}</span>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.eg?`<div class="eg"><div class="egl">Example</div><p>${esc(d.eg.p)}</p>${d.fig?figure(d.fig):''}<button class="egb" aria-expanded="false">Show solution</button><p class="egs" hidden>${esc(d.eg.s)}</p></div>`:''}</div>`).join('')}</div>
+    ${c.widget?W[c.widget].html():''}
+    <div class="two">
+      <div class="ex"><h2>Worked example</h2><p style="font-size:18px">${esc(c.ex)}</p>${c.fig?figure(c.fig):''}
+        <ol id="steps">${c.steps.map((s,i)=>`<li class="${i?'hide':''}">${esc(s)}</li>`).join('')}</ol>
+        <div class="qact"><button class="ghost" id="nextStep">Show next step</button><button class="ghost" id="allSteps">Show all</button></div>
+      </div>
+      <div>
+        <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
+        <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
+          <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
+          <p class="small">${c.after?esc(c.after):`After the quiz, try the Review Problems, starting on page ${esc(c.rev)}.`}</p></div>
+      </div>
+    </div>
+    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
+      ${c.n<CH.length?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
+  </div></section>`;
+  bindTop(c);
+  const lis=[...$('steps').children];
+  const upd=()=>{if(!lis.some(l=>l.classList.contains('hide'))){$('nextStep').disabled=true;$('nextStep').textContent='All steps shown'}};
+  $('nextStep').onclick=()=>{const h=lis.find(l=>l.classList.contains('hide'));if(h)h.classList.remove('hide');upd()};
+  $('allSteps').onclick=()=>{lis.forEach(l=>l.classList.remove('hide'));upd()};
+  const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
+  egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
+  $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
+  if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
+  if(c.widget)W[c.widget].init();
+  math(app);
+}
+
+/* ---------- interactive widgets ---------- */
+const rad=d=>d*Math.PI/180;
+/* drag helper: any element with data-h can be dragged or moved with the arrow keys */
+function draggable(svg,move){
+  let cur=null;
+  const pos=e=>{const r=svg.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(!h)return;cur=h.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(cur!==null)move(cur,...pos(e))});
+  const end=()=>{cur=null};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('keydown',e=>{const h=e.target.closest('[data-h]'),d={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];if(!h||!d)return;
+    e.preventDefault();const k=h.dataset.h;move(k,+h.dataset.x+d[0],+h.dataset.y+d[1]);const n=svg.querySelector(`[data-h="${k}"]`);if(n)n.focus()});
+}
+const handle=(k,x,y,l)=>`<g class="handle" data-h="${k}" data-x="${x}" data-y="${y}" tabindex="0" role="button" aria-label="Move point ${l}. Use the arrow keys."><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="hd" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+5}" text-anchor="middle" class="hl">${l}</text></g>`;
+const fit=(svg,H)=>{const w=svg.clientWidth||320;svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.setAttribute('height',H);return w};
+const slider=(id,label,min,max,v)=>`<label for="${id}">${label}: <span id="${id}v">${v}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"></label>`;
+const box=(t,sv,label,ctl)=>`<div class="plot"><h2>${t}</h2><div class="eq" id="weq"></div><p class="small" id="wnote" style="margin-top:0"></p><svg id="${sv}" aria-label="${label}"></svg>${ctl}</div>`;
+const W={
+tri:{html:()=>box('Try it: pull a triangle apart','tsvg','Triangle with three movable corners',''),
+ init(){const svg=$('tsvg'),p=[[.22,.82],[.8,.82],[.42,.18]],H=300;
+  const draw=()=>{if(!svg.isConnected)return;const w=fit(svg,H),q=p.map(a=>[a[0]*w,a[1]*H]),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),
+    a=d(q[1],q[2]),b=d(q[0],q[2]),c=d(q[0],q[1]),an=(o,x,y)=>Math.acos(Math.max(-1,Math.min(1,(x*x+y*y-o*o)/(2*x*y))))*180/Math.PI;
+    const A=Math.round(an(a,b,c)),B=Math.round(an(b,a,c)),C=180-A-B,mx=Math.max(A,B,C);
+    $('weq').textContent=`${A}° + ${B}° + ${C}° = 180°`;
+    const kind=mx>90?'obtuse':mx===90?'right':'acute',iso=A===B&&B===C?'equilateral ':A===B||B===C||A===C?'isosceles ':'';
+    $('wnote').textContent=`Drag a corner. The angles always add to 180°. Right now this is an ${iso}${kind} triangle, and the exterior angle at C is ${180-C}° = ${A}° + ${B}°.`.replace('an right','a right');
+    const g=[(q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3];
+    const u=[q[2][0]-q[0][0],q[2][1]-q[0][1]],L=Math.hypot(...u)||1;
+    svg.innerHTML=`<path d="M${q.map(v=>v.join(' ')).join(' L')}Z" class="poly"/><path d="M${q[2]} l${u[0]/L*60} ${u[1]/L*60}" class="dash"/>`+
+      [A,B,C].map((v,i)=>{const k=[g[0]-q[i][0],g[1]-q[i][1]],l=Math.hypot(...k)||1;return `<text x="${q[i][0]+k[0]/l*38}" y="${q[i][1]+k[1]/l*38+5}" text-anchor="middle" class="an">${v}°</text>`}).join('')+
+      q.map((v,i)=>handle(i,v[0],v[1],'ABC'[i])).join('')};
+  draggable(svg,(k,x,y)=>{const w=svg.clientWidth,n=[Math.max(20,Math.min(w-20,x)),Math.max(20,Math.min(H-20,y))],o=[0,1,2].filter(i=>i!=k).map(i=>[p[i][0]*w,p[i][1]*H]);
+    const area=Math.abs((o[1][0]-o[0][0])*(n[1]-o[0][1])-(o[1][1]-o[0][1])*(n[0]-o[0][0]));
+    if(area<2500||o.some(v=>Math.hypot(v[0]-n[0],v[1]-n[1])<50))return;p[k]=[n[0]/w,n[1]/H];draw()});
+  const tro=new ResizeObserver(draw);tro.observe(svg)}},
+insc:{html:()=>box('Try it: the angle that won\'t change','isvg','Circle with an inscribed angle',`<div class="sliders">${slider('i_a','Arc AB in degrees',40,300,110)}${slider('i_p','Position of P',5,95,40)}</div>`),
+ init(){const svg=$('isvg'),H=320,R=122;
+  const draw=()=>{if(!svg.isConnected)return;const w=fit(svg,H),arc=+$('i_a').value,t=+$('i_p').value;$('i_av').textContent=arc+'°';$('i_pv').textContent=t+'%';
+    const cx=w/2,cy=H/2,at=d=>[cx+R*Math.cos(rad(d)),cy-R*Math.sin(rad(d))],A=at(270-arc/2),B=at(270+arc/2),P=at(270+arc/2+(360-arc)*t/100);
+    $('weq').textContent=`∠APB = ${arc}° ÷ 2 = ${arc/2}°`;
+    $('wnote').textContent=arc===180?'AB is a diameter, so the angle at P is a right angle wherever P goes.':`Move P around the circle. The angle at P stays ${arc/2}°, half the yellow arc. The central angle AOB equals the arc.`;
+    const lab=(q,l)=>`<text x="${cx+(q[0]-cx)*1.13}" y="${cy+(q[1]-cy)*1.13+5}" text-anchor="middle" class="pt">${l}</text>`;
+    svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" class="circ"/><path d="M${A} A${R} ${R} 0 ${arc>180?1:0} 0 ${B}" class="hiarc"/>
+      <path d="M${A} L${cx} ${cy} L${B}" class="dash"/><path d="M${A} L${P} L${B}" class="seg"/><circle cx="${cx}" cy="${cy}" r="3.5" class="dot"/>${lab(A,'A')}${lab(B,'B')}
+      <text x="${cx+12}" y="${cy-8}" class="pt">O</text>${handle('P',P[0],P[1],'P')}`};
+  draggable(svg,(k,x,y)=>{const arc=+$('i_a').value,d=Math.atan2(H/2-y,x-svg.clientWidth/2)*180/Math.PI;let t=((d-270-arc/2)%360+360)%360/(360-arc)*100;
+    if(t>100)t=t>(100+36000/(360-arc))/2?5:95;$('i_p').value=Math.max(5,Math.min(95,Math.round(t)));draw()});
+  ['i_a','i_p'].forEach(id=>$(id).addEventListener('input',draw));
+  const iro=new ResizeObserver(draw);iro.observe(svg)}},
+power:{html:()=>box('Try it: the product that stays the same','wsvg','Circle and a line through point P',`<div class="sliders">${slider('w_d','Distance from O to P',0,9,8)}${slider('w_t','Turn the line',-95,95,45)}</div>`),
+ init(){const svg=$('wsvg'),H=300;
+  const draw=()=>{if(!svg.isConnected)return;const w=fit(svg,H),r=5,d=+$('w_d').value,k=+$('w_t').value,s=Math.min((w-44)/15,26);$('w_dv').textContent=d;
+    const lim=d>r?Math.asin(r/d):Math.PI/2,t=lim*k/100;$('w_tv').textContent=Math.round(t*180/Math.PI)+'°';
+    const ox=w/2-(d>r?(d-r)/2:0)*s,oy=H/2,m=d*Math.cos(t),h=Math.sqrt(r*r-(d*Math.sin(t))**2),pt=q=>[ox+(d-q*Math.cos(t))*s,oy-q*Math.sin(t)*s];
+    const u=m-h,v=m+h,A=pt(u),B=pt(v),P=pt(0),pw=Math.abs(d*d-r*r);
+    $('weq').textContent=d===r?'P is on the circle: PA · PB = 0':`PA · PB = ${Math.abs(u).toFixed(2)} × ${Math.abs(v).toFixed(2)} ≈ ${pw}`;
+    $('wnote').textContent=`The circle has radius 5. Turn the line: PA and PB change, but their product stays ${d>r?`${d}² − 5²`:`5² − ${d}²`} = ${pw}.${d>r?` The tangent from P has length √${pw}.`:''}`;
+    const e=d>r?P:pt(u-1.2),f=pt(v+1.2),lab=(q,l)=>{const dx=q[0]-ox,dy=q[1]-oy;return `<text x="${q[0]+dx/(r*s)*15}" y="${q[1]+dy/(r*s)*15+5+(Math.abs(dy)<14?-14:0)}" text-anchor="middle" class="pt">${l}</text>`};
+    svg.innerHTML=`<circle cx="${ox}" cy="${oy}" r="${r*s}" class="circ"/><path d="M${e} L${f}" class="dash"/><path d="M${P} L${B}" class="seg"/><path d="M${P} L${A}" class="hiseg"/>
+      <circle cx="${ox}" cy="${oy}" r="3.5" class="dot"/>${d?`<text x="${ox-12}" y="${oy+18}" class="pt" text-anchor="middle">O</text>`:''}
+      ${d===r?'':[A,B].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" class="dot"/>`).join('')+lab(A,'A')+lab(B,'B')}
+      <circle cx="${P[0]}" cy="${P[1]}" r="6" class="pdot"/><text x="${P[0]+4}" y="${P[1]+24}" text-anchor="middle" class="pt">P</text>`};
+  ['w_d','w_t'].forEach(id=>$(id).addEventListener('input',draw));
+  const pro=new ResizeObserver(draw);pro.observe(svg)}},
+trig:{html:()=>box('Try it: sine and cosine on the unit circle','csvg','Half circle of radius 1 with a point at the chosen angle',`<div class="sliders">${slider('c_t','Angle in degrees',0,180,40)}</div>`),
+ init(){const svg=$('csvg');
+  const draw=()=>{if(!svg.isConnected)return;const w0=svg.clientWidth||320,R=Math.min((w0-70)/2,210),H=R+64,w=fit(svg,H),t=+$('c_t').value;$('c_tv').textContent=t+'°';
+    const cx=w/2,cy=R+30,c=Math.cos(rad(t)),n=Math.sin(rad(t)),px=cx+R*c,py=cy-R*n,z=v=>(Math.abs(v)<5e-4?0:v).toFixed(3).replace('-','−');
+    $('weq').textContent=`sin ${t}° ≈ ${z(n)}   cos ${t}° ≈ ${z(c)}`;
+    $('wnote').textContent=t===90?'At 90° the point is straight up, so cosine is 0. Tangent is undefined here, because you would divide by 0.':`Sine is the height (yellow) and cosine is the sideways distance. tan ${t}° = sine ÷ cosine ≈ ${z(n/c)}.${t>90?' Past 90°, cosine is negative.':''}`;
+    svg.innerHTML=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" class="circ"/><path d="M${cx-R-16} ${cy} H${cx+R+16} M${cx} ${cy} V${cy-R-14}" class="axis"/>
+      <path d="M${cx} ${cy} L${px} ${cy}" class="cosl"/><path d="M${px} ${cy} L${px} ${py}" class="hiarc"/><path d="M${cx} ${cy} L${px} ${py}" class="seg"/>
+      ${t?`<path d="M${cx+26} ${cy} A26 26 0 0 0 ${cx+26*c} ${cy-26*n}" class="arc"/>`:''}
+      <text x="${cx+R*c/2}" y="${cy+20}" text-anchor="middle" class="ln">${t===90?'':'cos'}</text><text x="${px+(c>=0?1:-1)*(n>.35?-8:14)}" y="${cy-R*n/2+5}" text-anchor="${(c>=0)===(n>.35)?'end':'start'}" class="ln">${n>.12?'sin':''}</text>${handle('T',px,py,'')}`};
+  draggable(svg,(k,x,y)=>{const R=Math.min((svg.clientWidth-70)/2,210);let d=Math.atan2(R+30-y,x-svg.clientWidth/2)*180/Math.PI;if(d<0)d=d<-90?180:0;$('c_t').value=Math.round(d);draw()});
+  $('c_t').addEventListener('input',draw);
+  const cro=new ResizeObserver(draw);cro.observe(svg)}}
+};
+
+/* ---------- diagrams: small text language -> SVG ---------- */
+const names=s=>s.match(/[A-Z]\d?/g)||[];
+function figData(src){
+  const P={},shown=[],ops=[];
+  for(const part of src.split(';')){const w=part.trim().split(/\s+/),m=w[0].match(/^(\.?)([A-Z]\d?)$/);
+    if(!m){ops.push(w);continue}
+    const p=w[1].match(/^(?:([A-Z]\d?|0)\+)?([\d.]+)@(-?[\d.]+)$/);let xy;
+    if(p){const o=p[1]&&p[1]!=='0'?P[p[1]]:[0,0],t=p[3]*Math.PI/180;xy=[o[0]+p[2]*Math.cos(t),o[1]+p[2]*Math.sin(t)]}
+    else xy=w[1].split(',').map(Number);
+    P[m[2]]=xy;if(!m[1])shown.push(m[2])}
+  return{P,shown,ops}}
+function figure(src){
+  const{P,shown,ops}=figData(src),pts=Object.values(P);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  const inc=(x,y,rx=0,ry=rx)=>{x0=Math.min(x0,x-rx);x1=Math.max(x1,x+rx);y0=Math.min(y0,y-ry);y1=Math.max(y1,y+ry)};
+  pts.forEach(p=>inc(...p));
+  for(const o of ops){if(/^(circ|disk|hdisk|ring)$/.test(o[0]))inc(...P[o[1]],+o[2]);if(o[0]==='ell')inc(...o[1].split(',').map(Number),+o[2],+o[3])}
+  const s=Math.min(230/(x1-x0||1),165/(y1-y0||1)),pad=30,Wd=(x1-x0)*s+pad*2,H=(y1-y0)*s+pad*2;
+  const X=p=>pad+(p[0]-x0)*s,Y=p=>pad+(y1-p[1])*s,f=n=>n.toFixed(1),at=n=>[X(P[n]),Y(P[n])];
+  const path=n=>names(n).map(k=>at(k).map(f).join(' ')).join(' L');
+  const mid=[pts.reduce((a,p)=>a+X(p),0)/pts.length,pts.reduce((a,p)=>a+Y(p),0)/pts.length];
+  const text=(x,y,t,c='',a='middle')=>`<text x="${f(x)}" y="${f(y+5)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+  const unit=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/d,(b[1]-a[1])/d]};
+  let fill='',line='',top='';
+  const occ={};/* directions already used at each point */
+  const use=(a,b)=>{(occ[a]=occ[a]||[]).push(unit(at(a),at(b)));(occ[b]=occ[b]||[]).push(unit(at(b),at(a)))};
+  for(const[op,a,b,c,d]of ops){
+    const rest=(b||'');
+    if(op==='poly'||op==='shade'||op==='plain'){fill+=`<path d="M${path(a)}Z" class="${op}"/>`;const n=names(a);n.forEach((k,i)=>use(k,n[(i+1)%n.length]))}
+    else if(op==='seg'||op==='dash'||op==='hiseg'){line+=`<path d="M${path(a)}" class="${op}"/>`;const n=names(a);for(const k in P)if(n.includes(k))use(k,n[0]===k?n[1]:n[0]);
+      for(const k of shown)if(!n.includes(k)){const u=at(n[0]),v=at(n[1]),q=at(k),L=Math.hypot(v[0]-u[0],v[1]-u[1]),t=((q[0]-u[0])*(v[0]-u[0])+(q[1]-u[1])*(v[1]-u[1]))/L/L;
+        if(t>0&&t<1&&Math.hypot(u[0]+t*(v[0]-u[0])-q[0],u[1]+t*(v[1]-u[1])-q[1])<2)(occ[k]=occ[k]||[]).push(unit(q,u),unit(q,v))}}
+    else if(op==='circ'||op==='disk'||op==='hdisk'){const q=at(a);fill+=`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(b*s)}" class="${op}"/>`}
+    else if(op==='ring'){const q=at(a);fill+=`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(b*s)}" class="hdisk"/><circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(c*s)}" class="disk"/>`}
+    else if(op==='ell'){const q=a.split(',').map(Number);line+=`<ellipse cx="${f(X(q))}" cy="${f(Y(q))}" rx="${f(b*s)}" ry="${f(c*s)}" class="ell"/>`}
+    else if(op==='sector'){const q=P[a],e=t=>{const p=[q[0]+b*Math.cos(t*Math.PI/180),q[1]+b*Math.sin(t*Math.PI/180)];return f(X(p))+' '+f(Y(p))};
+      fill+=`<path d="M${f(X(q))} ${f(Y(q))} L${e(+c)} A${f(b*s)} ${f(b*s)} 0 ${d-c>180?1:0} 0 ${e(+d)}Z" class="shade"/>`}
+    else if(op==='right'){const[p,q,r]=names(a).map(at),u=unit(q,p),v=unit(q,r),k=11;
+      line+=`<path d="M${f(q[0]+u[0]*k)} ${f(q[1]+u[1]*k)} l${f(v[0]*k)} ${f(v[1]*k)} l${f(-u[0]*k)} ${f(-u[1]*k)}" class="thin"/>`}
+    else if(op==='ang'){const[p,q,r]=names(a).map(at),u=unit(q,p),v=unit(q,r),k=17,cr=u[0]*v[1]-u[1]*v[0],half=Math.acos(Math.max(-1,Math.min(1,u[0]*v[0]+u[1]*v[1])))/2;
+      line+=`<path d="M${f(q[0]+u[0]*k)} ${f(q[1]+u[1]*k)} A${k} ${k} 0 0 ${cr>0?1:0} ${f(q[0]+v[0]*k)} ${f(q[1]+v[1]*k)}" class="arc"/>`;
+      if(rest){const w=rest.length*4.2,m=unit([0,0],[u[0]+v[0],u[1]+v[1]]),k2=Math.max(24+w*Math.abs(m[0])+4*Math.abs(m[1]),Math.min(62,(w*Math.abs(m[1])+8*Math.abs(m[0]))/Math.sin(half)+4));top+=text(q[0]+m[0]*k2,q[1]+m[1]*k2,rest,'an')}}
+    else if(op==='tick'){const[p,q]=names(a).map(at),u=unit(p,q),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];
+      for(let i=0;i<b;i++){const o=(i-(b-1)/2)*5,cx=m[0]+u[0]*o,cy=m[1]+u[1]*o;line+=`<path d="M${f(cx-u[1]*6)} ${f(cy+u[0]*6)} L${f(cx+u[1]*6)} ${f(cy-u[0]*6)}" class="thin"/>`}}
+    else if(op==='dot')names(a).forEach(k=>{const q=at(k);top+=`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="3.5" class="dot"/>`});
+    else if(op==='t'||op==='t-'){const[p,q]=names(a).map(at),u=unit(p,q),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];let n=[-u[1],u[0]];
+      let dd=(mid[0]-m[0])*n[0]+(mid[1]-m[1])*n[1];if(Math.abs(dd)<1)dd=n[1]>0?-1:1;if((dd>0)!==(op==='t-'))n=[-n[0],-n[1]];
+      const k=11+Math.abs(n[0])*rest.length*3.2;top+=text(m[0]+n[0]*k,m[1]+n[1]*k,rest,'ln')}
+    else if(op==='txt'){const q=a.split(',').map(Number);top+=text(X(q),Y(q),[...arguments[0].matchAll(/txt \S+ ([^;]+)/g)].find(z=>z[0].startsWith('txt '+a+' '))[1].trim(),'ln')}
+  }
+  for(const k of shown){const q=at(k),us=(occ[k]||[]).map(u=>Math.atan2(u[1],u[0])).sort((a,b)=>a-b);let t=-Math.PI/4;
+    if(us.length){let best=-1;us.forEach((a,i)=>{const nx=i+1<us.length?us[i+1]:us[0]+2*Math.PI,g=nx-a;if(g>best+.01){best=g;t=a+g/2}})}
+    if(us.length===2&&Math.abs(Math.abs(us[0]-us[1])-Math.PI)<.02&&Math.sin(t)>0)t+=Math.PI;
+    top+=text(q[0]+Math.cos(t)*14,q[1]+Math.sin(t)*14,k,'pt')}
+  return `<svg class="fig" viewBox="0 0 ${f(Wd)} ${f(H)}" style="width:${Math.round(Wd)}px" role="img" aria-label="Diagram for this problem">${fill}${line}${top}</svg>`;
+}
+
+/* ---------- quiz ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
+const qOf=s=>CH[s.ch-1].qs[s.i];
+function quiz(c){
+  const mode=c?'ch-'+c.n:'review';
+  if(!S||S.mode!==mode){
+    if(c)S=newSession(mode,c.qs);
+    else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
+  }
+  const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
+    <p class="hook">${Object.keys(P.done).length>=3?'Ten random questions from the chapters you have finished.':'Ten random questions from across the whole book. Finish 3 chapters and this review will use only those chapters.'}</p>
+    <div class="tabs"><button class="sec" id="tHome" style="color:#fff">Quest map</button><button class="sec" id="reroll" style="color:#fff">New set</button></div></div></section>`;
+  app.innerHTML=top+`<section class="band"><div class="wrap qwrap" id="qarea"></div></section>`;math(app.firstElementChild);
+  if(c)bindTop(c);else{$('tHome').onclick=()=>go('home');$('reroll').onclick=()=>{S=null;quiz(null)}}
+  S.done?results(c):question(c);
+}
+const CHEERS=['Woohoo! 🎉','Good job! 🌟','Awesome work! 🚀','You nailed it! 🎯','Yes! Math superstar! ⭐','Boom! Correct! 💥','Way to go! 🙌','Brilliant! 🧠','High five! ✋','Fantastic! 🏆','You rock! 🎸','Spot on! ✨'];
+const NUDGES=['Nice try! Try again! 💪','So close! Give it another go! 🌈','Almost! You can do it! 🙂','Not yet, but keep going! 🚀','Good thinking! Try once more! 🤔'];
+const lastPick={};
+function pick(list){let i;do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===lastPick[list[0]]);lastPick[list[0]]=i;return list[i]}
+const ptsOf=x=>x.res?(x.hint||x.tries?5:10):0;
+function question(c){
+  const s=S.qs[S.at],q=qOf(s),L='ABCD',a=$('qarea'),fin=s.res!==null&&s.res!==undefined;
+  const dots=S.qs.map((x,i)=>`<i class="${x.res===true?'ok':x.res===false?'no':i===S.at?'cur':''}"></i>`).join('');
+  let body;
+  if(q.c){body=`<div class="opts">${s.perm.map((k,j)=>{const ks=String(k);let cl='',off=fin;
+      if(fin){if(k===q.ans)cl='right';else if(ks===s.input||ks===s.wrong)cl='wrong'}
+      else if(ks===s.wrong){cl='wrong';off=true}
+      return `<button class="opt ${cl}" data-k="${k}" ${off?'disabled':''}><span class="l">${L[j]}</span><span>${esc(q.c[k])}</span></button>`}).join('')}</div>`}
+  else body=`<form class="numrow" id="nf"><input id="ans" inputmode="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" value="${esc(s.input)}" ${fin?'disabled':''}>
+      <button class="pri" ${fin?'disabled':''}>${s.tries&&!fin?'Check again':'Check'}</button></form><p class="small">Whole numbers, decimals or fractions like 3/8. You don't need to type units.</p>`;
+  let fb='';
+  if(fin&&s.res)fb=`<div class="fb ok" role="status"><strong class="pop">${esc(s.cheer)}</strong><span class="xpt">+${ptsOf(s)} XP${s.tries?' · got it on the second try!':''}</span><p>${esc(q.s)}</p></div>`;
+  else if(fin)fb=`<div class="fb no" role="status"><strong>Good effort! Let's learn this one together. 💛</strong>
+      <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
+  else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
+  a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+      <div class="qtext">${esc(q.q)}</div>${q.fig?figure(q.fig):''}${body}
+      ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
+      <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
+    </div>`;
+  const grade=(ok,inp)=>{
+    s.input=inp;
+    if(ok){s.res=true;s.cheer=pick(CHEERS);P.xp+=ptsOf(s)}
+    else if(!s.tries){s.tries=1;s.wrong=inp;s.nudge=pick(NUDGES)}
+    else s.res=false;
+    save();stats();question(c);snap()};
+  if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
+  else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
+      if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
+      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=0.005),v)};
+    $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
+    if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
+  if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
+  if($('nextB')){$('nextB').onclick=()=>{if(S.at<S.qs.length-1)S.at++;else finish(c);question2(c)};$('nextB').focus({preventScroll:true})}
+  math(a);
+}
+function question2(c){S.done?results(c):question(c);snap()}
+function finish(c){
+  S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
+  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+}
+function results(c){
+  const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
+  const msg=st===3?'Perfect score! You\'re a geometry champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
+  a.innerHTML=`<div class="res">
+    <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
+    <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
+    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems, starting on page ${esc(c.rev)}.`}</p>`:''}
+    <div class="qact">
+      <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
+      ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
+      ${c&&c.n<CH.length?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+    </div>
+    <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
+      ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
+  </div>`;
+  $('again').onclick=()=>{S=null;quiz(c)};
+  if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
+  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('mapB'))$('mapB').onclick=()=>go('home');
+  if(st===3&&!S.boom){S.boom=1;confetti()}
+  math(a);
+}
+function confetti(){const d=document.createElement('div');d.className='confetti';const cs=['#ffd43b','#6a35b5','#ff6b5e','#3fd3a3','#ffffff'];
+  d.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.4}s"></i>`).join('');
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+/* ---------- routing ---------- */
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash.slice(1);let m;
+  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  else if(h==='review')quiz(null);
+  else home();
+  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  stats();snap();
+  window.scrollTo({top:0});
+}
+$('mixBtn').onclick=()=>go('review');
+addEventListener('hashchange',route);
+
+/* keep quiz progress across page updates */
+const hot=window.claude&&window.claude.hot;
+function snap(){if(hot)hot.snapshot(()=>({S}))}
+function start(d){if(d&&d.S)S=d.S;route()}
+const boot=()=>{hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{})};
+let tries=0;
+const wait=()=>{if(window.renderMathInElement||tries++>40)boot();else setTimeout(wait,75)};
+wait();
+}
+</script>
+</body>
+</html>

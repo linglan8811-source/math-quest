@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra Quest</title>
+<meta name="claude:search" content="An interactive algebra course that follows the 22 chapters of an Introduction to Algebra textbook. Students walk a winding quest map, read short lessons with an example for every key idea, worked examples and interactive graphs, then take 5-question quizzes with hints, cheers for right answers, a second try after a miss, explanations, stars and XP. A study companion, lesson planner and practice quiz app for middle school math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1233);--ink:light-dark(#141a3a,#eef0ff);--mute:light-dark(#555c80,#a9b0dc);--co:light-dark(#2b44d9,#2f46c9);--coi:#ffffff;--hi:#ffd43b;--soft:light-dark(#eef1ff,#161d52);--line:light-dark(#d6dbf5,#2a3373);--good:light-dark(#0b8a67,#3fd3a3);--bad:light-dark(#d63a2e,#ff7a6e);--badbg:light-dark(#fff0ee,#3a1a2a);--goodbg:light-dark(#e8f8f2,#103a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.blue{background:var(--co);color:var(--coi);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.pri{background:var(--hi);color:#141a3a}
+.pri:hover{filter:brightness(1.05)}
+.sec{background:transparent;color:inherit;border-color:currentColor}
+.ghost{background:var(--soft);color:var(--ink)}
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip b{color:var(--co)}
+:root[data-theme=dark] .chip b{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip b{color:var(--hi)}}
+header button{min-height:40px;padding:6px 14px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--hi);border-radius:99px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.blue .sec{color:#fff}
+#map{width:100%;height:auto;display:block}
+#map .node{cursor:pointer}
+#map .node:focus{outline:none}
+#map .node:focus circle.ring{stroke:var(--hi);stroke-width:4}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.steps3 div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps3 b{display:block;font-size:16px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* units */
+.unit{margin-top:34px}
+.unit:first-child{margin-top:0}
+.unit-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.unit-h span{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card:hover{border-color:var(--co)}
+.card .n{font-weight:800;color:var(--co);font-size:14px}
+:root[data-theme=dark] .card .n{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .n{color:var(--hi)}}
+.card h3{margin:2px 0 6px}
+.card .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.stars{letter-spacing:2px;color:var(--line);font-size:16px}
+.stars .on{color:#f5b400}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
+.tips h3{margin-bottom:4px}
+.tips p{color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+/* chapter */
+.ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
+.ch-top h1{margin:6px 0 10px}
+.ch-top .hook{font-size:18px;max-width:40em}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.15);color:#fff}
+.tabs button[aria-selected=true]{background:var(--hi);color:#141a3a}
+.secs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.secs span{background:rgba(255,255,255,.14);border-radius:8px;padding:3px 10px;font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.idea{background:var(--soft);border-radius:16px;padding:16px 18px}
+.idea h3{margin-bottom:6px}
+.idea{display:flex;flex-direction:column}
+.eg{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.egl{font-weight:800;font-size:14px;color:var(--co)}
+:root[data-theme=dark] .egl{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .egl{color:var(--hi)}}
+.eg p{margin:.3em 0}
+.egb{background:var(--bg);color:var(--ink);border-color:var(--line);min-height:40px;padding:6px 14px;font-size:14px}
+.egb:hover{border-color:var(--co)}
+.egs{background:var(--bg);border-radius:10px;padding:8px 12px}
+.idea .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ex{border:2px solid var(--line);border-radius:16px;padding:18px}
+.ex ol{padding-left:22px;margin:10px 0}
+.ex li{margin:6px 0}
+.ex li.hide{display:none}
+.warn{background:var(--badbg);border-radius:16px;padding:16px 18px}
+.warn h3{color:var(--bad);margin-bottom:4px}
+.book{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:16px}
+.plot{border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:34px}
+.plot svg{width:100%;display:block;touch-action:none}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 18px;margin-top:10px}
+.sliders label{display:block;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--co);height:32px}
+.eq{font-size:22px;font-weight:800;margin:4px 0 8px;color:var(--co)}
+:root[data-theme=dark] .eq{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eq{color:var(--hi)}}
+.go{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.go .pri,.qbox .pri{background:var(--co);color:#fff}
+/* quiz */
+.qwrap{max-width:780px;margin:0 auto}
+.dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dots i{width:34px;height:8px;border-radius:99px;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}.dots i.cur{background:var(--co)}
+.qbox{border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.qbox .from{color:var(--mute);font-size:14px;font-weight:600}
+.qtext{font-size:20px;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--soft);color:var(--ink);font-weight:400;font-size:17px;display:flex;gap:12px;align-items:center;padding:10px 14px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--co)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:10px;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:18px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;flex:1 1 180px}
+.small{font-size:14px;color:var(--mute);margin-top:6px}
+.hint{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--goodbg)}.fb.no{background:var(--badbg)}.fb.try{background:var(--soft)}
+.fb.try strong{color:var(--co)}
+.fb .xpt{font-weight:600;font-size:14px;color:var(--good)}
+.fb .pop{font-size:24px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fb .pop{animation:none}}
+.fb strong{display:block;font-size:18px}
+.fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}
+.qact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.res{text-align:center}
+.big-stars{font-size:56px;letter-spacing:8px;color:var(--line);line-height:1.2}
+.big-stars .on{color:#f5b400}
+.score{font-size:20px;margin:6px 0 2px}
+.rev{text-align:left;margin-top:24px;display:grid;gap:10px}
+.rev div{border-radius:12px;padding:12px 14px;background:var(--soft)}
+.rev .no{background:var(--badbg)}
+.res .qact{justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.katex{font-size:1.08em}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2b44d9"/><path d="M8 21 L15 9 L22 21" stroke="#ffd43b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="9" r="2.6" fill="#fff"/></svg>Algebra Quest</a>
+  <span class="chip">XP <b id="xp">0</b></span>
+  <span class="chip">★ <b id="st">0</b>/66</span>
+  <button class="ghost" id="mixBtn">Mixed review</button>
+</div></header>
+
+<main id="app"><div class="band"><div class="wrap"><p>Loading the quest map…</p></div></div></main>
+
+<footer class="band"><div class="wrap">Lessons and questions are original and follow the chapter order of <em>Introduction to Algebra</em>. Page numbers point to the matching pages in the book, so you can read the full section and try its exercises. Progress is saved in this browser only.</div></footer>
+
+<script type="text/plain" id="book">
+@ch 1
+title: Follow the Rules
+pages: 1–30
+rev: 28
+sec: Numbers; Order of Operations; When Does Order Matter?; Distribution and Factoring; Equations
+hook: Math has traffic rules. Break them and two people get two different answers to the same problem.
+idea: Order of operations :: Parentheses first, then exponents, then multiplication and division from left to right, then addition and subtraction from left to right.
+eg: Evaluate \(6+18\div3^2\). >> Exponent first: \(3^2=9\). Then \(18\div9=2\), so \(6+2=8\).
+idea: When order matters :: Addition and multiplication don't care about order: \(a+b=b+a\) and \((ab)c=a(bc)\). Subtraction and division do: \(8-3\ne 3-8\).
+eg: Compute \(25\cdot37\cdot4\) in your head. >> Reorder the factors: \((25\cdot4)\cdot37=100\cdot37=3700\).
+idea: Distribute and factor :: \(a(b+c)=ab+ac\). Read it backwards to factor: \(6x+9=3(2x+3)\). It's also a mental-math superpower: \(17\cdot 99=17\cdot100-17\).
+eg: Compute \(17\cdot99\) without a calculator. >> \(17(100-1)=1700-17=1683\).
+idea: Keep equations balanced :: An equation is a balance scale. Whatever you do to one side, do to the other side too.
+eg: Solve \(x+9=23\). >> Subtract 9 from both sides: \(x=14\).
+ex: Evaluate \(20-3\cdot(4-2)^2\div 6\).
+step: Parentheses first: \(4-2=2\).
+step: Exponent: \(2^2=4\), so we have \(20-3\cdot4\div6\).
+step: Multiply and divide left to right: \(3\cdot4=12\), then \(12\div6=2\).
+step: Subtract: \(20-2=18\).
+warn: \(-3^2=-9\), not \(9\). The exponent only touches the 3. If you want the square of negative three, write \((-3)^2=9\).
+q: Evaluate \(8+12\div4\cdot2-1\).
+a: 13
+h: Do \(12\div4\) first, then multiply by 2.
+s: \(12\div4=3\), \(3\cdot2=6\), so \(8+6-1=13\).
+q: What is \(-2^4\)?
+c: *\(-16\) || \(16\) || \(-8\) || \(8\)
+h: Does the exponent apply to the minus sign?
+s: The exponent applies only to 2: \(-(2^4)=-16\).
+q: Use the distributive property to compute \(37\cdot99+37\).
+a: 3700
+h: Factor out 37.
+s: \(37\cdot99+37\cdot1=37(99+1)=37\cdot100=3700\).
+q: Which statement is true for every pair of numbers \(a\) and \(b\)?
+c: *\(a+b=b+a\) || \(a-b=b-a\) || \(a\div b=b\div a\) || \(a-(b-c)=(a-b)-c\)
+h: Which operations are commutative?
+s: Addition is commutative. Try \(a=5,b=2\) on the others and they fail.
+q: Evaluate \(\dfrac{2+4\cdot3^2}{2}\).
+a: 19
+h: The fraction bar acts like parentheses around the top.
+s: \(3^2=9\), \(4\cdot9=36\), \(2+36=38\), and \(38\div2=19\).
+
+@ch 2
+title: x Marks the Spot
+pages: 31–57
+rev: 54
+sec: Expressions; Arithmetic with Expressions; Distribution, Subtraction, and Factoring; Fractions
+hook: A variable is a mystery box. Algebra lets you work with the box before you even open it.
+idea: Variables hold numbers :: \(3x+5\) is an expression whose value depends on \(x\). To evaluate it, swap in the number: if \(x=4\), it's \(17\).
+eg: Evaluate \(4x-3\) when \(x=-2\). >> \(4(-2)-3=-8-3=-11\).
+idea: Combine like terms :: \(4x+7x=11x\) because both count \(x\)'s. But \(4x+7\) can't be merged: \(x\)'s and plain numbers are different things.
+eg: Simplify \(5x+3-2x+8\). >> Group like terms: \((5x-2x)+(3+8)=3x+11\).
+idea: Subtracting a group :: A minus sign in front of parentheses flips every sign inside: \(5-(x-3)=5-x+3=8-x\).
+eg: Simplify \(10-(4-x)\). >> The minus flips both signs: \(10-4+x=6+x\).
+idea: Fractions with variables :: Use a common denominator, just like with numbers: \(\frac{x}{3}+\frac{x}{6}=\frac{2x}{6}+\frac{x}{6}=\frac{x}{2}\).
+eg: Simplify \(\frac{x}{2}-\frac{x}{5}\). >> Use denominator 10: \(\frac{5x}{10}-\frac{2x}{10}=\frac{3x}{10}\).
+ex: Simplify \(3(2x-5)-2(x-4)\).
+step: Distribute the 3: \(6x-15\).
+step: Distribute the \(-2\) to both terms: \(-2x+8\).
+step: Combine: \(6x-2x=4x\) and \(-15+8=-7\), giving \(4x-7\).
+warn: \(-(x-4)\) is \(-x+4\), not \(-x-4\). The minus sign hits every term in the parentheses.
+q: Evaluate \(2x^2-3x+1\) when \(x=4\).
+a: 21
+h: Square first: \(4^2=16\).
+s: \(2\cdot16-3\cdot4+1=32-12+1=21\).
+q: Simplify \(7a-2(3a-5)\).
+c: *\(a+10\) || \(a-10\) || \(13a-10\) || \(a+5\)
+h: \(-2\) times \(-5\) is positive.
+s: \(7a-6a+10=a+10\).
+q: Factor \(12x+18\) completely.
+c: *\(6(2x+3)\) || \(3(4x+3)\) || \(12(x+18)\) || \(6(2x+18)\)
+h: What's the greatest common factor of 12 and 18?
+s: The GCF is 6: \(12x+18=6\cdot2x+6\cdot3=6(2x+3)\).
+q: Simplify \(\dfrac{x}{4}+\dfrac{x}{12}\).
+c: *\(\dfrac{x}{3}\) || \(\dfrac{x}{16}\) || \(\dfrac{2x}{16}\) || \(\dfrac{x}{8}\)
+h: Rewrite \(\frac{x}{4}\) with denominator 12.
+s: \(\frac{3x}{12}+\frac{x}{12}=\frac{4x}{12}=\frac{x}{3}\).
+q: If \(a=3\), what is \(5a-(a-7)\)?
+a: 19
+h: Simplify first: \(5a-a+7\).
+s: \(5a-(a-7)=4a+7=12+7=19\).
+
+@ch 3
+title: One-Variable Linear Equations
+pages: 58–83
+rev: 79
+sec: Solving Linear Equations I; Solving Linear Equations II; Word Problems; Linear Equations in Disguise
+hook: Every equation is a locked box with one key. Today you learn to pick the lock in reverse.
+idea: Undo in reverse :: To isolate \(x\), undo what was done to it, last step first. In \(2x+5=17\), subtract 5, then divide by 2.
+eg: Solve \(\frac{x}{4}-3=2\). >> Undo the subtraction first: \(\frac{x}{4}=5\). Then multiply by 4: \(x=20\).
+idea: Clear fractions first :: Multiply every term on both sides by the least common denominator so the fractions disappear.
+eg: Solve \(\frac{x}{2}+\frac{x}{3}=10\). >> Multiply every term by 6: \(3x+2x=60\), so \(5x=60\) and \(x=12\).
+idea: Words to equations :: Name the unknown, translate each sentence into math, solve, then check that the answer makes sense in the story.
+eg: A number is tripled and then decreased by 4. The result is 23. What is the number? >> Let it be \(n\): \(3n-4=23\), so \(3n=27\) and \(n=9\).
+idea: Equations in disguise :: Some equations only look scary. If you see \(\frac{1}{x}\) everywhere, solve for \(\frac{1}{x}\) first, then flip.
+eg: Solve \(\frac{3}{x}+\frac{1}{x}=2\). >> Treat \(\frac1x\) as one thing: \(\frac{4}{x}=2\), so \(4=2x\) and \(x=2\).
+ex: Solve \(\dfrac{x+1}{3}-\dfrac{x-2}{4}=2\).
+step: Multiply every term by 12: \(4(x+1)-3(x-2)=24\).
+step: Expand: \(4x+4-3x+6=24\).
+step: Simplify: \(x+10=24\), so \(x=14\).
+step: Check: \(\frac{15}{3}-\frac{12}{4}=5-3=2\). ✓
+warn: When you multiply by 12, multiply every term, including the lonely 2 on the right side.
+q: Solve \(5x-7=3x+9\).
+a: 8
+h: Get the \(x\)'s on one side: subtract \(3x\).
+s: \(2x-7=9\), so \(2x=16\) and \(x=8\).
+q: Solve \(\dfrac{2x}{3}+1=9\).
+a: 12
+h: Subtract 1 first, then undo the fraction.
+s: \(\frac{2x}{3}=8\), so \(2x=24\) and \(x=12\).
+q: The sum of three consecutive integers is 72. What is the largest of them?
+a: 25
+h: Call the middle one \(n\). The others are \(n-1\) and \(n+1\).
+s: \((n-1)+n+(n+1)=3n=72\), so \(n=24\) and the largest is 25.
+q: Solve \(3(x-2)=2(x+5)\).
+a: 16
+h: Distribute both sides first.
+s: \(3x-6=2x+10\), so \(x=16\).
+q: Maya is 3 times as old as her brother. In 6 years she will be twice as old as he is. How old is her brother now?
+a: 6
+h: Let him be \(b\). In 6 years: Maya is \(3b+6\), he is \(b+6\).
+s: \(3b+6=2(b+6)\) gives \(3b+6=2b+12\), so \(b=6\).
+
+@ch 4
+title: More Variables
+pages: 84–103
+rev: 101
+sec: Evaluating Multi-Variable Expressions; Still More Arithmetic; Distribution and Factoring; Fractions; Equations
+hook: One letter was fun. Now the whole alphabet joins the party, and the same rules keep everyone in line.
+idea: Substitute every variable :: Replace each letter with its number (use parentheses around negatives!) and then follow the order of operations.
+eg: Evaluate \(a^2-2ab\) when \(a=3\) and \(b=-1\). >> \(9-2(3)(-1)=9+6=15\).
+idea: Like terms need matching letters :: \(3xy\) and \(-5yx\) are like terms. \(3x^2y\) and \(3xy^2\) are not, because the powers don't match.
+eg: Simplify \(2x^2y+5yx^2-3xy^2\). >> \(2x^2y+5x^2y=7x^2y\). The \(xy^2\) term is different, so the answer is \(7x^2y-3xy^2\).
+idea: Factor out common pieces :: Pull out what every term shares: \(6a^2b+9ab^2=3ab(2a+3b)\).
+eg: Factor \(4x^2+8x\). >> Both terms share \(4x\): \(4x(x+2)\).
+idea: Solve for one letter :: Treat the other letters like numbers. From \(A=\frac12bh\) you get \(h=\frac{2A}{b}\).
+eg: Solve \(d=rt\) for \(t\). >> Divide both sides by \(r\): \(t=\frac{d}{r}\).
+ex: Solve \(ax+b=cx+d\) for \(x\), assuming \(a\ne c\).
+step: Collect the \(x\) terms on the left: \(ax-cx=d-b\).
+step: Factor out \(x\): \(x(a-c)=d-b\).
+step: Divide: \(x=\dfrac{d-b}{a-c}\).
+warn: You may divide by \(a-c\) only because we know \(a\ne c\). Dividing by something that might be zero is a classic trap.
+q: If \(x=2\) and \(y=-3\), find \(x^2y-2xy^2\).
+a: -48
+h: \(y^2=9\), and keep the sign of \(y\) in the first term.
+s: \(4\cdot(-3)-2\cdot2\cdot9=-12-36=-48\).
+q: Simplify \(4ab-3ba+2a^2-a^2\).
+c: *\(ab+a^2\) || \(7ab+a^2\) || \(ab+3a^2\) || \(a^2b\)
+h: \(ab\) and \(ba\) are the same thing.
+s: \(4ab-3ab=ab\) and \(2a^2-a^2=a^2\).
+q: Factor \(10x^2y-15xy^2\) completely.
+c: *\(5xy(2x-3y)\) || \(5xy(2x-15y)\) || \(10xy(x-y)\) || \(5x^2y^2(2-3)\)
+h: Both terms share 5, one \(x\), and one \(y\).
+s: \(10x^2y=5xy\cdot2x\) and \(15xy^2=5xy\cdot3y\), so it's \(5xy(2x-3y)\).
+q: The perimeter of a rectangle is \(P=2\ell+2w\). Solve for \(w\).
+c: *\(w=\dfrac{P-2\ell}{2}\) || \(w=P-\ell\) || \(w=\dfrac{P}{2}-2\ell\) || \(w=2P-\ell\)
+h: Subtract \(2\ell\), then divide by 2.
+s: \(2w=P-2\ell\), so \(w=\frac{P-2\ell}{2}\).
+q: If \(\dfrac{a}{b}=3\) and \(\dfrac{b}{c}=4\), what is \(\dfrac{a}{c}\)?
+a: 12
+h: Multiply the two fractions.
+s: \(\frac{a}{b}\cdot\frac{b}{c}=\frac{a}{c}\), so \(\frac{a}{c}=3\cdot4=12\).
+
+@ch 5
+title: Multi-Variable Linear Equations
+pages: 104–137
+rev: 131
+sec: Introduction to Two-Variable Linear Equations; Substitution; Elimination; Word Problems; More Linear Equations in Disguise; More Variables
+hook: Two unknowns, two clues. Like a detective, you combine the clues until only one suspect is left.
+idea: Two unknowns need two equations :: \(x+y=10\) alone has endless solutions. Add a second clue like \(x-y=2\) and only one pair works.
+eg: Find two different solutions of \(x+y=10\). >> \((3,7)\) and \((12,-2)\) both work, and so do infinitely many other pairs.
+idea: Substitution :: Solve one equation for a variable, then plug that expression into the other equation.
+eg: Solve \(y=2x\) and \(x+y=12\). >> Substitute: \(x+2x=12\), so \(x=4\) and \(y=8\).
+idea: Elimination :: Add or subtract the equations (after scaling if needed) so one variable cancels out.
+eg: Solve \(3x+2y=13\) and \(x-2y=-1\). >> Add the equations and \(y\) disappears: \(4x=12\), so \(x=3\). Then \(3-2y=-1\) gives \(y=2\).
+idea: Look for shortcuts :: Sometimes the question asks for \(x+y\), not \(x\) and \(y\). Adding the equations might hand it to you directly.
+eg: If \(2a+b=10\) and \(a+2b=8\), find \(a+b\). >> Add: \(3a+3b=18\), so \(a+b=6\).
+ex: Solve the system \(2x+3y=12\) and \(x-y=1\).
+step: From the second equation, \(x=y+1\).
+step: Substitute: \(2(y+1)+3y=12\), so \(5y+2=12\) and \(y=2\).
+step: Then \(x=y+1=3\).
+step: Check in both equations: \(6+6=12\) ✓ and \(3-2=1\) ✓.
+warn: Finding one variable isn't the finish line. Plug it back in to get the other, then check both original equations.
+q: If \(x+y=11\) and \(x-y=3\), what is \(x\)?
+a: 7
+h: Add the two equations.
+s: Adding gives \(2x=14\), so \(x=7\).
+q: If \(3a+2b=16\) and \(a+2b=8\), what is \(b\)?
+a: 2
+h: Subtract the second equation from the first.
+s: Subtracting gives \(2a=8\), so \(a=4\). Then \(4+2b=8\), so \(b=2\).
+q: Adult tickets cost $8 and child tickets cost $5. A group buys 20 tickets for $130. How many adult tickets did they buy?
+a: 10
+h: \(a+c=20\) and \(8a+5c=130\).
+s: \(c=20-a\), so \(8a+100-5a=130\), giving \(3a=30\) and \(a=10\).
+q: If \(x+y=5\), \(y+z=8\), and \(x+z=9\), what is \(x+y+z\)?
+a: 11
+h: Add all three equations. What do you get on the left?
+s: Adding gives \(2x+2y+2z=22\), so \(x+y+z=11\).
+q: If \(4x+3y=29\) and \(3x+4y=27\), what is \(x+y\)?
+a: 8
+h: Don't solve for \(x\) and \(y\) separately. Add!
+s: Adding gives \(7x+7y=56\), so \(x+y=8\).
+
+@ch 6
+title: Ratios and Percents
+pages: 138–167
+rev: 163
+sec: Basic Ratio Problems; More Challenging Ratio Problems; Conversion Factors; Percent; Percentage Problems
+hook: Shops, recipes, sports stats: percents and ratios are the math you'll meet most often in real life.
+idea: Ratios are parts :: A ratio of 3 : 5 means 3 parts to 5 parts, so 8 equal parts in total.
+eg: Red and blue marbles are in the ratio 3 : 5. There are 40 marbles. How many are red? >> 8 parts make 40, so each part is 5. Red: \(3\cdot5=15\).
+idea: Conversion factors :: Multiply by a fraction equal to 1, like \(\frac{60\text{ min}}{1\text{ h}}\), and let the units cancel.
+eg: How many minutes are in 3.5 hours? >> \(3.5\text{ h}\cdot\frac{60\text{ min}}{1\text{ h}}=210\text{ min}\).
+idea: Percent means per hundred :: \(p\%\) of \(N\) is \(\frac{p}{100}\cdot N\). So 15% of 80 is \(0.15\cdot80=12\).
+eg: What is 30% of 70? >> \(0.30\cdot70=21\).
+idea: Percent change :: \(\dfrac{\text{new}-\text{original}}{\text{original}}\times100\%\). Always divide by the original amount.
+eg: A game drops from $50 to $40. What is the percent change? >> \(\frac{40-50}{50}=-0.2\), a 20% decrease.
+ex: A price goes up 20%, then down 20%. What is the overall change?
+step: Pretend the price starts at $100 (a handy trick for percent problems).
+step: Up 20%: \(100\cdot1.2=120\).
+step: Down 20%: \(120\cdot0.8=96\).
+step: The final price is 4% lower than the start.
+warn: Up 20% then down 20% does not bring you back. The second 20% is taken from a bigger number.
+q: The ratio of boys to girls in a class is 4 : 5. There are 36 students. How many are girls?
+a: 20
+h: How many equal parts are there in total?
+s: 9 parts make 36 students, so each part is 4. Girls: \(5\cdot4=20\).
+q: What is 15% of 240?
+a: 36
+h: 10% of 240 is 24. What's 5%?
+s: \(0.15\cdot240=36\).
+q: After a 25% discount, a shirt costs $45. What was the original price, in dollars?
+a: 60
+h: $45 is 75% of the original.
+s: \(0.75p=45\), so \(p=60\).
+q: Convert 72 km/h to meters per second.
+a: 20
+h: Multiply by \(\frac{1000\text{ m}}{1\text{ km}}\) and \(\frac{1\text{ h}}{3600\text{ s}}\).
+s: \(72\cdot\frac{1000}{3600}=20\) m/s.
+q: A town grows from 800 people to 1000 people. What is the percent increase?
+a: 25
+h: Divide the change by the original.
+s: \(\frac{200}{800}=0.25=25\%\).
+
+@ch 7
+title: Proportion
+pages: 168–188
+rev: 185
+sec: Direct Proportion; Inverse Proportion; Joint Proportion; Rate Problems
+hook: Double the pizza, double the price. Double the friends, half the slices each. That's proportion.
+idea: Direct proportion :: \(y=kx\). If \(x\) doubles, \(y\) doubles. The ratio \(\frac{y}{x}\) stays the same.
+eg: 3 notebooks cost $4.50. How much do 7 cost? >> Each costs \(\$1.50\), so 7 cost \(7\cdot1.50=\$10.50\).
+idea: Inverse proportion :: \(xy=k\). If \(x\) doubles, \(y\) is cut in half. The product stays the same.
+eg: 4 friends share a pizza and each gets 3 slices. How many slices each if 6 friends share it? >> The pizza has \(4\cdot3=12\) slices, so each gets \(12\div6=2\).
+idea: Joint proportion :: \(z=kxy\). \(z\) is directly proportional to two things at once.
+eg: \(z=kxy\), and \(z=30\) when \(x=2\) and \(y=5\). Find \(k\). >> \(30=k\cdot10\), so \(k=3\).
+idea: Rates add, times don't :: Distance = rate × time. For work problems, add the rates (jobs per hour), not the times.
+eg: Anna paints a fence in 4 hours and Ben paints it in 12 hours. How long do they take together? >> Rates: \(\frac14+\frac1{12}=\frac{4}{12}=\frac13\) fence per hour, so 3 hours.
+ex: Pipe A fills a tank in 3 hours and pipe B fills it in 6 hours. How long do they take together?
+step: Pipe A fills \(\frac13\) of the tank per hour. Pipe B fills \(\frac16\).
+step: Together: \(\frac13+\frac16=\frac12\) tank per hour.
+step: So the full tank takes 2 hours.
+warn: Average speed is total distance divided by total time. It is usually not the average of the two speeds.
+q: \(y\) varies directly with \(x\), and \(y=12\) when \(x=4\). Find \(y\) when \(x=10\).
+a: 30
+h: Find \(k\) from \(y=kx\).
+s: \(k=3\), so \(y=3\cdot10=30\).
+q: \(y\) varies inversely with \(x\), and \(y=6\) when \(x=4\). Find \(y\) when \(x=8\).
+a: 3
+h: \(xy\) stays constant.
+s: \(xy=24\), so \(y=\frac{24}{8}=3\).
+q: 5 workers build a wall in 12 days. How many days would 6 workers take, working at the same rate?
+a: 10
+h: Total work = workers × days.
+s: The job is \(5\cdot12=60\) worker-days, so 6 workers need \(\frac{60}{6}=10\) days.
+q: You drive 120 miles at 40 mph, then drive back at 60 mph. What is your average speed for the whole trip, in mph?
+a: 48
+h: Find the total time.
+s: Times are 3 h and 2 h. Average speed \(=\frac{240}{5}=48\) mph.
+q: \(z\) varies jointly with \(x\) and \(y\). If \(z=24\) when \(x=2\) and \(y=3\), find \(z\) when \(x=5\) and \(y=4\).
+a: 80
+h: \(z=kxy\). Find \(k\).
+s: \(24=6k\) gives \(k=4\), so \(z=4\cdot5\cdot4=80\).
+
+@ch 8
+title: Graphing Lines
+pages: 189–232
+rev: 226
+widget: line
+sec: The Number Line and the Cartesian Plane; Introduction to Graphing Linear Equations; Using Slope in Problems; Find the Equation; Slope and Intercepts; Comparing Lines
+hook: Equations have pictures. A linear equation draws a perfectly straight road across the plane.
+idea: The coordinate plane :: Every point is an address \((x,y)\): how far right, then how far up.
+eg: In which quadrant is \((-3,5)\)? >> Left 3 and up 5: Quadrant II (top left).
+idea: Slope :: Slope \(m=\dfrac{y_2-y_1}{x_2-x_1}\), the rise over the run. Positive slopes climb, negative slopes fall.
+eg: Find the slope between \((1,4)\) and \((3,10)\). >> \(\frac{10-4}{3-1}=\frac62=3\).
+idea: Slope-intercept form :: \(y=mx+b\). \(m\) is the slope and \(b\) is where the line crosses the \(y\)-axis.
+eg: What are the slope and \(y\)-intercept of \(y=-2x+7\)? >> The slope is \(-2\), and the line crosses the \(y\)-axis at \((0,7)\).
+idea: Parallel and perpendicular :: Parallel lines have equal slopes. Perpendicular slopes multiply to \(-1\), like \(2\) and \(-\frac12\).
+eg: A line has slope \(\frac34\). What is the slope of a line perpendicular to it? >> \(-\frac43\), because \(\frac34\cdot\left(-\frac43\right)=-1\).
+ex: Find the equation of the line through \((1,2)\) and \((4,11)\).
+step: Slope: \(m=\frac{11-2}{4-1}=\frac93=3\).
+step: Use \(y=3x+b\) with the point \((1,2)\): \(2=3+b\), so \(b=-1\).
+step: The line is \(y=3x-1\). Check with \((4,11)\): \(12-1=11\) ✓.
+warn: Subtract in the same order on top and bottom. \(\frac{11-2}{1-4}\) gives the wrong sign.
+q: What is the slope of the line through \((2,-1)\) and \((6,7)\)?
+a: 2
+h: Rise: \(7-(-1)\). Run: \(6-2\).
+s: \(\frac{8}{4}=2\).
+q: What is the \(y\)-intercept of \(3x+2y=12\)?
+a: 6
+h: Set \(x=0\).
+s: \(2y=12\), so \(y=6\).
+q: What is the slope of a line perpendicular to \(y=2x+1\)?
+c: *\(-\frac12\) || \(2\) || \(\frac12\) || \(-2\)
+h: Flip and change the sign.
+s: Perpendicular slopes multiply to \(-1\): \(2\cdot(-\frac12)=-1\).
+q: What is the \(x\)-intercept of \(y=4x-12\)?
+a: 3
+h: Set \(y=0\).
+s: \(0=4x-12\), so \(x=3\).
+q: A line passes through \((0,5)\) and is parallel to \(y=-3x+1\). What is \(y\) on this line when \(x=2\)?
+a: -1
+h: Same slope, new intercept.
+s: The line is \(y=-3x+5\), so \(y=-6+5=-1\).
+
+@ch 9
+title: Introduction to Inequalities
+pages: 233–266
+rev: 261
+sec: The Basics; Which Is Greater?; Linear Inequalities; Graphing Inequalities; Optimization
+hook: Not every answer is one number. Sometimes the answer is a whole range, like every speed under the limit.
+idea: Solve like an equation :: Add, subtract, multiply, and divide both sides, just like with equations…
+eg: Solve \(x+4>10\). >> Subtract 4: \(x>6\).
+idea: …with one twist :: Multiplying or dividing by a negative number flips the inequality sign: \(-2x<6\) becomes \(x>-3\).
+eg: Solve \(-5x\ge20\). >> Divide by \(-5\) and flip the sign: \(x\le-4\).
+idea: Graph on a number line :: Open circle for \(<\) or \(>\), closed dot for \(\le\) or \(\ge\), then shade the solutions.
+eg: How do you graph \(x\le2\)? >> Draw a closed dot at 2 (2 is included), then shade everything to the left.
+idea: Optimization :: Questions like "largest integer that works" are inequality problems in disguise.
+eg: What is the smallest integer \(n\) with \(3n>17\)? >> \(n>\frac{17}{3}=5\frac23\), so the smallest integer is 6.
+ex: Solve \(5-3x>14\).
+step: Subtract 5: \(-3x>9\).
+step: Divide by \(-3\) and flip the sign: \(x<-3\).
+step: Check with \(x=-4\): \(5+12=17>14\) ✓.
+warn: Forgetting to flip the sign when dividing by a negative is the number-one inequality mistake.
+q: Solve \(-2x+7\le1\).
+c: *\(x\ge3\) || \(x\le3\) || \(x\ge-3\) || \(x\le-3\)
+h: You'll divide by \(-2\).
+s: \(-2x\le-6\). Divide by \(-2\) and flip: \(x\ge3\).
+q: What is the largest integer \(n\) with \(4n-5<23\)?
+a: 6
+h: Solve for \(n\), then look for the biggest integer that works.
+s: \(4n<28\), so \(n<7\). The largest integer is 6.
+q: How many integers \(x\) satisfy \(-3<2x+1\le9\)?
+a: 6
+h: Subtract 1 from all three parts, then divide by 2.
+s: \(-2<x\le4\): the integers are \(-1,0,1,2,3,4\), which is 6 of them.
+q: If \(a<b<0\), which must be true?
+c: *\(a^2>b^2\) || \(\frac1a<\frac1b\) || \(-a<-b\) || \(ab<0\)
+h: Try \(a=-3\), \(b=-1\).
+s: With \(a=-3,b=-1\): \(9>1\) is true, and the others fail. In general, the number farther from zero has the bigger square.
+q: A phone plan costs $20 per month plus $0.10 per text. With a $35 budget, what is the most texts you can send in a month?
+a: 150
+h: \(20+0.10t\le35\).
+s: \(0.10t\le15\), so \(t\le150\).
+
+@ch 10
+title: Quadratic Equations – Part 1
+pages: 267–304
+rev: 299
+sec: Getting Started With Quadratics; Factoring Quadratics I; Factoring Quadratics II; Sums and Products of Roots of a Quadratic; Extensions and Applications
+hook: Square the variable and everything changes: now an equation can have two answers.
+idea: Zero product property :: If \(ab=0\), then \(a=0\) or \(b=0\). That's why we factor and set each piece to zero.
+eg: Solve \((x-4)(x+9)=0\). >> One factor must be zero: \(x=4\) or \(x=-9\).
+idea: Factoring \(x^2+bx+c\) :: Find two numbers that multiply to \(c\) and add to \(b\). For \(x^2+5x+6\): 2 and 3, so \((x+2)(x+3)\).
+eg: Factor \(x^2-9x+20\). >> Multiply to 20 and add to \(-9\): \(-4\) and \(-5\). So it's \((x-4)(x-5)\).
+idea: When the leading coefficient isn't 1 :: Try factor pairs for both ends: \(2x^2+7x+3=(2x+1)(x+3)\). Expand to check.
+eg: Factor \(3x^2+10x+8\). >> \((3x+4)(x+2)\). Check: \(3x^2+6x+4x+8=3x^2+10x+8\) ✓.
+idea: Sum and product of roots :: For \(ax^2+bx+c=0\): the roots add to \(-\frac{b}{a}\) and multiply to \(\frac{c}{a}\).
+eg: Find the sum and product of the roots of \(x^2-7x+10=0\). >> The sum is 7 and the product is 10. (The roots are 2 and 5.)
+ex: Solve \(x^2-5x-14=0\).
+step: We need two numbers that multiply to \(-14\) and add to \(-5\): \(-7\) and \(2\).
+step: Factor: \((x-7)(x+2)=0\).
+step: So \(x=7\) or \(x=-2\).
+warn: Get zero on one side first! \(x(x-3)=4\) does not mean \(x=4\) or \(x-3=4\).
+q: Factor \(x^2+7x+12\).
+c: *\((x+3)(x+4)\) || \((x+2)(x+6)\) || \((x+1)(x+12)\) || \((x-3)(x-4)\)
+h: Multiply to 12, add to 7.
+s: \(3\cdot4=12\) and \(3+4=7\).
+q: What is the positive solution of \(x^2-x-20=0\)?
+a: 5
+h: Multiply to \(-20\), add to \(-1\).
+s: \((x-5)(x+4)=0\), so \(x=5\) or \(x=-4\).
+q: What is the sum of the roots of \(2x^2-8x+3=0\)?
+a: 4
+h: Sum \(=-\frac{b}{a}\).
+s: \(-\frac{-8}{2}=4\).
+q: Factor \(2x^2+7x+3\).
+c: *\((2x+1)(x+3)\) || \((2x+3)(x+1)\) || \((2x-1)(x-3)\) || \((x+3)(x+1)\)
+h: Expand each choice.
+s: \((2x+1)(x+3)=2x^2+6x+x+3=2x^2+7x+3\).
+q: What is the product of the roots of \(x^2+6x-16=0\)?
+a: -16
+h: Product \(=\frac{c}{a}\).
+s: \(\frac{-16}{1}=-16\). (The roots are 2 and \(-8\).)
+
+@ch 11
+title: Special Factorizations
+pages: 305–337
+rev: 333
+sec: Squares of Binomials; Difference of Squares; Sum and Difference of Cubes; Rationalizing Denominators; Simon's Favorite Factoring Trick
+hook: Some patterns show up so often that spotting them is like having a cheat code, except it's allowed.
+idea: Squares of binomials :: \((a+b)^2=a^2+2ab+b^2\) and \((a-b)^2=a^2-2ab+b^2\).
+eg: Expand \((x+5)^2\). >> \(x^2+2\cdot5x+25=x^2+10x+25\).
+idea: Difference of squares :: \(a^2-b^2=(a-b)(a+b)\). Mental math: \(51^2-49^2=2\cdot100\).
+eg: Factor \(x^2-49\). >> \(49=7^2\), so \(x^2-49=(x-7)(x+7)\).
+idea: Sums and differences of cubes :: \(a^3+b^3=(a+b)(a^2-ab+b^2)\) and \(a^3-b^3=(a-b)(a^2+ab+b^2)\).
+eg: Factor \(x^3-8\). >> \(8=2^3\), so \(x^3-8=(x-2)(x^2+2x+4)\).
+idea: Simon's Favorite Factoring Trick :: Add a constant so \(xy+ax+by\) factors: \(xy+ax+by+ab=(x+b)(y+a)\).
+eg: Factor \(xy+3x+2y+6\). >> Group: \(x(y+3)+2(y+3)=(x+2)(y+3)\).
+ex: Find all positive integers \(x,y\) with \(xy+2x+3y=24\).
+step: Add 6 to both sides: \(xy+2x+3y+6=30\).
+step: Factor: \((x+3)(y+2)=30\).
+step: \(x+3\ge4\) and \(y+2\ge3\), so try factor pairs of 30: \(5\cdot6\), \(6\cdot5\), \(10\cdot3\).
+step: Solutions: \((x,y)=(2,4),(3,3),(7,1)\).
+warn: \((a+b)^2\ne a^2+b^2\). Don't forget the middle term \(2ab\).
+q: Compute \(51^2-49^2\) without a calculator.
+a: 200
+h: Difference of squares.
+s: \((51-49)(51+49)=2\cdot100=200\).
+q: Compute \(103^2\) using \((100+3)^2\).
+a: 10609
+h: \(a^2+2ab+b^2\) with \(a=100,b=3\).
+s: \(10000+600+9=10609\).
+q: Rationalize the denominator: \(\dfrac{1}{\sqrt5-2}\).
+c: *\(\sqrt5+2\) || \(\sqrt5-2\) || \(\dfrac{\sqrt5+2}{3}\) || \(\dfrac{\sqrt5-2}{21}\)
+h: Multiply top and bottom by \(\sqrt5+2\).
+s: The bottom becomes \(5-4=1\), leaving \(\sqrt5+2\).
+q: If \(x+y=7\) and \(xy=10\), what is \(x^2+y^2\)?
+a: 29
+h: \((x+y)^2=x^2+2xy+y^2\).
+s: \(49=x^2+y^2+20\), so \(x^2+y^2=29\).
+q: Positive integers \(x\) and \(y\) satisfy \(xy-x-y=11\). What is the largest possible value of \(x+y\)?
+a: 15
+h: Add 1 to both sides and factor.
+s: \((x-1)(y-1)=12\). Pairs \((1,12),(2,6),(3,4)\) give sums 15, 10, 9. The largest is 15.
+
+@ch 12
+title: Complex Numbers
+pages: 338–352
+rev: 350
+sec: Numbers, Numbers, and More Numbers!; Imaginary Numbers; Complex Numbers
+hook: What number squares to \(-1\)? None on the number line, so mathematicians invented a whole new direction.
+idea: The imaginary unit :: \(i^2=-1\), so \(\sqrt{-9}=3i\).
+eg: Simplify \(\sqrt{-25}\). >> \(\sqrt{25}\cdot\sqrt{-1}=5i\).
+idea: Powers of \(i\) cycle :: \(i, -1, -i, 1\), then repeat every 4. To find \(i^{n}\), look at the remainder of \(n\div4\).
+eg: What is \(i^{10}\)? >> \(10=4\cdot2+2\), so \(i^{10}=i^2=-1\).
+idea: Complex arithmetic :: Add real parts and imaginary parts separately. Multiply like binomials, then replace \(i^2\) with \(-1\).
+eg: Compute \((2+3i)+(4-5i)\). >> Real parts: \(2+4=6\). Imaginary parts: \(3i-5i=-2i\). Result: \(6-2i\).
+idea: Conjugates :: \((a+bi)(a-bi)=a^2+b^2\), a real number. Use the conjugate to divide.
+eg: Simplify \(\frac{5}{2+i}\). >> Multiply top and bottom by \(2-i\): \(\frac{5(2-i)}{4+1}=2-i\).
+ex: Multiply \((3+2i)(1-4i)\).
+step: Expand: \(3-12i+2i-8i^2\).
+step: Replace \(i^2\) with \(-1\): \(3-10i+8\).
+step: Result: \(11-10i\).
+warn: \(\sqrt{-4}\cdot\sqrt{-9}\ne\sqrt{36}\). It's \((2i)(3i)=6i^2=-6\).
+q: What is \(i^{2027}\)?
+c: *\(-i\) || \(i\) || \(-1\) || \(1\)
+h: What is the remainder when 2027 is divided by 4?
+s: \(2027=4\cdot506+3\), so \(i^{2027}=i^3=-i\).
+q: Compute \((2+i)^2\).
+c: *\(3+4i\) || \(5+4i\) || \(3+2i\) || \(4+4i\)
+h: \((a+b)^2=a^2+2ab+b^2\), and \(i^2=-1\).
+s: \(4+4i+i^2=4+4i-1=3+4i\).
+q: Compute \((5+2i)(5-2i)\).
+a: 29
+h: Conjugates: \(a^2+b^2\).
+s: \(25+4=29\).
+q: Simplify \(\dfrac{1+i}{1-i}\).
+c: *\(i\) || \(-i\) || \(1\) || \(1+i\)
+h: Multiply top and bottom by \(1+i\).
+s: \(\frac{(1+i)^2}{1+1}=\frac{2i}{2}=i\).
+q: What is the real part of \((4-3i)-(1-5i)+(2+i)\)?
+a: 5
+h: Combine just the real parts.
+s: \(4-1+2=5\). (The whole result is \(5+3i\).)
+
+@ch 13
+title: Quadratic Equations – Part 2
+pages: 353–384
+rev: 378
+sec: Squares of Binomials Revisited; Completing the Square; The Quadratic Formula; Applications and Extensions
+hook: Some quadratics refuse to factor nicely. These tools solve every single one.
+idea: Completing the square :: \(x^2+bx=\left(x+\frac b2\right)^2-\left(\frac b2\right)^2\). Turn any quadratic into "something squared = number".
+eg: Complete the square: \(x^2+8x\). >> Half of 8 is 4: \(x^2+8x=(x+4)^2-16\).
+idea: The quadratic formula :: For \(ax^2+bx+c=0\): \(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\).
+eg: Solve \(x^2+3x-1=0\). >> \(a=1,b=3,c=-1\): \(x=\frac{-3\pm\sqrt{9+4}}{2}=\frac{-3\pm\sqrt{13}}{2}\).
+idea: The discriminant :: \(b^2-4ac\). Positive: two real roots. Zero: one root. Negative: two non-real roots.
+eg: How many real roots does \(x^2-6x+9=0\) have? >> \(36-36=0\), so exactly one: \(x=3\). (It's \((x-3)^2=0\).)
+ex: Solve \(x^2+6x+2=0\) by completing the square.
+step: Move the constant: \(x^2+6x=-2\).
+step: Add \(\left(\frac62\right)^2=9\) to both sides: \(x^2+6x+9=7\).
+step: \((x+3)^2=7\), so \(x+3=\pm\sqrt7\).
+step: \(x=-3\pm\sqrt7\).
+warn: In the formula, the whole top \(-b\pm\sqrt{\cdots}\) is divided by \(2a\), not just the square root.
+q: Solve \(x^2-4x-1=0\).
+c: *\(2\pm\sqrt5\) || \(-2\pm\sqrt5\) || \(2\pm\sqrt3\) || \(4\pm\sqrt{20}\)
+h: Complete the square: add 4 to both sides of \(x^2-4x=1\).
+s: \((x-2)^2=5\), so \(x=2\pm\sqrt5\).
+q: What is the discriminant of \(3x^2-5x+2\)?
+a: 1
+h: \(b^2-4ac\).
+s: \(25-24=1\).
+q: For what positive value of \(k\) does \(x^2+kx+9=0\) have exactly one solution?
+a: 6
+h: Exactly one solution means the discriminant is 0.
+s: \(k^2-36=0\), so \(k=6\).
+q: How many real solutions does \(2x^2+3x+5=0\) have?
+c: *0 || 1 || 2 || Infinitely many
+h: Check the discriminant's sign.
+s: \(9-40=-31<0\), so there are no real solutions.
+q: What value of \(c\) makes \(x^2+10x+c\) a perfect square?
+a: 25
+h: Half of 10, squared.
+s: \(\left(\frac{10}{2}\right)^2=25\), giving \((x+5)^2\).
+
+@ch 14
+title: Graphing Quadratics
+pages: 385–405
+rev: 402
+widget: parabola
+sec: Parabolas; Circles
+hook: Throw a ball and it traces a parabola. Today you'll learn to read that curve straight from its equation.
+idea: Vertex form :: \(y=a(x-h)^2+k\) has its vertex at \((h,k)\).
+eg: Find the vertex of \(y=-(x+1)^2+4\). >> \(h=-1\) and \(k=4\): vertex \((-1,4)\). Since \(a=-1<0\), it opens down.
+idea: Shape :: \(a>0\) opens up, \(a<0\) opens down. Bigger \(|a|\) makes a narrower parabola.
+eg: Which is wider, \(y=3x^2\) or \(y=\frac13x^2\)? >> \(y=\frac13x^2\). A smaller \(|a|\) makes a wider parabola.
+idea: Finding the vertex :: For \(y=ax^2+bx+c\), the vertex is at \(x=-\frac{b}{2a}\).
+eg: Find the vertex of \(y=2x^2-12x+5\). >> \(x=-\frac{-12}{4}=3\), and \(y=18-36+5=-13\). Vertex: \((3,-13)\).
+idea: Circles :: \((x-h)^2+(y-k)^2=r^2\) is a circle with center \((h,k)\) and radius \(r\). Complete the square to get this form.
+eg: Find the center and radius of \((x-1)^2+(y+5)^2=49\). >> Center \((1,-5)\), radius \(\sqrt{49}=7\).
+ex: Find the center and radius of \(x^2+y^2-6x+4y-3=0\).
+step: Group: \((x^2-6x)+(y^2+4y)=3\).
+step: Complete both squares: add 9 and 4 to both sides: \((x-3)^2+(y+2)^2=16\).
+step: Center \((3,-2)\), radius 4.
+warn: \((x+2)^2\) means \(h=-2\). The sign inside the parentheses is the opposite of the coordinate.
+q: What is the vertex of \(y=2(x-3)^2+5\)?
+c: *\((3,5)\) || \((-3,5)\) || \((3,-5)\) || \((2,5)\)
+h: Compare with \(a(x-h)^2+k\).
+s: \(h=3\) and \(k=5\).
+q: What is the \(x\)-coordinate of the vertex of \(y=x^2-8x+3\)?
+a: 4
+h: \(x=-\frac{b}{2a}\).
+s: \(-\frac{-8}{2}=4\).
+q: What is the minimum value of \(y=x^2+6x+10\)?
+a: 1
+h: Complete the square.
+s: \(y=(x+3)^2+1\), and a square is never negative, so the minimum is 1.
+q: What is the radius of the circle \(x^2+y^2+8y=9\)?
+a: 5
+h: Complete the square in \(y\).
+s: \(x^2+(y+4)^2=25\), so \(r=5\).
+q: Which parabola is the narrowest?
+c: *\(y=5x^2\) || \(y=x^2\) || \(y=-2x^2\) || \(y=\frac12x^2\)
+h: Compare \(|a|\).
+s: The largest \(|a|\) is 5, so \(y=5x^2\) is the narrowest.
+
+@ch 15
+title: More Inequalities
+pages: 406–431
+rev: 427
+sec: Quadratic Inequalities; Beyond Quadratics; The Trivial Inequality; Quadratic Optimization
+hook: Squares can never be negative. That tiny fact is a surprisingly powerful weapon.
+idea: Quadratic inequalities :: Factor, mark the roots on a number line, and test one point in each interval.
+eg: Solve \(x^2-4x\le0\). >> \(x(x-4)\le0\). Test between the roots: \(x=1\) gives \(-3\le0\) ✓. Solution: \(0\le x\le4\).
+idea: Beyond quadratics :: For a fraction, mark the zeros of the top and the bottom. The bottom's zeros are never solutions.
+eg: Solve \(\frac{x}{x-3}<0\). >> Mark 0 and 3. Testing \(x=1\) gives \(-\frac12<0\) ✓, and the outer intervals are positive. Solution: \(0<x<3\).
+idea: The trivial inequality :: \(x^2\ge0\) for every real \(x\). It's simple, but it proves a lot.
+eg: Show that \(x^2+1>0\) for every real \(x\). >> \(x^2\ge0\), so \(x^2+1\ge1>0\).
+idea: Quadratic optimization :: Complete the square to find the biggest or smallest value of a quadratic.
+eg: Find the minimum value of \(x^2-10x+30\). >> \((x-5)^2+5\). The minimum is 5, reached at \(x=5\).
+ex: Solve \(x^2-x-6<0\).
+step: Factor: \((x-3)(x+2)<0\).
+step: The roots \(-2\) and \(3\) split the line into three intervals.
+step: Test \(x=0\): \((-3)(2)=-6<0\) ✓. The outer intervals give positive values.
+step: Solution: \(-2<x<3\).
+warn: Don't multiply both sides of \(\frac1x<2\) by \(x\) unless you know \(x\) is positive. If \(x\) is negative, the sign flips.
+q: Solve \(x^2-9>0\).
+c: *\(x<-3\) or \(x>3\) || \(-3<x<3\) || \(x>3\) || \(x>9\)
+h: \((x-3)(x+3)>0\). Test a point in each interval.
+s: The product is positive outside the roots: \(x<-3\) or \(x>3\).
+q: How many integers satisfy \(x^2-5x+4\le0\)?
+a: 4
+h: Factor: \((x-1)(x-4)\le0\).
+s: \(1\le x\le4\): the integers 1, 2, 3, 4.
+q: What is the maximum value of \(-x^2+4x+1\)?
+a: 5
+h: Write it as \(-(x-2)^2+\text{something}\).
+s: \(-(x^2-4x+4)+5=-(x-2)^2+5\), so the maximum is 5.
+q: Two positive numbers add up to 20. What is the largest possible product?
+a: 100
+h: Let the numbers be \(10+t\) and \(10-t\).
+s: The product is \(100-t^2\le100\), with equality at \(t=0\).
+q: Solve \(\dfrac{x-1}{x+2}\ge0\).
+c: *\(x<-2\) or \(x\ge1\) || \(x\le-2\) or \(x\ge1\) || \(-2<x\le1\) || \(x\ge1\)
+h: Mark \(x=1\) and \(x=-2\). Can \(x\) equal \(-2\)?
+s: The fraction is positive outside \(-2\) and \(1\), zero at \(x=1\), and undefined at \(x=-2\).
+
+@ch 16
+title: Functions
+pages: 432–464
+rev: 460
+sec: The Machine; Combining Functions; Composition; Inverse Functions; Problem Solving with Functions; Operations
+hook: A function is a machine: drop a number in, and exactly one number comes out.
+idea: The machine :: \(f(x)=x^2+1\) means "square the input, add 1". So \(f(3)=10\).
+eg: If \(g(x)=3x-2\), what is \(g(4)\)? >> \(3\cdot4-2=10\).
+idea: Domain and range :: The domain is every allowed input (no dividing by 0, no square roots of negatives). The range is every possible output.
+eg: What is the domain of \(\sqrt{x-5}\)? >> We need \(x-5\ge0\), so \(x\ge5\).
+idea: Composition :: \(f(g(x))\) means run \(g\) first, then feed the result into \(f\). Order matters!
+eg: Let \(f(x)=x+1\) and \(g(x)=2x\). Compare \(f(g(3))\) and \(g(f(3))\). >> \(f(g(3))=f(6)=7\), but \(g(f(3))=g(4)=8\). The order matters!
+idea: Inverses :: \(f^{-1}\) undoes \(f\). To find it, write \(y=f(x)\), swap \(x\) and \(y\), and solve for \(y\).
+eg: Find the inverse of \(f(x)=5x\). >> \(f\) multiplies by 5, so the inverse divides by 5: \(f^{-1}(x)=\frac{x}{5}\).
+ex: Find the inverse of \(f(x)=2x+3\).
+step: Write \(y=2x+3\).
+step: Swap: \(x=2y+3\).
+step: Solve: \(y=\frac{x-3}{2}\), so \(f^{-1}(x)=\frac{x-3}{2}\).
+step: Check: \(f^{-1}(f(5))=f^{-1}(13)=5\) ✓.
+warn: \(f^{-1}(x)\) is not \(\frac{1}{f(x)}\). The \(-1\) means "inverse function", not "reciprocal".
+q: If \(f(x)=x^2-3x\), what is \(f(5)\)?
+a: 10
+h: Replace every \(x\) with 5.
+s: \(25-15=10\).
+q: If \(f(x)=2x+1\) and \(g(x)=x^2\), what is \(f(g(3))\)?
+a: 19
+h: Inside first: \(g(3)\).
+s: \(g(3)=9\), and \(f(9)=19\).
+q: Which value of \(x\) is not in the domain of \(f(x)=\dfrac{1}{x-4}\)?
+a: 4
+h: When is the denominator 0?
+s: At \(x=4\) we would divide by 0.
+q: What is the inverse of \(f(x)=\dfrac{x+4}{3}\)?
+c: *\(3x-4\) || \(3x+4\) || \(\dfrac{x-4}{3}\) || \(\dfrac{3}{x+4}\)
+h: Swap \(x\) and \(y\), then solve.
+s: \(x=\frac{y+4}{3}\) gives \(3x=y+4\), so \(y=3x-4\).
+q: Define \(a\star b=a^2-ab+b\). What is \(3\star2\)?
+a: 5
+h: Use \(a=3\) and \(b=2\).
+s: \(9-6+2=5\).
+
+@ch 17
+title: Graphing Functions
+pages: 465–492
+rev: 487
+sec: Basics; Transformations; Inverse Functions Revisited
+hook: Learn a handful of moves (slide, flip, stretch) and you can sketch hundreds of graphs.
+idea: Graphs and the vertical line test :: The graph of \(f\) is all points \((x,f(x))\). If a vertical line hits a curve twice, it isn't a function.
+eg: Is \(y\) a function of \(x\) in \(x=y^2\)? >> No. \(x=4\) gives both \(y=2\) and \(y=-2\), so a vertical line hits the graph twice.
+idea: Shifts :: \(f(x)+k\) moves the graph up \(k\). \(f(x-h)\) moves it right \(h\).
+eg: How do you get \(y=x^2+3\) from \(y=x^2\)? >> Shift up 3. The vertex moves to \((0,3)\).
+idea: Flips and stretches :: \(-f(x)\) flips over the \(x\)-axis, \(f(-x)\) flips over the \(y\)-axis, and \(a\,f(x)\) stretches the graph vertically.
+eg: Reflect \(y=x^2-2x\) over the \(x\)-axis. >> Negate the output: \(y=-(x^2-2x)=-x^2+2x\).
+idea: Inverse graphs :: The graph of \(f^{-1}\) is the graph of \(f\) reflected over the line \(y=x\).
+eg: \((1,5)\) is on the graph of \(f\). Which point is on the graph of \(f^{-1}\)? >> Swap the coordinates: \((5,1)\).
+ex: Describe how to get the graph of \(y=(x+2)^2-3\) from \(y=x^2\).
+step: \(x+2=x-(-2)\), so shift left 2.
+step: The \(-3\) outside shifts the graph down 3.
+step: The vertex moves from \((0,0)\) to \((-2,-3)\).
+warn: \(f(x-3)\) moves the graph right, not left. Changes inside the parentheses do the opposite of what they look like.
+q: How is the graph of \(y=f(x-4)+1\) related to the graph of \(y=f(x)\)?
+c: *Right 4, up 1 || Left 4, up 1 || Right 4, down 1 || Left 4, down 1
+h: Inside the parentheses goes the opposite way.
+s: \(x-4\) shifts right 4, and \(+1\) shifts up 1.
+q: Which of these graphs is not the graph of a function?
+c: *A circle || The line \(y=3x\) || The parabola \(y=x^2\) || The horizontal line \(y=2\)
+h: Use the vertical line test.
+s: A vertical line through a circle's interior hits it twice.
+q: Which equation is the reflection of \(y=f(x)\) over the \(y\)-axis?
+c: *\(y=f(-x)\) || \(y=-f(x)\) || \(y=f^{-1}(x)\) || \(y=-f(-x)\)
+h: Over the \(y\)-axis, \(x\) changes sign.
+s: The point \((a,b)\) goes to \((-a,b)\), which is \(y=f(-x)\).
+q: The point \((2,7)\) is on the graph of \(y=f(x)\). What is \(y\) when \(x=2\) on the graph of \(y=f(x)+3\)?
+a: 10
+h: Every point moves up 3.
+s: \(f(2)+3=7+3=10\).
+q: The point \((3,8)\) is on the graph of \(f\). The point \((8,\,?)\) is on the graph of \(f^{-1}\). What goes in place of the question mark?
+a: 3
+h: The inverse swaps coordinates.
+s: \((3,8)\) becomes \((8,3)\).
+
+@ch 18
+title: Polynomials
+pages: 493–505
+rev: 503
+sec: Addition and Subtraction; Multiplication
+hook: Polynomials are the Lego bricks of algebra. Snap them together, and keep track of every piece.
+idea: Vocabulary :: In \(4x^3-x+7\), the degree is 3, the leading coefficient is 4, and the constant term is 7.
+eg: Find the degree and leading coefficient of \(7-2x^4+x\). >> The highest power is \(x^4\), so the degree is 4 and the leading coefficient is \(-2\).
+idea: Add and subtract :: Combine like terms. When subtracting, distribute the minus sign to every term.
+eg: Add \((x^2+3x)+(2x^2-x+4)\). >> \(3x^2+2x+4\).
+idea: Multiply :: Every term times every term. The degrees add: (degree 3)(degree 4) has degree 7.
+eg: Expand \((x+2)(x^2-x)\). >> \(x^3-x^2+2x^2-2x=x^3+x^2-2x\).
+idea: Quick checks :: \(P(1)\) is the sum of the coefficients. \(P(0)\) is the constant term.
+eg: Find the sum of the coefficients of \((2x-1)^3\). >> Plug in \(x=1\): \((2-1)^3=1\).
+ex: Expand \((x^2+2x-1)(x-3)\).
+step: \(x^2\cdot(x-3)=x^3-3x^2\).
+step: \(2x\cdot(x-3)=2x^2-6x\).
+step: \(-1\cdot(x-3)=-x+3\).
+step: Add: \(x^3-x^2-7x+3\).
+warn: In \((3x^2-2x+5)-(x^2+4x-1)\), the minus sign changes all three terms: \(-x^2-4x+1\).
+q: What is the degree of \((x^3+1)(x^4-2x)\)?
+a: 7
+h: Multiply the leading terms.
+s: \(x^3\cdot x^4=x^7\).
+q: Simplify \((3x^2-2x+5)-(x^2+4x-1)\).
+c: *\(2x^2-6x+6\) || \(2x^2+2x+4\) || \(2x^2-6x+4\) || \(4x^2+2x+6\)
+h: Flip every sign in the second polynomial.
+s: \(3x^2-x^2=2x^2\), \(-2x-4x=-6x\), and \(5+1=6\).
+q: What is the coefficient of \(x\) in \((2x+3)(x-5)\)?
+a: -7
+h: Only two products give an \(x\) term.
+s: \(2x\cdot(-5)+3\cdot x=-10x+3x=-7x\).
+q: What is the sum of the coefficients of \((x+1)^5\) when it is expanded?
+a: 32
+h: Plug in \(x=1\).
+s: \(P(1)=2^5=32\).
+q: What is the constant term of \((x-2)^3(x+3)\)?
+a: -24
+h: Plug in \(x=0\).
+s: \((-2)^3\cdot3=-24\).
+
+@ch 19
+title: Exponents and Logarithms
+pages: 506–539
+rev: 534
+sec: Exponential Functions; Show Me the Money; Interest-ing Problems; What is a Logarithm?
+hook: Fold a sheet of paper 42 times and it would reach the Moon. That's exponential growth.
+idea: Exponent rules :: \(a^m a^n=a^{m+n}\), \((a^m)^n=a^{mn}\), \(a^0=1\), \(a^{-n}=\frac{1}{a^n}\), and \(a^{1/n}=\sqrt[n]{a}\).
+eg: Simplify \(\frac{x^7}{x^3}\cdot x^{-2}\). >> \(x^{7-3-2}=x^2\).
+idea: Same base trick :: To solve \(4^{x}=8\), write both sides as powers of 2: \(2^{2x}=2^3\).
+eg: Solve \(25^x=125\). >> Use base 5: \(5^{2x}=5^3\), so \(2x=3\) and \(x=\frac32\).
+idea: Compound interest :: \(A=P(1+r)^t\). Each year you earn interest on your interest.
+eg: $500 earns 4% interest compounded yearly. What is it worth after 2 years? >> \(500\cdot1.04^2=500\cdot1.0816=\$540.80\).
+idea: Logarithms :: \(\log_b a=c\) means \(b^c=a\). A log asks: "what power?" So \(\log_2 8=3\).
+eg: What is \(\log_{10}1000\)? >> \(10^3=1000\), so it's 3.
+ex: Solve \(4^{x+1}=8^x\).
+step: Write both as powers of 2: \(2^{2(x+1)}=2^{3x}\).
+step: Set the exponents equal: \(2x+2=3x\).
+step: \(x=2\). Check: \(4^3=64=8^2\) ✓.
+warn: \(2^3\cdot2^4=2^7\), not \(4^7\). Keep the base and add the exponents.
+q: What is \(\log_2 32\)?
+a: 5
+h: 2 to what power is 32?
+s: \(2^5=32\).
+q: What is \(27^{2/3}\)?
+a: 9
+h: Take the cube root first, then square.
+s: \(\sqrt[3]{27}=3\), and \(3^2=9\).
+q: Solve \(9^x=27^{x-1}\).
+a: 3
+h: Use base 3 for both sides.
+s: \(3^{2x}=3^{3x-3}\), so \(2x=3x-3\) and \(x=3\).
+q: $1000 earns 10% interest compounded yearly. How many dollars is it worth after 2 years?
+a: 1210
+h: Multiply by 1.1 twice.
+s: \(1000\cdot1.1^2=1210\).
+q: What is \(\log_3 81+\log_2\frac18\)?
+a: 1
+h: \(\frac18=2^{-3}\).
+s: \(4+(-3)=1\).
+
+@ch 20
+title: Special Functions
+pages: 540–570
+rev: 566
+sec: Radicals; Absolute Value; Floor and Ceiling; Rational Functions; Piecewise Defined Functions
+hook: Meet the oddballs: functions with corners, steps, jumps, and invisible walls.
+idea: Absolute value :: \(|x|\) is distance from 0. \(|x-a|=b\) (with \(b>0\)) splits into two cases: \(x-a=b\) or \(x-a=-b\).
+eg: Solve \(|x+2|=5\). >> \(x+2=5\) gives \(x=3\), and \(x+2=-5\) gives \(x=-7\).
+idea: Floor and ceiling :: \(\lfloor x\rfloor\) rounds down to an integer and \(\lceil x\rceil\) rounds up. Careful: \(\lfloor-2.5\rfloor=-3\).
+eg: Find \(\lceil4.1\rceil\) and \(\lfloor-0.3\rfloor\). >> Round up: 5. Round down: \(-1\).
+idea: Rational functions :: Fractions of polynomials. A vertical asymptote appears where the denominator is 0 (and the top isn't).
+eg: Where is the vertical asymptote of \(y=\frac{1}{x+3}\)? >> The bottom is 0 at \(x=-3\).
+idea: Piecewise functions :: Different rules for different inputs. First decide which rule applies, then compute.
+eg: Let \(f(x)=-x\) for \(x<0\) and \(f(x)=x\) for \(x\ge0\). What is \(f(-6)\)? >> \(-6<0\), so use \(-x\): \(f(-6)=6\). (This function is just \(|x|\)!)
+ex: Solve \(|2x-3|=7\).
+step: Case 1: \(2x-3=7\), so \(x=5\).
+step: Case 2: \(2x-3=-7\), so \(x=-2\).
+step: Both check: \(|7|=7\) and \(|-7|=7\).
+warn: \(\sqrt{x^2}=|x|\), not \(x\). Try \(x=-3\): \(\sqrt{9}=3\).
+q: What is the sum of the solutions of \(|x-4|=6\)?
+a: 8
+h: Two cases: \(x-4=6\) or \(x-4=-6\).
+s: \(x=10\) or \(x=-2\). Sum: 8.
+q: What is \(\lfloor3.7\rfloor+\lceil-1.2\rceil\)?
+a: 2
+h: Round 3.7 down and \(-1.2\) up.
+s: \(3+(-1)=2\).
+q: How many integers satisfy \(|x-1|<4\)?
+a: 7
+h: \(-4<x-1<4\).
+s: \(-3<x<5\): the integers from \(-2\) to 4, which is 7 of them.
+q: Let \(f(x)=x^2\) when \(x<2\), and \(f(x)=3x-1\) when \(x\ge2\). What is \(f(1)+f(4)\)?
+a: 12
+h: 1 uses the first rule, 4 uses the second.
+s: \(1+11=12\).
+q: The graph of \(y=\dfrac{x+1}{x-5}\) has a vertical asymptote \(x=c\). What is \(c\)?
+a: 5
+h: Where is the denominator 0?
+s: At \(x=5\), the bottom is 0 and the top is 6.
+
+@ch 21
+title: Sequences & Series
+pages: 571–609
+rev: 603
+sec: Arithmetic Sequences; Arithmetic Series; Geometric Sequences; Geometric Series; Telescoping
+hook: Legend says young Gauss added 1 through 100 in seconds. You're about to learn his trick.
+idea: Arithmetic sequences :: Add the same difference \(d\) each time: \(a_n=a_1+(n-1)d\).
+eg: Find the 15th term of \(10, 7, 4, \ldots\). >> \(d=-3\): \(10+14(-3)=-32\).
+idea: Arithmetic series :: Sum = number of terms × average of first and last: \(\frac{n(a_1+a_n)}{2}\).
+eg: Find \(1+3+5+\cdots+19\). >> There are 10 terms, and the average of the first and last is 10, so the sum is \(10\cdot10=100\).
+idea: Geometric sequences :: Multiply by the same ratio \(r\) each time: \(a_n=a_1r^{n-1}\).
+eg: What is the ratio of \(81, 27, 9, \ldots\), and what is the next term? >> \(r=\frac13\), so the next term is \(3\).
+idea: Geometric series :: Finite: \(\frac{a(1-r^n)}{1-r}\). Infinite, when \(|r|<1\): \(\frac{a}{1-r}\).
+eg: Find \(1+\frac12+\frac14+\frac18+\cdots\). >> \(\frac{1}{1-\frac12}=2\).
+ex: Find \(1+2+3+\cdots+100\).
+step: There are 100 terms.
+step: The average of the first and last terms is \(\frac{1+100}{2}=50.5\).
+step: Sum: \(100\cdot50.5=5050\).
+warn: Count terms carefully. From 5 to 50 counting by 5s there are 10 terms, not 9: use \(\frac{50-5}{5}+1\).
+q: What is the 20th term of \(3, 7, 11, 15, \ldots\)?
+a: 79
+h: \(a_1=3\), \(d=4\).
+s: \(3+19\cdot4=79\).
+q: Find \(2+4+6+\cdots+40\).
+a: 420
+h: How many terms? Average of first and last?
+s: 20 terms with average 21: \(20\cdot21=420\).
+q: What is the 6th term of \(2, 6, 18, \ldots\)?
+a: 486
+h: \(r=3\).
+s: \(2\cdot3^5=2\cdot243=486\).
+q: Find the infinite sum \(12+6+3+\frac32+\cdots\).
+a: 24
+h: \(a=12\), \(r=\frac12\).
+s: \(\frac{12}{1-\frac12}=24\).
+q: Find \(\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+\cdots+\dfrac{1}{9\cdot10}\). (A fraction or a decimal is fine.)
+a: 9/10
+h: \(\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}\).
+s: The sum telescopes to \(1-\frac{1}{10}=\frac{9}{10}\).
+
+@ch 22
+title: Special Manipulations
+pages: 610–624
+rev: 620
+sec: Raising Equations to Powers; Self-similarity; Symmetry
+hook: The grand finale: clever tricks that turn monster problems into one-liners.
+idea: Raising to powers :: To remove a square root, square both sides. But squaring can create fake (extraneous) solutions, so always check.
+eg: Solve \(\sqrt{2x+1}=3\). >> Square: \(2x+1=9\), so \(x=4\). Check: \(\sqrt9=3\) ✓.
+idea: Self-similarity :: If an expression contains a copy of itself, like \(x=\sqrt{2+\sqrt{2+\cdots}}\), write \(x=\sqrt{2+x}\) and solve.
+eg: Find \(\sqrt{20+\sqrt{20+\sqrt{20+\cdots}}}\). >> \(x=\sqrt{20+x}\), so \(x^2-x-20=0\), which is \((x-5)(x+4)=0\). Since \(x>0\), \(x=5\).
+idea: Symmetry :: Find combinations without solving: \(x^2+\frac{1}{x^2}=\left(x+\frac1x\right)^2-2\).
+eg: If \(x+\frac1x=3\), find \(x^2+\frac1{x^2}\). >> \(3^2-2=7\).
+ex: If \(x+\frac1x=5\), find \(x^2+\frac{1}{x^2}\).
+step: Square both sides: \(x^2+2+\frac{1}{x^2}=25\).
+step: Subtract 2: \(x^2+\frac{1}{x^2}=23\).
+step: No need to find \(x\) at all!
+warn: After squaring both sides, plug every answer back into the original equation. Some won't work.
+q: Solve \(\sqrt{x+3}=x-3\).
+a: 6
+h: Square both sides, solve, then check both answers.
+s: \(x+3=x^2-6x+9\) gives \((x-1)(x-6)=0\). \(x=1\) fails (\(2\ne-2\)), so \(x=6\).
+q: Find \(x=\sqrt{6+\sqrt{6+\sqrt{6+\cdots}}}\).
+a: 3
+h: \(x=\sqrt{6+x}\).
+s: \(x^2=6+x\) gives \((x-3)(x+2)=0\). Since \(x>0\), \(x=3\).
+q: If \(x+\frac1x=4\), what is \(x^2+\frac{1}{x^2}\)?
+a: 14
+h: Square, then subtract 2.
+s: \(16-2=14\).
+q: If \(a+b=6\) and \(a^2+b^2=20\), what is \(ab\)?
+a: 8
+h: \((a+b)^2=a^2+2ab+b^2\).
+s: \(36=20+2ab\), so \(ab=8\).
+q: If \(x-\frac1x=3\), what is \(x^2+\frac{1}{x^2}\)?
+a: 11
+h: Square both sides. What happens to the middle term?
+s: \(x^2-2+\frac{1}{x^2}=9\), so \(x^2+\frac{1}{x^2}=11\).
+</script>
+
+<script>
+{
+const UNITS=[{n:'Foundations',d:'Rules, expressions and first equations',ch:[1,2,3,4]},{n:'The linear world',d:'Systems, ratios, rates, lines and inequalities',ch:[5,6,7,8,9]},{n:'Quadratics',d:'Factoring, complex numbers, the quadratic formula and parabolas',ch:[10,11,12,13,14,15]},{n:'Functions',d:'Machines, graphs, polynomials, exponents and special functions',ch:[16,17,18,19,20]},{n:'Patterns and tricks',d:'Sequences, series and clever manipulations',ch:[21,22]}];
+const CH=[];
+{let cur,q;
+for(const line of document.getElementById('book').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
+  if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push({t:a.trim(),d:b.trim()})}
+  else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
+  else if(k==='step')cur.steps.push(v);
+  else if(k==='q'){q={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
+  else if(k==='a'||k==='h'||k==='s')q[k]=v;
+  else cur[k]=v;
+}}
+const unitOf=n=>UNITS.findIndex(u=>u.ch.includes(n));
+const $=id=>document.getElementById(id);
+const app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='algebra-quest-v1';
+let P={done:{},xp:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
+const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
+const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+function val(s){s=String(s).trim().replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
+  if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){const[a,b]=s.split('/');return a/b}
+  return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
+
+/* session (quiz state) */
+let S=null;
+
+/* ---------- home ---------- */
+function mapSVG(){
+  const W=640,cols=6,rows=Math.ceil(CH.length/cols),gx=(W-80)/(cols-1),gy=92,H=rows*gy+30;
+  const pts=CH.map((c,i)=>{const r=Math.floor(i/cols),k=i%cols,col=r%2?cols-1-k:k;return{x:40+col*gx,y:46+r*gy,c}});
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+    if(a.y===b.y)d+=` L${b.x} ${b.y}`;else{const dir=a.x>W/2?1:-1;d+=` C${a.x+dir*70} ${a.y},${b.x+dir*70} ${b.y},${b.x} ${b.y}`}}
+  const nx=nextCh().n;
+  const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
+    const fill=dn?'#ffd43b':cur?'#ffffff':'rgba(255,255,255,.16)',tc=dn||cur?'#141a3a':'#ffffff';
+    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
+      ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
+      <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${tc}">${p.c.n}</text>${st}
+      <title>Chapter ${p.c.n}: ${esc(p.c.title)}</title></g>`}).join('');
+  const flag=pts[pts.length-1];
+  return `<svg id="map" viewBox="0 0 ${W} ${H+10}" role="group" aria-label="Quest map of 22 chapters">
+    <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(${flag.x-64} ${flag.y-40})"><path d="M0 0 V40" stroke="#fff" stroke-width="3"/><path d="M0 0 L26 8 L0 16Z" fill="#ffd43b"/></g>
+    ${nodes}</svg>`;
+}
+function home(){
+  const n=nextCh(),done=Object.keys(P.done).length,started=done>0;
+  app.innerHTML=`
+  <section class="band blue"><div class="wrap hero">
+    <div>
+      <h1>Algebra Quest</h1>
+      <p class="lead">A guided path through <em>Introduction to Algebra</em>: 22 chapters, each with a short lesson, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <div style="margin-top:18px;font-weight:600">${done} of 22 chapters complete</div>
+      <div class="bar"><i style="width:${done/22*100}%"></i></div>
+      <div class="cta">
+        <button class="pri" id="goNext">${started?'Continue':'Start'}: Chapter ${n.n}</button>
+        <button class="sec" id="goMix">Mixed review</button>
+      </div>
+      <div class="steps3"><div><b>Learn</b>Key ideas in plain words</div><div><b>Watch</b>Step-by-step examples</div><div><b>Quiz</b>Hints, answers, stars</div></div>
+    </div>
+    <div>${mapSVG()}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+        <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+  </div></section>
+  <section class="band" style="background:var(--soft)"><div class="wrap">
+    <h2>How to study with the book</h2>
+    <div class="tips">
+      <div><h3>Try before you read</h3><p>The book teaches by posing problems first. Try each one before you read its solution. Struggling a little is how the ideas stick.</p></div>
+      <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+    </div>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+  </div></section>`;
+  $('goNext').onclick=()=>go('ch-'+n.n);
+  $('goMix').onclick=()=>go('review');
+  app.querySelectorAll('[data-ch]').forEach(el=>{el.onclick=()=>go('ch-'+el.dataset.ch);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('ch-'+el.dataset.ch)}}});
+}
+
+/* ---------- chapter ---------- */
+function chTop(c,tab){
+  const u=UNITS[unitOf(c.n)];
+  return `<section class="band blue ch-top"><div class="wrap">
+    <div class="kick">Chapter ${c.n} of 22 · Unit ${unitOf(c.n)+1}: ${u.n} · Book pp. ${esc(c.pages)}</div>
+    <h1>${esc(c.title)}</h1>
+    <p class="hook">${esc(c.hook)}</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button class="sec" id="tHome" style="color:#fff">Quest map</button>
+    </div>
+  </div></section>`;
+}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function learn(c){
+  app.innerHTML=chTop(c,'learn')+`
+  <section class="band"><div class="wrap">
+    <div class="unit-h"><h2>Key ideas, with examples</h2><span>Try each example before you open its solution.</span><button class="ghost" id="allEg" style="margin-left:auto">Show all solutions</button></div>
+    <div class="ideas">${c.ideas.map((d,i)=>`<div class="idea"><h3><span class="k">${i+1}</span>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.eg?`<div class="eg"><div class="egl">Example</div><p>${esc(d.eg.p)}</p><button class="egb" aria-expanded="false">Show solution</button><p class="egs" hidden>${esc(d.eg.s)}</p></div>`:''}</div>`).join('')}</div>
+    ${c.widget?plotBox(c.widget):''}
+    <div class="two">
+      <div class="ex"><h2>Worked example</h2><p style="font-size:18px">${esc(c.ex)}</p>
+        <ol id="steps">${c.steps.map((s,i)=>`<li class="${i?'hide':''}">${esc(s)}</li>`).join('')}</ol>
+        <div class="qact"><button class="ghost" id="nextStep">Show next step</button><button class="ghost" id="allSteps">Show all</button></div>
+      </div>
+      <div>
+        <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
+        <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
+          <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
+          <p class="small">After the quiz, try the Review Problems after the summary on page ${esc(c.rev)}.</p></div>
+      </div>
+    </div>
+    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
+      ${c.n<22?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
+  </div></section>`;
+  bindTop(c);
+  const lis=[...$('steps').children];
+  const upd=()=>{if(!lis.some(l=>l.classList.contains('hide'))){$('nextStep').disabled=true;$('nextStep').textContent='All steps shown'}};
+  $('nextStep').onclick=()=>{const h=lis.find(l=>l.classList.contains('hide'));if(h)h.classList.remove('hide');upd()};
+  $('allSteps').onclick=()=>{lis.forEach(l=>l.classList.remove('hide'));upd()};
+  const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
+  egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
+  $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
+  if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
+  if(c.widget)initPlot(c.widget);
+  math(app);
+}
+
+/* ---------- graph explorer ---------- */
+const PL={line:{title:'Try it: move the line',p:[['m','Slope m',-4,4,.5,1],['b','Intercept b',-8,8,1,2]],f:(v,x)=>v.m*x+v.b,
+  eq:v=>`y = ${fmt(v.m)}x ${v.b<0?'−':'+'} ${Math.abs(v.b)}`,note:v=>`Slope ${fmt(v.m)}: ${v.m>0?'the line climbs':v.m<0?'the line falls':'the line is flat'}. It crosses the y-axis at (0, ${v.b}).`},
+  parabola:{title:'Try it: shape the parabola',p:[['a','Stretch a',-3,3,.25,1],['h','Shift h',-6,6,1,2],['k','Shift k',-8,8,1,-3]],f:(v,x)=>v.a*(x-v.h)**2+v.k,
+  eq:v=>`y = ${fmt(v.a)}(x ${v.h<0?'+':'−'} ${Math.abs(v.h)})² ${v.k<0?'−':'+'} ${Math.abs(v.k)}`,note:v=>`Vertex (${v.h}, ${v.k}). ${v.a>0?'Opens up':v.a<0?'Opens down':'With a = 0 it is a flat line'}${v.a?`, ${Math.abs(v.a)>1?'narrower':Math.abs(v.a)<1?'wider':'same width'} than y = x²`:''}.`}};
+function fmt(n){return Number.isInteger(n)?String(n):String(n).replace('-','−')}
+function plotBox(w){const d=PL[w];return `<div class="plot"><h2>${d.title}</h2><div class="eq" id="peq"></div><p class="small" id="pnote" style="margin-top:0"></p>
+  <svg id="psvg" aria-label="Graph"></svg>
+  <div class="sliders">${d.p.map(([k,l,mn,mx,st,v])=>`<label for="s_${k}">${l}: <span id="v_${k}">${v}</span><input type="range" id="s_${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"></label>`).join('')}</div></div>`}
+function initPlot(w){
+  const d=PL[w],svg=$('psvg');
+  const draw=()=>{
+    const v={};d.p.forEach(([k])=>{v[k]=+$('s_'+k).value;$('v_'+k).textContent=fmt(v[k])});
+    $('peq').textContent=d.eq(v);$('pnote').textContent=d.note(v);
+    const W=svg.clientWidth||320,H=Math.round(Math.min(W*.62,360)),u=W/20,ym=H/2/u;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+    const X=x=>W/2+x*u,Y=y=>H/2-y*u;let g='';
+    for(let i=-10;i<=10;i++)g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}" stroke="var(--line)" stroke-width="${i?1:2}"/>`;
+    for(let j=Math.ceil(-ym);j<=ym;j++)g+=`<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}" stroke="var(--line)" stroke-width="${j?1:2}"/>`;
+    g+=`<line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="var(--mute)" stroke-width="1.5"/><line x1="${W/2}" y1="0" x2="${W/2}" y2="${H}" stroke="var(--mute)" stroke-width="1.5"/>`;
+    g+=`<text x="${W-14}" y="${H/2-6}" fill="var(--mute)" font-size="13">x</text><text x="${W/2+6}" y="14" fill="var(--mute)" font-size="13">y</text>`;
+    let path='',pen=false;
+    for(let i=0;i<=240;i++){const x=-10+i/12,y=d.f(v,x);if(Math.abs(y)>ym+2){pen=false;continue}path+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+    g+=`<path d="${path}" fill="none" stroke="var(--co)" stroke-width="4" stroke-linecap="round"/>`;
+    const kp=w==='line'?[0,v.b]:[v.h,v.k];
+    if(Math.abs(kp[1])<=ym)g+=`<circle cx="${X(kp[0])}" cy="${Y(kp[1])}" r="7" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/>`;
+    svg.innerHTML=g;
+  };
+  d.p.forEach(([k])=>$('s_'+k).addEventListener('input',draw));
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+
+/* ---------- quiz ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
+const qOf=s=>CH[s.ch-1].qs[s.i];
+function quiz(c){
+  const mode=c?'ch-'+c.n:'review';
+  if(!S||S.mode!==mode){
+    if(c)S=newSession(mode,c.qs);
+    else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
+  }
+  const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
+    <p class="hook">${Object.keys(P.done).length>=3?'Ten random questions from the chapters you have finished.':'Ten random questions from across the whole book. Finish 3 chapters and this review will use only those chapters.'}</p>
+    <div class="tabs"><button class="sec" id="tHome" style="color:#fff">Quest map</button><button class="sec" id="reroll" style="color:#fff">New set</button></div></div></section>`;
+  app.innerHTML=top+`<section class="band"><div class="wrap qwrap" id="qarea"></div></section>`;math(app.firstElementChild);
+  if(c)bindTop(c);else{$('tHome').onclick=()=>go('home');$('reroll').onclick=()=>{S=null;quiz(null)}}
+  S.done?results(c):question(c);
+}
+const CHEERS=['Woohoo! 🎉','Good job! 🌟','Awesome work! 🚀','You nailed it! 🎯','Yes! Math superstar! ⭐','Boom! Correct! 💥','Way to go! 🙌','Brilliant! 🧠','High five! ✋','Fantastic! 🏆','You rock! 🎸','Spot on! ✨'];
+const NUDGES=['Nice try! Try again! 💪','So close! Give it another go! 🌈','Almost! You can do it! 🙂','Not yet, but keep going! 🚀','Good thinking! Try once more! 🤔'];
+const lastPick={};
+function pick(list){let i;do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===lastPick[list[0]]);lastPick[list[0]]=i;return list[i]}
+const ptsOf=x=>x.res?(x.hint||x.tries?5:10):0;
+function question(c){
+  const s=S.qs[S.at],q=qOf(s),L='ABCD',a=$('qarea'),fin=s.res!==null&&s.res!==undefined;
+  const dots=S.qs.map((x,i)=>`<i class="${x.res===true?'ok':x.res===false?'no':i===S.at?'cur':''}"></i>`).join('');
+  let body;
+  if(q.c){body=`<div class="opts">${s.perm.map((k,j)=>{const ks=String(k);let cl='',off=fin;
+      if(fin){if(k===q.ans)cl='right';else if(ks===s.input||ks===s.wrong)cl='wrong'}
+      else if(ks===s.wrong){cl='wrong';off=true}
+      return `<button class="opt ${cl}" data-k="${k}" ${off?'disabled':''}><span class="l">${L[j]}</span><span>${esc(q.c[k])}</span></button>`}).join('')}</div>`}
+  else body=`<form class="numrow" id="nf"><input id="ans" inputmode="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" value="${esc(s.input)}" ${fin?'disabled':''}>
+      <button class="pri" ${fin?'disabled':''}>${s.tries&&!fin?'Check again':'Check'}</button></form><p class="small">Whole numbers, negatives, decimals or fractions like 3/4.</p>`;
+  let fb='';
+  if(fin&&s.res)fb=`<div class="fb ok" role="status"><strong class="pop">${esc(s.cheer)}</strong><span class="xpt">+${ptsOf(s)} XP${s.tries?' · got it on the second try!':''}</span><p>${esc(q.s)}</p></div>`;
+  else if(fin)fb=`<div class="fb no" role="status"><strong>Good effort! Let's learn this one together. 💛</strong>
+      <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
+  else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
+  a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+      <div class="qtext">${esc(q.q)}</div>${body}
+      ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
+      <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
+    </div>`;
+  const grade=(ok,inp)=>{
+    s.input=inp;
+    if(ok){s.res=true;s.cheer=pick(CHEERS);P.xp+=ptsOf(s)}
+    else if(!s.tries){s.tries=1;s.wrong=inp;s.nudge=pick(NUDGES)}
+    else s.res=false;
+    save();stats();question(c);snap()};
+  if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
+  else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
+      if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
+      grade(Math.abs(x-val(q.a))<1e-9,v)};
+    $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
+    if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
+  if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
+  if($('nextB')){$('nextB').onclick=()=>{if(S.at<S.qs.length-1)S.at++;else finish(c);question2(c)};$('nextB').focus({preventScroll:true})}
+  math(a);
+}
+function question2(c){S.done?results(c):question(c);snap()}
+function finish(c){
+  S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
+  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+}
+function results(c){
+  const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
+  const msg=st===3?'Perfect score! You\'re an algebra champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
+  a.innerHTML=`<div class="res">
+    <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
+    <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
+    ${c?`<p class="small">Next in the book: the Review Problems after page ${esc(c.rev)}.</p>`:''}
+    <div class="qact">
+      <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
+      ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
+      ${c&&c.n<22?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+    </div>
+    <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
+      ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
+  </div>`;
+  $('again').onclick=()=>{S=null;quiz(c)};
+  if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
+  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('mapB'))$('mapB').onclick=()=>go('home');
+  if(st===3&&!S.boom){S.boom=1;confetti()}
+  math(a);
+}
+function confetti(){const d=document.createElement('div');d.className='confetti';const cs=['#ffd43b','#2b44d9','#ff6b5e','#3fd3a3','#ffffff'];
+  d.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.4}s"></i>`).join('');
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+/* ---------- routing ---------- */
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash.slice(1);let m;
+  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  else if(h==='review')quiz(null);
+  else home();
+  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  stats();snap();
+  window.scrollTo({top:0});
+}
+$('mixBtn').onclick=()=>go('review');
+addEventListener('hashchange',route);
+
+/* keep quiz progress across page updates */
+const hot=window.claude&&window.claude.hot;
+function snap(){if(hot)hot.snapshot(()=>({S}))}
+function start(d){if(d&&d.S)S=d.S;route()}
+const boot=()=>{hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{})};
+let tries=0;
+const wait=()=>{if(window.renderMathInElement||tries++>40)boot();else setTimeout(wait,75)};
+wait();
+}
+</script>
+</body>
+</html>

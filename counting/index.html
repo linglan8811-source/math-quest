@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting &amp; Probability Quest</title>
+<meta name="claude:search" content="An interactive counting and probability course that follows the 15 chapters of an Introduction to Counting &amp; Probability textbook. Students walk a quest map, read short lessons with examples, play with a dice roller, a grid-path counter and a Pascal's triangle explorer, then take 5-question quizzes with hints, cheers, second tries, stars and XP. A combinatorics study companion and practice quiz app for middle school math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1d23);--ink:light-dark(#0f2a30,#e8f6f8);--mute:light-dark(#4c6b72,#9fbcc4);--co:light-dark(#0b7285,#0b6b7c);--coi:#ffffff;--hi:#ffd43b;--soft:light-dark(#e7f5f7,#11303a);--line:light-dark(#cfe6ea,#1f4752);--good:light-dark(#0b8a67,#3fd3a3);--bad:light-dark(#d63a2e,#ff7a6e);--badbg:light-dark(#fff0ee,#3a1a2a);--goodbg:light-dark(#e8f8f2,#103a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.blue{background:var(--co);color:var(--coi);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.pri{background:var(--hi);color:#141a3a}
+.pri:hover{filter:brightness(1.05)}
+.sec{background:transparent;color:inherit;border-color:currentColor}
+.ghost{background:var(--soft);color:var(--ink)}
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip b{color:var(--co)}
+:root[data-theme=dark] .chip b{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip b{color:var(--hi)}}
+header button{min-height:40px;padding:6px 14px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--hi);border-radius:99px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.blue .sec{color:#fff}
+#map{width:100%;height:auto;display:block}
+#map .node{cursor:pointer}
+#map .node:focus{outline:none}
+#map .node:focus circle.ring{stroke:var(--hi);stroke-width:4}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.steps3 div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps3 b{display:block;font-size:16px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* units */
+.unit{margin-top:34px}
+.unit:first-child{margin-top:0}
+.unit-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.unit-h span{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card:hover{border-color:var(--co)}
+.card .n{font-weight:800;color:var(--co);font-size:14px}
+:root[data-theme=dark] .card .n{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .n{color:var(--hi)}}
+.card h3{margin:2px 0 6px}
+.card .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.stars{letter-spacing:2px;color:var(--line);font-size:16px}
+.stars .on{color:#f5b400}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
+.tips h3{margin-bottom:4px}
+.tips p{color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+/* chapter */
+.ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
+.ch-top h1{margin:6px 0 10px}
+.ch-top .hook{font-size:18px;max-width:40em}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.15);color:#fff}
+.tabs button[aria-selected=true]{background:var(--hi);color:#141a3a}
+.secs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.secs span{background:rgba(255,255,255,.14);border-radius:8px;padding:3px 10px;font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.idea{background:var(--soft);border-radius:16px;padding:16px 18px}
+.idea h3{margin-bottom:6px}
+.idea{display:flex;flex-direction:column}
+.eg{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.egl{font-weight:800;font-size:14px;color:var(--co)}
+:root[data-theme=dark] .egl{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .egl{color:var(--hi)}}
+.eg p{margin:.3em 0}
+.egb{background:var(--bg);color:var(--ink);border-color:var(--line);min-height:40px;padding:6px 14px;font-size:14px}
+.egb:hover{border-color:var(--co)}
+.egs{background:var(--bg);border-radius:10px;padding:8px 12px}
+.idea .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ex{border:2px solid var(--line);border-radius:16px;padding:18px}
+.ex ol{padding-left:22px;margin:10px 0}
+.ex li{margin:6px 0}
+.ex li.hide{display:none}
+.warn{background:var(--badbg);border-radius:16px;padding:16px 18px}
+.warn h3{color:var(--bad);margin-bottom:4px}
+.book{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:16px}
+.plot{border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:34px}
+.plot svg{width:100%;display:block;touch-action:none}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 18px;margin-top:10px}
+.sliders label{display:block;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--co);height:32px}
+.eq{font-size:22px;font-weight:800;margin:4px 0 8px;color:var(--co)}
+:root[data-theme=dark] .eq{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eq{color:var(--hi)}}
+.hist{display:flex;gap:6px;align-items:flex-end;height:200px;margin:12px 0 4px}
+.hist .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
+.hist .bx{position:relative;flex:1;width:100%;display:flex;align-items:flex-end}
+.hist .bx i{display:block;width:100%;background:var(--co);border-radius:6px 6px 0 0;transition:height .2s}
+.hist .bx b{position:absolute;left:-2px;right:-2px;height:3px;background:var(--hi);border-radius:2px}
+.hist span{font-size:13px;font-weight:600;margin-top:4px}
+.tri{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;width:max-content;min-width:100%}
+.trow{display:flex;gap:4px}
+.tc{min-width:40px;min-height:40px;padding:0 4px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}
+.tc.odd{background:var(--co);color:#fff}
+.tc.on{background:var(--hi);color:#141a3a;border-color:var(--ink)}
+.tc.par{border-color:var(--hi);border-width:3px}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--co)}
+@media(prefers-reduced-motion:reduce){.hist .bx i{transition:none}}
+.go{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.go .pri,.qbox .pri{background:var(--co);color:#fff}
+/* quiz */
+.qwrap{max-width:780px;margin:0 auto}
+.dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dots i{width:34px;height:8px;border-radius:99px;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}.dots i.cur{background:var(--co)}
+.qbox{border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.qbox .from{color:var(--mute);font-size:14px;font-weight:600}
+.qtext{font-size:20px;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--soft);color:var(--ink);font-weight:400;font-size:17px;display:flex;gap:12px;align-items:center;padding:10px 14px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--co)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:10px;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:18px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;flex:1 1 180px}
+.small{font-size:14px;color:var(--mute);margin-top:6px}
+.hint{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--goodbg)}.fb.no{background:var(--badbg)}.fb.try{background:var(--soft)}
+.fb.try strong{color:var(--co)}
+.fb .xpt{font-weight:600;font-size:14px;color:var(--good)}
+.fb .pop{font-size:24px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fb .pop{animation:none}}
+.fb strong{display:block;font-size:18px}
+.fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}
+.qact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.res{text-align:center}
+.big-stars{font-size:56px;letter-spacing:8px;color:var(--line);line-height:1.2}
+.big-stars .on{color:#f5b400}
+.score{font-size:20px;margin:6px 0 2px}
+.rev{text-align:left;margin-top:24px;display:grid;gap:10px}
+.rev div{border-radius:12px;padding:12px 14px;background:var(--soft)}
+.rev .no{background:var(--badbg)}
+.res .qact{justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.katex{font-size:1.08em}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0b7285"/><rect x="7" y="7" width="16" height="16" rx="4" fill="#ffd43b"/><circle cx="11" cy="11" r="1.8" fill="#0f2a30"/><circle cx="15" cy="15" r="1.8" fill="#0f2a30"/><circle cx="19" cy="19" r="1.8" fill="#0f2a30"/></svg>Counting Quest</a>
+  <span class="chip">XP <b id="xp">0</b></span>
+  <span class="chip">★ <b id="st">0</b>/45</span>
+  <button class="ghost" id="mixBtn">Mixed review</button>
+</div></header>
+
+<main id="app"><div class="band"><div class="wrap"><p>Loading the quest map…</p></div></div></main>
+
+<footer class="band"><div class="wrap">Lessons and questions are original and follow the chapter order of <em>Introduction to Counting &amp; Probability</em>. Page numbers point to the matching pages in the book, so you can read the full section and try its exercises. Progress is saved in this browser only.</div></footer>
+
+<script type="text/plain" id="book">
+@ch 1
+title: Counting Is Arithmetic
+pages: 1–26
+rev: 21
+sec: Introduction; Counting Lists of Numbers; Counting with Addition and Subtraction; Counting Multiple Events; Permutations
+hook: A class of 25 can line up in about \(1.55\times10^{25}\) different ways. You don't count those one by one. You use arithmetic.
+idea: Counting lists :: The integers from \(a\) to \(b\) (including both) number \(b-a+1\). For a trickier list, shift and scale it until it looks like \(1,2,3,\ldots\)
+eg: How many numbers are in the list \(4, 7, 10, \ldots, 100\)? >> Subtract 1: \(3,6,\ldots,99\). Divide by 3: \(1,2,\ldots,33\). So there are 33 numbers.
+idea: Add, then fix the overlap :: If the choices fall into separate groups, add them. If some things got counted twice, subtract the overlap: \(|A\cup B|=|A|+|B|-|A\cap B|\).
+eg: In a class of 30, 18 play soccer, 15 play basketball and 7 play both. How many play at least one? >> \(18+15-7=26\).
+idea: Multiply for multiple choices :: If one choice has \(m\) options and a second choice has \(n\) options, making both choices gives \(m\cdot n\) options.
+eg: You have 4 shirts and 3 pairs of pants. How many outfits? >> \(4\cdot3=12\).
+idea: Permutations :: There are \(n!=n\cdot(n-1)\cdots2\cdot1\) ways to line up \(n\) different things. To line up only \(k\) of them: \(\frac{n!}{(n-k)!}\).
+eg: How many ways can 5 kids line up? >> \(5!=5\cdot4\cdot3\cdot2\cdot1=120\).
+ex: A license plate has 2 letters followed by 3 digits. How many plates are possible?
+step: Each letter has 26 choices: \(26\cdot26=676\).
+step: Each digit has 10 choices: \(10\cdot10\cdot10=1000\).
+step: Every letter pair goes with every digit triple, so multiply: \(676\cdot1000=676{,}000\).
+warn: Watch for off-by-one errors. From 12 to 50 there are 39 numbers, not 38: last − first + 1.
+q: How many integers are there from 15 to 83, including both?
+a: 69
+h: last − first + 1.
+s: \(83-15+1=69\).
+q: How many numbers are in the list \(6, 10, 14, \ldots, 98\)?
+a: 24
+h: Subtract 2, then divide by 4.
+s: The list becomes \(4,8,\ldots,96\), then \(1,2,\ldots,24\). So there are 24 numbers.
+q: An ice cream shop has 6 flavors, 3 toppings, and a cone or a cup. You choose one of each. How many different treats are possible?
+a: 36
+h: Multiply the number of options for each choice.
+s: \(6\cdot3\cdot2=36\).
+q: A club with 8 members picks a president, a vice president and a secretary (three different people). In how many ways can it do this?
+a: 336
+h: The order matters: being president is different from being secretary.
+s: \(8\cdot7\cdot6=336\).
+q: How many positive integers up to 100 are multiples of 3 or of 5?
+a: 47
+h: Multiples of 3, plus multiples of 5, minus the multiples of 15 that you counted twice.
+s: \(33+20-6=47\).
+
+@ch 2
+title: Basic Counting Techniques
+pages: 27–48
+rev: 45
+sec: Introduction; Casework; Complementary Counting; Constructive Counting; Counting with Restrictions
+hook: When a problem looks tangled, break it into pieces, flip it inside out, or build the answer one step at a time.
+idea: Casework :: Split the problem into cases that don't overlap, count each case, then add.
+eg: How many 2-digit numbers have digits that add up to 5? >> List them by tens digit: 14, 23, 32, 41, 50. That's 5.
+idea: Complementary counting :: Count what you don't want, then subtract from the total. It's perfect for "at least one" questions.
+eg: How many 3-digit numbers have at least one digit 7? >> Total: 900. With no 7: \(8\cdot9\cdot9=648\). So \(900-648=252\).
+idea: Constructive counting :: Build the object one step at a time, and multiply the number of choices at each step.
+eg: How many 4-digit numbers have four different digits? >> First digit 9 choices (not 0), then 9, 8, 7: \(9\cdot9\cdot8\cdot7=4536\).
+idea: Restrictions first :: Handle the pickiest choice first, then fill in the rest.
+eg: 5 people sit in a row, and Ann must sit on an end. How many ways? >> Ann has 2 seats, and the other 4 people fill the rest in \(4!=24\) ways: \(2\cdot24=48\).
+ex: How many ways can 5 people line up if Al and Bo refuse to stand next to each other?
+step: Total arrangements with no rules: \(5!=120\).
+step: Count the bad ones: glue Al and Bo into one block. Then 4 "things" line up in \(4!=24\) ways, and the block can be AB or BA: \(48\).
+step: Subtract: \(120-48=72\).
+warn: Cases must not overlap. If a case counts something already counted in another case, you will double count.
+q: How many 3-digit numbers are even?
+a: 450
+h: Build it: hundreds digit, tens digit, units digit.
+s: \(9\cdot10\cdot5=450\).
+q: How many 4-digit numbers have at least one digit equal to 0?
+a: 2439
+h: Count the 4-digit numbers with no 0 at all.
+s: Total: 9000. With no 0: \(9^4=6561\). So \(9000-6561=2439\).
+q: 6 people stand in a row. Two best friends insist on standing next to each other. How many arrangements are possible?
+a: 240
+h: Glue the two friends into one block.
+s: 5 "things" line up in \(5!=120\) ways, and the friends can swap places: \(120\cdot2=240\).
+q: How many 3-digit numbers have digits that add up to 3?
+a: 6
+h: The hundreds digit can be 1, 2 or 3. Do casework.
+s: 102, 111, 120, 201, 210, 300. That's 6.
+q: How many 3-digit numbers have no repeated digits?
+a: 648
+h: Hundreds digit first: it can't be 0.
+s: \(9\cdot9\cdot8=648\).
+
+@ch 3
+title: Correcting for Overcounting
+pages: 49–64
+rev: 62
+sec: Introduction; Permutations with Repeated Elements; Counting Pairs of Items; Counting with Symmetries
+hook: Sometimes the easiest way to count is to overcount on purpose, then divide out the extras.
+idea: Repeated letters :: To arrange a word with repeated letters, count as if every letter were different, then divide by the ways to shuffle each repeated letter: \(\frac{n!}{a!\,b!\cdots}\).
+eg: How many ways can you arrange the letters of BOOK? >> \(\frac{4!}{2!}=12\), dividing by \(2!\) for the two O's.
+idea: Counting pairs :: Each unordered pair gets counted twice if you count ordered pairs. So \(n\) things make \(\frac{n(n-1)}{2}\) pairs.
+eg: 10 people each shake hands once with everyone else. How many handshakes? >> \(\frac{10\cdot9}{2}=45\).
+idea: Symmetry :: Around a round table, rotations count as the same seating, so \(n\) people sit in \((n-1)!\) ways. A bracelet can also flip over: \(\frac{(n-1)!}{2}\).
+eg: How many ways can 5 people sit at a round table? >> \(\frac{5!}{5}=4!=24\).
+ex: How many ways can you arrange the letters of BANANA?
+step: If all 6 letters were different: \(6!=720\).
+step: The three A's can be shuffled \(3!=6\) ways without changing anything, so divide by 6.
+step: The two N's can be swapped, so divide by 2.
+step: \(\frac{720}{6\cdot2}=60\).
+warn: Only divide when every arrangement is overcounted the same number of times.
+q: How many ways can you arrange the letters of LEVEL?
+a: 30
+h: Two L's and two E's.
+s: \(\frac{5!}{2!\,2!}=\frac{120}{4}=30\).
+q: How many diagonals does a hexagon have?
+a: 9
+h: Count all segments between pairs of the 6 corners, then remove the sides.
+s: \(\frac{6\cdot5}{2}=15\) segments, minus 6 sides, leaves 9 diagonals.
+q: How many ways can 6 people sit around a round table, if rotations count as the same?
+a: 120
+h: \((n-1)!\)
+s: \(5!=120\).
+q: How many ways can you arrange the letters of MISSISSIPPI?
+a: 34650
+h: 11 letters: four I's, four S's, two P's.
+s: \(\frac{11!}{4!\,4!\,2!}=\frac{39916800}{1152}=34650\).
+q: In a tournament, each of 8 teams plays every other team exactly once. How many games are played?
+a: 28
+h: Each game is a pair of teams.
+s: \(\frac{8\cdot7}{2}=28\).
+
+@ch 4
+title: Committees and Combinations
+pages: 65–80
+rev: 76
+sec: Introduction; Committee Forming; How to Compute Combinations; Our First Combinatorial Identity
+hook: Picking a team of 3 from your friends doesn't care who was picked first. That's a combination.
+idea: When order doesn't matter :: The number of ways to choose \(k\) things from \(n\), when order doesn't matter, is written \(\binom nk\) and read "\(n\) choose \(k\)".
+eg: How many ways can you choose 2 pizza toppings from 4? >> List them: AB, AC, AD, BC, BD, CD. That's \(\binom42=6\).
+idea: The formula :: Count ordered choices, then divide by the \(k!\) orders of each group: \(\binom nk=\frac{n!}{k!\,(n-k)!}\).
+eg: Compute \(\binom73\). >> \(\frac{7\cdot6\cdot5}{3\cdot2\cdot1}=35\).
+idea: In or out :: \(\binom nk=\binom n{n-k}\). Choosing who's in the group is the same as choosing who's left out.
+eg: Compute \(\binom{20}{18}\). >> \(\binom{20}{18}=\binom{20}{2}=\frac{20\cdot19}{2}=190\).
+ex: A club has 10 members. How many ways can it choose a 4-person committee?
+step: If order mattered: \(10\cdot9\cdot8\cdot7=5040\).
+step: Each committee got counted once for every order of its 4 members: \(4!=24\) times.
+step: \(\frac{5040}{24}=210\), which is \(\binom{10}{4}\).
+warn: Ask: does order matter? President and vice president is a permutation. A committee is a combination.
+q: Compute \(\binom82\).
+a: 28
+h: \(\frac{8\cdot7}{2}\).
+s: \(\frac{8\cdot7}{2\cdot1}=28\).
+q: Compute \(\binom94\).
+a: 126
+h: \(\frac{9\cdot8\cdot7\cdot6}{4\cdot3\cdot2\cdot1}\).
+s: \(\frac{3024}{24}=126\).
+q: Which of these equals \(\binom{12}{5}\)?
+c: *\(\binom{12}{7}\) || \(\binom{12}{6}\) || \(\binom{7}{5}\) || \(\frac{12!}{5!}\)
+h: Choosing who's in is the same as choosing who's out.
+s: \(\binom{12}{5}=\binom{12}{12-5}=\binom{12}{7}\).
+q: You own 7 books and want to take 5 on vacation. How many choices do you have?
+a: 21
+h: \(\binom75=\binom72\).
+s: \(\binom72=\frac{7\cdot6}{2}=21\).
+q: A team needs 3 boys chosen from 6 and 2 girls chosen from 5. How many teams are possible?
+a: 200
+h: Choose the boys, choose the girls, then multiply.
+s: \(\binom63\cdot\binom52=20\cdot10=200\).
+
+@ch 5
+title: More With Combinations
+pages: 81–96
+rev: 92
+widget: grid
+sec: Introduction; Paths on a Grid; More Committee-type Problems; Distinguishability
+hook: Walk from one corner of a city grid to the other, going only right or up. How many routes are there? Combinations know.
+idea: Paths on a grid :: A path with \(m\) steps right and \(n\) steps up has \(m+n\) steps in total. Choose which \(m\) of them go right: \(\binom{m+n}{m}\).
+eg: How many paths go 3 right and 2 up? >> \(\binom52=10\).
+idea: At least and at most :: Use casework, or count the complement: total minus the groups you don't want.
+eg: Choose 3 people from 4 boys and 3 girls, with at least one girl. How many ways? >> Total \(\binom73=35\). All boys: \(\binom43=4\). So \(35-4=31\).
+idea: Identical or different? :: To put \(n\) identical objects into \(k\) different boxes, line up \(n\) stars and \(k-1\) bars: \(\binom{n+k-1}{k-1}\).
+eg: How many ways can 5 identical candies go to 3 kids? >> 5 stars and 2 bars: \(\binom72=21\).
+ex: Make a 4-person committee from 5 seniors and 4 juniors, with exactly 2 seniors.
+step: Choose the seniors: \(\binom52=10\).
+step: Choose the juniors: \(\binom42=6\).
+step: Multiply: \(10\cdot6=60\).
+warn: Always ask whether the objects are identical or different. 5 identical balls go into 2 boxes in 6 ways, but 5 different balls go in \(2^5=32\) ways.
+q: How many paths go from \((0,0)\) to \((4,3)\) using only steps right and up?
+a: 35
+h: 7 steps, and 3 of them go up.
+s: \(\binom73=35\).
+q: How many right/up paths go from \((0,0)\) to \((4,4)\) and pass through \((2,2)\)?
+a: 36
+h: Count to the middle, count from the middle, then multiply.
+s: \(\binom42\cdot\binom42=6\cdot6=36\).
+q: A 3-person committee is chosen from 5 boys and 4 girls. How many committees include at least one boy?
+a: 80
+h: Subtract the all-girl committees.
+s: \(\binom93-\binom43=84-4=80\).
+q: 6 identical cookies are shared among 3 kids. A kid may get none. How many ways are possible?
+a: 28
+h: 6 stars and 2 bars.
+s: \(\binom82=28\).
+q: 6 identical cookies are shared among 3 kids, and each kid gets at least one. How many ways are possible?
+a: 10
+h: Hand out one cookie to each kid first.
+s: 3 cookies are left for 3 kids: \(\binom52=10\).
+
+@ch 6
+title: Some Harder Counting Problems
+pages: 97–110
+rev: 108
+sec: Introduction; Problems
+hook: Time to mix and match: every tool you've learned, sometimes all in one problem.
+idea: Pick the right tool :: Ask three questions. Does order matter? Are there restrictions? Is it easier to count the opposite?
+eg: How many ways can you choose 2 different numbers from 1 to 10 so that their sum is even? >> Both even: \(\binom52=10\). Both odd: \(\binom52=10\). Total: 20.
+idea: Find the hidden choice :: Many shapes are really choices. A triangle is a choice of 3 corners, and a rectangle is a choice of 2 lines each way.
+eg: How many triangles have corners chosen from 6 points on a circle? >> \(\binom63=20\).
+idea: Check small cases :: Try a tiny version by hand to test your method before trusting it.
+eg: Check the handshake formula with 4 people. >> List the pairs: AB, AC, AD, BC, BD, CD. That's 6, and \(\binom42=6\) ✓.
+ex: How many 5-card hands from a standard 52-card deck contain exactly 3 hearts?
+step: Choose the hearts: \(\binom{13}{3}=286\).
+step: The other 2 cards come from the 39 non-hearts: \(\binom{39}{2}=741\).
+step: Multiply: \(286\cdot741=211{,}926\).
+warn: "Exactly 3" and "at least 3" are different questions. Read carefully!
+q: A 3-by-3 board of squares is drawn with 4 horizontal and 4 vertical lines. How many rectangles of any size are there?
+a: 36
+h: A rectangle is 2 horizontal lines and 2 vertical lines.
+s: \(\binom42\cdot\binom42=36\).
+q: How many 4-digit numbers have digits in strictly increasing order, like 1357?
+a: 126
+h: Pick 4 different digits. Can 0 be one of them?
+s: 0 can't be used. Choose 4 digits from 1–9, and there's only one increasing order: \(\binom94=126\).
+q: How many ways can you choose 2 different numbers from 1 to 20 so that their sum is odd?
+a: 100
+h: One must be odd and one must be even.
+s: \(10\cdot10=100\).
+q: How many triangles have all three corners among the 8 corners of an octagon?
+a: 56
+h: Choose 3 corners.
+s: \(\binom83=56\).
+q: How many ways can 4 people be split into 2 pairs?
+a: 3
+h: Who is the first person's partner?
+s: Person A has 3 choices of partner, and then the other pair is fixed: 3.
+
+@ch 7
+title: Introduction to Probability
+pages: 111–122
+rev: 120
+widget: dice
+sec: Introduction; Basic Probability; Equally Likely Outcomes; Counting Techniques in Probability Problems
+hook: Probability turns "maybe" into a number between 0 and 1.
+idea: What probability is :: When all outcomes are equally likely, the probability is the number of successful outcomes divided by the total number of outcomes.
+eg: What is the probability that a die shows a number greater than 4? >> 5 and 6 succeed: \(\frac26=\frac13\).
+idea: Equally likely? :: Make sure your outcomes really are equally likely. With two dice, a sum of 7 is much more likely than a sum of 2.
+eg: Roll two dice. What is the probability that the sum is 7? >> Of 36 equally likely pairs, 6 work: \(\frac{6}{36}=\frac16\).
+idea: Count with your tools :: Use permutations and combinations to count both the successes and the total.
+eg: Choose 2 marbles from 3 red and 2 blue. What is the probability that both are red? >> \(\frac{\binom32}{\binom52}=\frac{3}{10}\).
+ex: Flip 3 coins. What is the probability of exactly 2 heads?
+step: There are \(2^3=8\) equally likely outcomes.
+step: Exactly 2 heads: HHT, HTH, THH. That's 3.
+step: Probability: \(\frac38\).
+warn: The sums 2 through 12 are 11 outcomes, but they are not equally likely. So the probability of a sum of 7 is not \(\frac{1}{11}\).
+q: You draw a card from a standard 52-card deck. What is the probability that it is a king? (Give a fraction.)
+a: 1/13
+h: There are 4 kings.
+s: \(\frac{4}{52}=\frac{1}{13}\).
+q: Roll two dice. What is the probability that the sum is 10?
+a: 1/12
+h: List the pairs: (4,6), …
+s: (4,6), (5,5), (6,4): \(\frac{3}{36}=\frac{1}{12}\).
+q: A bag has 2 red, 5 green and 3 blue marbles. You pick one. What is the probability that it is not green?
+a: 1/2
+h: How many marbles are not green?
+s: \(\frac{5}{10}=\frac12\).
+q: Flip 4 coins. What is the probability of exactly 2 heads?
+a: 3/8
+h: Choose which 2 coins are heads.
+s: \(\frac{\binom42}{2^4}=\frac{6}{16}=\frac38\).
+q: Two people are picked at random from 3 boys and 3 girls. What is the probability of one boy and one girl?
+a: 3/5
+h: Total pairs: \(\binom62\).
+s: \(\frac{3\cdot3}{15}=\frac{9}{15}=\frac35\).
+
+@ch 8
+title: Basic Probability Techniques
+pages: 123–144
+rev: 141
+sec: Introduction; Probability and Addition; Complementary Probabilities; Probability and Multiplication; Probability with Dependent Events; Shooting Stars – a hard problem
+hook: Three rules do most of the work: add for "or", multiply for "and", and subtract from 1 for "at least one".
+idea: Addition :: If \(A\) and \(B\) can't happen together, \(P(A\text{ or }B)=P(A)+P(B)\). If they can, subtract the overlap.
+eg: What is the probability that a die shows 1 or 6? >> \(\frac16+\frac16=\frac13\).
+idea: Complements :: \(P(\text{not }A)=1-P(A)\). This is the fastest way to handle "at least one".
+eg: What is the probability of at least one head in 3 coin flips? >> \(1-P(\text{no heads})=1-\frac18=\frac78\).
+idea: Multiplication :: For independent events, \(P(A\text{ and }B)=P(A)\cdot P(B)\).
+eg: Flip a coin and roll a die. What is the probability of heads and a 6? >> \(\frac12\cdot\frac16=\frac1{12}\).
+idea: Dependent events :: When the first event changes the situation, as when you draw without replacing, update the second probability.
+eg: Draw 2 cards without replacement. What is the probability that both are aces? >> \(\frac{4}{52}\cdot\frac{3}{51}=\frac{1}{221}\).
+ex: Roll a die 3 times. What is the probability of at least one 6?
+step: Use the complement: find the probability of no 6 at all.
+step: No 6 on one roll: \(\frac56\). On all three rolls: \(\left(\frac56\right)^3=\frac{125}{216}\).
+step: At least one 6: \(1-\frac{125}{216}=\frac{91}{216}\).
+warn: Only multiply when the events are independent, or after you've adjusted the second probability for what already happened.
+q: You draw one card from a standard deck. What is the probability that it is a heart or a king?
+a: 4/13
+h: 13 hearts plus 4 kings, but one card is both.
+s: \(\frac{13+4-1}{52}=\frac{16}{52}=\frac{4}{13}\).
+q: Flip a coin 4 times. What is the probability of at least one tail?
+a: 15/16
+h: What's the probability of no tails at all?
+s: \(1-\frac{1}{16}=\frac{15}{16}\).
+q: A bag holds 3 red and 2 blue marbles. You draw 2 without replacement. What is the probability that both are blue?
+a: 1/10
+h: The second draw has one fewer marble.
+s: \(\frac25\cdot\frac14=\frac{2}{20}=\frac1{10}\).
+q: Roll two dice. What is the probability that both show even numbers?
+a: 1/4
+h: The dice are independent.
+s: \(\frac12\cdot\frac12=\frac14\).
+q: A player makes 70% of her free throws. What is the probability she makes two in a row? (A decimal is fine.)
+a: 0.49
+h: Multiply.
+s: \(0.7\cdot0.7=0.49\).
+
+@ch 9
+title: Think About It!
+pages: 145–152
+rev: 150
+sec: Introduction; Problems
+hook: The cleverest probability problems often need one big idea, not long calculations.
+idea: Symmetry :: If two outcomes play exactly the same role, they are equally likely. Use that to skip the work.
+eg: 3 people each draw a straw, and one straw is short. Does it matter whether you draw first? >> No. By symmetry, everyone has the same chance: \(\frac13\).
+idea: Focus on what matters :: Ignore the parts of the problem that don't affect the answer.
+eg: You shuffle a deck. What is the probability that the bottom card is red? >> The bottom card is just as random as the top card: \(\frac12\).
+idea: Split by symmetry :: When two outcomes mirror each other, take away the special case, then split the rest evenly.
+eg: Roll two dice. What is the probability that the first is bigger? >> Ties happen \(\frac16\) of the time. The rest splits evenly: \(\frac{1-\frac16}{2}=\frac5{12}\).
+ex: You flip 3 coins and your friend flips 2. What is the probability that you get more heads?
+step: Compare your first 2 coins with your friend's 2. You're ahead or behind with the same probability, call it \(p\), or tied with probability \(t\).
+step: If you're ahead, you stay ahead. If you're behind, your third coin can at best tie, so you can't win. If you're tied, your third coin wins it with probability \(\frac12\).
+step: \(P=p+\frac t2\), and \(2p+t=1\), so \(P=\frac{2p+t}{2}=\frac12\).
+warn: Symmetry needs a real reason. Check that swapping the two outcomes truly changes nothing.
+q: Roll two dice. What is the probability that the first die shows a larger number than the second?
+a: 5/12
+h: Remove the ties, then use symmetry.
+s: Ties: \(\frac{6}{36}\). The other \(\frac{30}{36}\) splits evenly: \(\frac{15}{36}=\frac5{12}\).
+q: 5 people line up in random order. What is the probability that Ann is first?
+a: 1/5
+h: Each person is equally likely to be first.
+s: By symmetry, \(\frac15\).
+q: You draw the top two cards of a shuffled deck. What is the probability that they are the same color?
+a: 25/51
+h: The first card can be anything.
+s: After the first card, 25 of the remaining 51 cards match its color: \(\frac{25}{51}\).
+q: A bag has 3 red and 5 blue marbles. You draw them all out one at a time. What is the probability that the last marble is red?
+a: 3/8
+h: The last marble is as random as the first.
+s: Every marble is equally likely to be last: \(\frac38\).
+q: Flip 10 coins. What is the probability of more heads than tails?
+a: 193/512
+h: Exactly 5 heads happens \(\frac{252}{1024}\) of the time. The rest splits evenly.
+s: \(\frac{1-\frac{252}{1024}}{2}=\frac{772}{2048}=\frac{193}{512}\).
+
+@ch 10
+title: Geometric Probability
+pages: 153–164
+rev: 162
+sec: Introduction; Probability Using Lengths; Probability Using Areas
+hook: When the outcomes are points on a line or in a shape, probability becomes a ratio of lengths or areas.
+idea: Using lengths :: For a random point on a segment, \(P=\frac{\text{good length}}{\text{total length}}\).
+eg: Pick a random number from 0 to 10. What is the probability that it's more than 7? >> \(\frac{3}{10}\).
+idea: Using areas :: For a random point in a region, \(P=\frac{\text{good area}}{\text{total area}}\).
+eg: A dart lands at a random point in a 2-by-2 square with a circle of radius 1 inside it. What is the probability that it lands in the circle? >> \(\frac{\pi\cdot1^2}{4}=\frac{\pi}{4}\).
+idea: Two numbers make a point :: Choosing \(x\) and \(y\) at random from 0 to 1 is the same as choosing a point \((x,y)\) in a unit square.
+eg: What is the probability that \(x+y<1\)? >> The region below the line \(x+y=1\) is half the square: \(\frac12\).
+ex: A bus arrives at a random time between 8:00 and 8:30. You get to the stop at 8:10 and will wait 10 minutes. What is the probability that you catch the bus?
+step: The total window is 30 minutes long.
+step: You catch the bus only if it arrives between 8:10 and 8:20, a 10-minute window.
+step: Probability: \(\frac{10}{30}=\frac13\).
+warn: A random point means every equal-sized piece is equally likely. Use the same units for the good part and the whole.
+q: A random point is chosen on a segment from 0 to 12. What is the probability that it is within 2 of the number 6?
+a: 1/3
+h: From 4 to 8.
+s: \(\frac{4}{12}=\frac13\).
+q: A dart hits a 10-by-10 square board at a random point. A 4-by-4 bullseye square sits in the middle. What is the probability of hitting the bullseye?
+a: 4/25
+h: Compare the areas.
+s: \(\frac{16}{100}=\frac{4}{25}\).
+q: A random point is chosen inside a 2-by-2 square. What is the probability that it lies inside the circle of radius 1 centered in the square?
+c: *\(\frac{\pi}{4}\) || \(\frac{\pi}{2}\) || \(\frac14\) || \(\frac1\pi\)
+h: Circle area over square area.
+s: \(\frac{\pi}{4}\).
+q: Numbers \(x\) and \(y\) are each chosen at random from 0 to 1. What is the probability that both are less than \(\frac12\)?
+a: 1/4
+h: Draw the unit square and shade the region.
+s: The region is a \(\frac12\)-by-\(\frac12\) square with area \(\frac14\).
+q: Numbers \(x\) and \(y\) are each chosen at random from 0 to 2. What is the probability that \(x+y<1\)?
+a: 1/8
+h: The good region is a triangle. The whole region is a 2-by-2 square.
+s: Triangle area \(\frac12\), square area 4: \(\frac{1/2}{4}=\frac18\).
+
+@ch 11
+title: Expected Value
+pages: 165–174
+rev: 171
+sec: Introduction; Definition of Expected Value; Expected Value Problems; A Funky Game
+hook: If you played a game thousands of times, how much would you win on average? That's expected value.
+idea: The definition :: Expected value is the sum of each value times its probability: \(E=\sum(\text{value})\cdot(\text{probability})\).
+eg: What is the expected roll of a fair die? >> \(\frac{1+2+3+4+5+6}{6}=3.5\).
+idea: Is the game fair? :: A game is fair when your expected winnings are 0. Subtract what you pay to play.
+eg: You pay $1 to roll a die and get $5 if you roll a 6. What are your expected winnings? >> \(5\cdot\frac16-1=-\frac16\), so you lose about 17 cents per game.
+idea: Add expected values :: The expected value of a sum is the sum of the expected values, even when the parts depend on each other.
+eg: What is the expected sum of two dice? >> \(3.5+3.5=7\).
+ex: A spinner pays $2 half the time, $6 a third of the time, and $12 a sixth of the time. What is the expected payout?
+step: \(2\cdot\frac12=1\).
+step: \(6\cdot\frac13=2\) and \(12\cdot\frac16=2\).
+step: \(E=1+2+2=\$5\).
+warn: The expected value doesn't have to be a possible outcome. A die never shows 3.5.
+q: You flip 10 coins. What is the expected number of heads?
+a: 5
+h: Each coin contributes \(\frac12\).
+s: \(10\cdot\frac12=5\).
+q: A spinner shows 1, 2, 3 or 4, each equally likely. What is the expected value?
+a: 2.5
+h: Take the average.
+s: \(\frac{1+2+3+4}{4}=2.5\).
+q: A raffle ticket costs $2. It wins $100 with probability \(\frac{1}{100}\). What are your expected net winnings, in dollars?
+a: -1
+h: The expected prize minus the cost.
+s: \(100\cdot\frac1{100}-2=1-2=-1\).
+q: You roll 3 dice. What is the expected sum?
+a: 10.5
+h: Add the expected values.
+s: \(3\cdot3.5=10.5\).
+q: Draw one card. You win $10 for an ace and $1 for any other card. What is your expected prize in dollars? (A fraction is fine.)
+a: 22/13
+h: 4 aces and 48 other cards.
+s: \(\frac{4\cdot10+48\cdot1}{52}=\frac{88}{52}=\frac{22}{13}\approx\$1.69\).
+
+@ch 12
+title: Pascal's Triangle
+pages: 175–190
+rev: 187
+widget: pascal
+sec: Introduction; Constructing Pascal's Triangle; Those Numbers Look Familiar!; An Interesting Combinatorial Identity; Another Interesting Combinatorial Identity
+hook: A triangle built by simple addition hides combinations, powers of 2 and more.
+idea: Building it :: Each number is the sum of the two numbers above it, and the edges are all 1s.
+eg: What row comes after 1 4 6 4 1? >> 1 5 10 10 5 1.
+idea: It's made of combinations :: Entry \(k\) in row \(n\) is \(\binom nk\), counting from 0. Pascal's identity says \(\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}\).
+eg: What is entry 2 of row 5? >> \(\binom52=10\).
+idea: Row sums :: The numbers in row \(n\) add up to \(2^n\), the number of subsets of a set of \(n\) things.
+eg: What is the sum of row 6? >> \(2^6=64\).
+idea: Sum of squares :: \(\binom n0^2+\binom n1^2+\cdots+\binom nn^2=\binom{2n}{n}\).
+eg: Check it for \(n=3\). >> \(1+9+9+1=20=\binom63\) ✓.
+ex: Explain why \(\binom62=\binom52+\binom51\) by counting.
+step: Choose 2 people from 6, one of whom is Sam.
+step: Pairs without Sam: choose 2 from the other 5, \(\binom52=10\).
+step: Pairs with Sam: choose his partner from 5, \(\binom51=5\).
+step: \(10+5=15=\binom62\) ✓.
+warn: Rows and positions start at 0. The top 1 is row 0, and 1 4 6 4 1 is row 4.
+q: What is the sum of the numbers in row 8 of Pascal's triangle?
+a: 256
+h: Powers of 2.
+s: \(2^8=256\).
+q: What is entry 2 of row 10 (counting from 0), which is \(\binom{10}{2}\)?
+a: 45
+h: \(\frac{10\cdot9}{2}\).
+s: \(\binom{10}2=45\).
+q: Which of these equals \(\binom94+\binom95\)?
+c: *\(\binom{10}{5}\) || \(\binom{18}{9}\) || \(\binom{10}{9}\) || \(\binom99\)
+h: Pascal's identity: two neighbors add to the number below them.
+s: \(\binom{n-1}{k-1}+\binom{n-1}{k}=\binom nk\) with \(n=10,k=5\).
+q: How many subsets (including the empty set) does a 7-element set have?
+a: 128
+h: Each element is either in or out.
+s: \(2^7=128\).
+q: Compute \(1^2+4^2+6^2+4^2+1^2\).
+a: 70
+h: It's \(\binom84\).
+s: \(1+16+36+16+1=70=\binom84\).
+
+@ch 13
+title: The Hockey Stick Identity
+pages: 191–208
+rev: 205
+sec: Introduction; The Problem; A Step-by-Step Solution; A Clever Solution; The Identity
+hook: Add the numbers along a diagonal of Pascal's triangle and the answer sits just below the turn, like the blade of a hockey stick.
+idea: The identity :: \(\binom rr+\binom{r+1}r+\cdots+\binom nr=\binom{n+1}{r+1}\).
+eg: Use it to find \(1+2+3+4\). >> \(\binom11+\binom21+\binom31+\binom41=\binom52=10\).
+idea: Why it works :: Start with \(\binom rr=\binom{r+1}{r+1}\), then use Pascal's identity again and again to merge each next term.
+eg: Check that \(\binom22+\binom32=\binom43\). >> \(1+3=4\) ✓.
+idea: A counting proof :: Choose \(r+1\) numbers from \(\{1,\ldots,n+1\}\), sorted by their largest number. If the largest is \(m+1\), the other \(r\) come from \(\{1,\ldots,m\}\): \(\binom mr\) ways.
+eg: Count the 3-element subsets of \(\{1,\ldots,5\}\) by their largest number. >> Largest 3: 1 subset. Largest 4: 3. Largest 5: 6. Total \(10=\binom53\) ✓.
+ex: Find \(1+3+6+10+15\), the sum of the first five triangular numbers.
+step: Write them as \(\binom22+\binom32+\binom42+\binom52+\binom62\).
+step: Hockey stick: the sum is \(\binom73\).
+step: \(\binom73=35\). Check: \(1+3+6+10+15=35\) ✓.
+warn: Every term must have the same bottom number \(r\), and the top numbers must go up by 1 each time.
+q: Use the hockey stick identity to find \(1+2+\cdots+20\).
+a: 210
+h: Write \(k\) as \(\binom k1\).
+s: \(\binom{21}{2}=210\).
+q: Compute \(\binom33+\binom43+\binom53+\binom63\).
+a: 35
+h: The sum is \(\binom74\).
+s: \(1+4+10+20=35=\binom74\).
+q: \(\binom44+\binom54+\cdots+\binom{10}{4}\) equals which of these?
+c: *\(\binom{11}{5}\) || \(\binom{10}{5}\) || \(\binom{11}{4}\) || \(\binom{10}{4}\)
+h: \(\binom{n+1}{r+1}\) with \(n=10\), \(r=4\).
+s: \(\binom{11}{5}\).
+q: Find \(1+3+6+10+\cdots+45\), the triangular numbers up to \(\binom{10}{2}=45\).
+a: 165
+h: \(\binom22+\cdots+\binom{10}2\).
+s: \(\binom{11}{3}=165\).
+q: How many 3-element subsets of \(\{1,\ldots,8\}\) have 6 as their largest number?
+a: 10
+h: The other 2 numbers come from \(\{1,\ldots,5\}\).
+s: \(\binom52=10\).
+
+@ch 14
+title: The Binomial Theorem
+pages: 209–218
+rev: 216
+sec: Introduction; A Little Algebra; The Theorem; Applications of the Binomial Theorem; Using the Binomial Theorem in Identities
+hook: Pascal's triangle meets algebra: the coefficients of \((x+y)^n\) are combinations.
+idea: Small powers :: \((x+y)^2=x^2+2xy+y^2\) and \((x+y)^3=x^3+3x^2y+3xy^2+y^3\). The coefficients are rows of Pascal's triangle.
+eg: Expand \((x+1)^4\). >> Row 4 is 1 4 6 4 1: \(x^4+4x^3+6x^2+4x+1\).
+idea: The theorem :: \((x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k\).
+eg: What is the coefficient of \(x^2y^3\) in \((x+y)^5\)? >> \(\binom53=10\).
+idea: Include the constants :: When a term has a number in it, raise that number too.
+eg: What is the \(x^2\) term of \((2x+1)^3\)? >> \(\binom31(2x)^2(1)^1=3\cdot4x^2=12x^2\).
+idea: Identities from plugging in :: Set \(x=y=1\) to get row sums \(2^n\). Set \(x=1\), \(y=-1\) to get alternating sums of 0.
+eg: Find \(\binom50-\binom51+\binom52-\binom53+\binom54-\binom55\). >> \((1-1)^5=0\).
+ex: Find the coefficient of \(x^3\) in \((x-2)^5\).
+step: A general term is \(\binom5k x^{5-k}(-2)^k\).
+step: We need \(5-k=3\), so \(k=2\).
+step: \(\binom52\cdot(-2)^2=10\cdot4=40\).
+warn: Raise the constant to its power, sign included. In \((x-2)^5\), the \((-2)^k\) part makes some coefficients negative.
+q: What is the coefficient of \(x^2\) in \((x+3)^4\)?
+a: 54
+h: \(\binom42x^2\cdot3^2\).
+s: \(6\cdot9=54\).
+q: What is the coefficient of \(x^4y^2\) in \((x+y)^6\)?
+a: 15
+h: \(\binom62\).
+s: \(\binom62=15\).
+q: What is the coefficient of \(x\) in \((2x-1)^5\)?
+a: 10
+h: You need \((2x)^1\), so \((-1)^4\).
+s: \(\binom54(2x)^1(-1)^4=5\cdot2x=10x\).
+q: Use \((10+1)^4\) to compute \(11^4\).
+a: 14641
+h: Row 4: 1 4 6 4 1.
+s: \(10000+4000+600+40+1=14641\).
+q: What is the sum of the coefficients of \((x+2)^4\)?
+a: 81
+h: Plug in \(x=1\).
+s: \((1+2)^4=81\).
+
+@ch 15
+title: More Challenging Problems
+pages: 219–230
+rev: 219
+after: Then work through the book's challenge problems, starting on page 219.
+sec: Introduction; Problems
+hook: The final boss: problems that mix counting, probability and Pascal's triangle.
+idea: Combine tools :: Many hard problems are probability on the outside and combinations on the inside.
+eg: What is the probability that a 5-card hand is all hearts? >> \(\frac{\binom{13}{5}}{\binom{52}{5}}=\frac{1287}{2598960}=\frac{33}{66640}\).
+idea: Match with something easier :: If two kinds of objects pair up one-to-one, they have the same count.
+eg: How many subsets does \(\{1,\ldots,n\}\) have? >> Match each subset with a string of 0s and 1s (in or out): \(2^n\).
+idea: Build from smaller cases :: Find the answer for \(n\) from the answers for smaller \(n\).
+eg: How many ways can you climb 5 stairs taking 1 or 2 steps at a time? >> \(f(n)=f(n-1)+f(n-2)\) with \(f(1)=1\), \(f(2)=2\): 1, 2, 3, 5, 8. So 8 ways.
+ex: How many ways can you choose 3 numbers from 1 to 10 with no two consecutive?
+step: Write the choice as \(a<b<c\), with gaps of at least 2.
+step: Squeeze the gaps: \(a,\ b-1,\ c-2\) are 3 different numbers from 1 to 8, with no restriction. Every such choice comes from exactly one original choice.
+step: \(\binom83=56\).
+warn: Hard problems reward patience. Try small cases and look for a pattern before reaching for a formula.
+q: How many ways can you climb 7 stairs taking 1 or 2 steps at a time?
+a: 21
+h: Continue 1, 2, 3, 5, 8, …
+s: 1, 2, 3, 5, 8, 13, 21.
+q: How many strings of five 0s and 1s have no two 1s next to each other?
+a: 13
+h: Length 1: 2 strings. Length 2: 3 strings. Each new length adds the previous two counts.
+s: 2, 3, 5, 8, 13.
+q: Flip 5 coins. What is the probability of at least 4 heads?
+a: 3/16
+h: Exactly 4 heads, or exactly 5.
+s: \(\frac{\binom54+\binom55}{32}=\frac{6}{32}=\frac3{16}\).
+q: How many ways can you choose 2 numbers from 1 to 10 that are not consecutive?
+a: 36
+h: All pairs minus the consecutive ones.
+s: \(\binom{10}2-9=45-9=36\).
+q: A 3-person committee is chosen at random from 4 girls and 4 boys. What is the probability that it has more girls than boys?
+a: 1/2
+h: You could count, or use symmetry.
+s: By symmetry, "more girls" and "more boys" are equally likely, and a 3-person committee can't tie. So \(\frac12\).
+</script>
+
+<script>
+{
+const UNITS=[{n:'Counting basics',d:'Lists, multiplication, casework and overcounting',ch:[1,2,3]},{n:'Combinations',d:'Committees, grid paths, stars and bars',ch:[4,5,6]},{n:'Probability',d:'Chances, rules, clever symmetry, areas and expected value',ch:[7,8,9,10,11]},{n:'Pascal and beyond',d:"Pascal's triangle, the hockey stick, the binomial theorem and the final challenge",ch:[12,13,14,15]}];
+const CH=[];
+{let cur,q;
+for(const line of document.getElementById('book').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
+  if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push({t:a.trim(),d:b.trim()})}
+  else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
+  else if(k==='step')cur.steps.push(v);
+  else if(k==='q'){q={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
+  else if(k==='a'||k==='h'||k==='s')q[k]=v;
+  else cur[k]=v;
+}}
+const unitOf=n=>UNITS.findIndex(u=>u.ch.includes(n));
+const $=id=>document.getElementById(id);
+const app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='counting-quest-v1';
+let P={done:{},xp:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
+const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
+const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+function val(s){s=String(s).trim().replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
+  if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){const[a,b]=s.split('/');return a/b}
+  return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
+
+/* session (quiz state) */
+let S=null;
+
+/* ---------- home ---------- */
+function mapSVG(){
+  const W=640,cols=6,rows=Math.ceil(CH.length/cols),gx=(W-80)/(cols-1),gy=92,H=rows*gy+30;
+  const pts=CH.map((c,i)=>{const r=Math.floor(i/cols),k=i%cols,col=r%2?cols-1-k:k;return{x:40+col*gx,y:46+r*gy,c}});
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+    if(a.y===b.y)d+=` L${b.x} ${b.y}`;else{const dir=a.x>W/2?1:-1;d+=` C${a.x+dir*70} ${a.y},${b.x+dir*70} ${b.y},${b.x} ${b.y}`}}
+  const nx=nextCh().n;
+  const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
+    const fill=dn?'#ffd43b':cur?'#ffffff':'rgba(255,255,255,.16)',tc=dn||cur?'#141a3a':'#ffffff';
+    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
+      ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
+      <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${tc}">${p.c.n}</text>${st}
+      <title>Chapter ${p.c.n}: ${esc(p.c.title)}</title></g>`}).join('');
+  const flag=pts[pts.length-1],fl=pts.length>1&&pts[pts.length-2].x<flag.x?flag.x+34:flag.x-64;
+  return `<svg id="map" viewBox="0 0 ${W} ${H+10}" role="group" aria-label="Quest map of ${CH.length} chapters">
+    <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(${fl} ${flag.y-40})"><path d="M0 0 V40" stroke="#fff" stroke-width="3"/><path d="M0 0 L26 8 L0 16Z" fill="#ffd43b"/></g>
+    ${nodes}</svg>`;
+}
+function home(){
+  const n=nextCh(),done=Object.keys(P.done).length,started=done>0;
+  app.innerHTML=`
+  <section class="band blue"><div class="wrap hero">
+    <div>
+      <h1>Counting &amp; Probability Quest</h1>
+      <p class="lead">A guided path through <em>Introduction to Counting &amp; Probability</em>: 15 chapters, each with a short lesson, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <div style="margin-top:18px;font-weight:600">${done} of ${CH.length} chapters complete</div>
+      <div class="bar"><i style="width:${done/CH.length*100}%"></i></div>
+      <div class="cta">
+        <button class="pri" id="goNext">${started?'Continue':'Start'}: Chapter ${n.n}</button>
+        <button class="sec" id="goMix">Mixed review</button>
+      </div>
+      <div class="steps3"><div><b>Learn</b>Key ideas in plain words</div><div><b>Watch</b>Step-by-step examples</div><div><b>Quiz</b>Hints, answers, stars</div></div>
+    </div>
+    <div>${mapSVG()}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+        <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+  </div></section>
+  <section class="band" style="background:var(--soft)"><div class="wrap">
+    <h2>How to study with the book</h2>
+    <div class="tips">
+      <div><h3>Try before you read</h3><p>The book teaches by posing problems first. Try each one before you read its solution. Struggling a little is how the ideas stick.</p></div>
+      <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+    </div>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+  </div></section>`;
+  $('goNext').onclick=()=>go('ch-'+n.n);
+  $('goMix').onclick=()=>go('review');
+  app.querySelectorAll('[data-ch]').forEach(el=>{el.onclick=()=>go('ch-'+el.dataset.ch);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('ch-'+el.dataset.ch)}}});
+}
+
+/* ---------- chapter ---------- */
+function chTop(c,tab){
+  const u=UNITS[unitOf(c.n)];
+  return `<section class="band blue ch-top"><div class="wrap">
+    <div class="kick">Chapter ${c.n} of ${CH.length} · Unit ${unitOf(c.n)+1}: ${u.n} · Book pp. ${esc(c.pages)}</div>
+    <h1>${esc(c.title)}</h1>
+    <p class="hook">${esc(c.hook)}</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button class="sec" id="tHome" style="color:#fff">Quest map</button>
+    </div>
+  </div></section>`;
+}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function learn(c){
+  app.innerHTML=chTop(c,'learn')+`
+  <section class="band"><div class="wrap">
+    <div class="unit-h"><h2>Key ideas, with examples</h2><span>Try each example before you open its solution.</span><button class="ghost" id="allEg" style="margin-left:auto">Show all solutions</button></div>
+    <div class="ideas">${c.ideas.map((d,i)=>`<div class="idea"><h3><span class="k">${i+1}</span>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.eg?`<div class="eg"><div class="egl">Example</div><p>${esc(d.eg.p)}</p><button class="egb" aria-expanded="false">Show solution</button><p class="egs" hidden>${esc(d.eg.s)}</p></div>`:''}</div>`).join('')}</div>
+    ${c.widget?W[c.widget].html():''}
+    <div class="two">
+      <div class="ex"><h2>Worked example</h2><p style="font-size:18px">${esc(c.ex)}</p>
+        <ol id="steps">${c.steps.map((s,i)=>`<li class="${i?'hide':''}">${esc(s)}</li>`).join('')}</ol>
+        <div class="qact"><button class="ghost" id="nextStep">Show next step</button><button class="ghost" id="allSteps">Show all</button></div>
+      </div>
+      <div>
+        <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
+        <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
+          <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
+          <p class="small">${c.after?esc(c.after):`After the quiz, try the Review Problems after the summary on page ${esc(c.rev)}.`}</p></div>
+      </div>
+    </div>
+    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
+      ${c.n<CH.length?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
+  </div></section>`;
+  bindTop(c);
+  const lis=[...$('steps').children];
+  const upd=()=>{if(!lis.some(l=>l.classList.contains('hide'))){$('nextStep').disabled=true;$('nextStep').textContent='All steps shown'}};
+  $('nextStep').onclick=()=>{const h=lis.find(l=>l.classList.contains('hide'));if(h)h.classList.remove('hide');upd()};
+  $('allSteps').onclick=()=>{lis.forEach(l=>l.classList.remove('hide'));upd()};
+  const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
+  egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
+  $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
+  if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
+  if(c.widget)W[c.widget].init();
+  math(app);
+}
+
+/* ---------- interactive widgets ---------- */
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const W={
+grid:{html:()=>`<div class="plot"><h2>Try it: count the paths</h2><div class="eq" id="geq"></div>
+  <p class="small" id="gnote" style="margin-top:0"></p><svg id="gsvg" aria-label="Grid of paths"></svg>
+  <div class="sliders"><label for="g_m">Steps right: <span id="gv_m">4</span><input type="range" id="g_m" min="1" max="7" value="4"></label>
+  <label for="g_n">Steps up: <span id="gv_n">3</span><input type="range" id="g_n" min="1" max="6" value="3"></label></div>
+  <div class="qact"><button class="ghost" id="gpath">Show a random path</button></div></div>`,
+ init(){const svg=$('gsvg');let path=null;
+  const draw=()=>{const m=+$('g_m').value,n=+$('g_n').value;$('gv_m').textContent=m;$('gv_n').textContent=n;
+    $('geq').textContent=`C(${m+n}, ${m}) = ${C(m+n,m)} paths`;
+    $('gnote').textContent=`Every path has ${m+n} steps. Choose which ${m} of them go right. Each dot shows how many paths reach it: the dot to its left plus the dot below it.`;
+    if(path&&path.length!==m+n)path=null;
+    const Wd=svg.clientWidth||320,s=Math.min((Wd-50)/m,64),H=n*s+46,ox=(Wd-m*s)/2,oy=H-24;
+    svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.setAttribute('height',H);
+    const X=i=>ox+i*s,Y=j=>oy-j*s;let g='';
+    for(let i=0;i<=m;i++)g+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(n)}" stroke="var(--line)" stroke-width="3"/>`;
+    for(let j=0;j<=n;j++)g+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(m)}" y2="${Y(j)}" stroke="var(--line)" stroke-width="3"/>`;
+    if(path){let x=0,y=0,d=`M${X(0)} ${Y(0)}`;for(const st of path){st?y++:x++;d+=` L${X(x)} ${Y(y)}`}
+      g+=`<path d="${d}" fill="none" stroke="var(--co)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`}
+    for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const end=i===m&&j===n,st=i===0&&j===0;
+      g+=`<circle cx="${X(i)}" cy="${Y(j)}" r="${end?17:13}" fill="${end?'var(--hi)':st?'var(--co)':'var(--bg)'}" stroke="var(--co)" stroke-width="2"/>
+      <text x="${X(i)}" y="${Y(j)+4}" text-anchor="middle" font-size="${C(i+j,i)>99?10:12}" font-weight="700" fill="${st?'#fff':end?'#141a3a':'var(--ink)'}">${C(i+j,i)}</text>`}
+    g+=`<text x="${X(0)}" y="${H-4}" text-anchor="middle" font-size="13" fill="var(--mute)">start</text>`;
+    svg.innerHTML=g};
+  $('gpath').onclick=()=>{const m=+$('g_m').value,n=+$('g_n').value,a=[...Array(m).fill(0),...Array(n).fill(1)];
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}path=a;draw()};
+  ['g_m','g_n'].forEach(id=>$(id).addEventListener('input',()=>{path=null;draw()}));
+  const gro=new ResizeObserver(draw);gro.observe(svg)}},
+dice:{html:()=>`<div class="plot"><h2>Try it: roll two dice</h2><div class="eq" id="deq">Roll the dice to start!</div>
+  <p class="small" id="dnote" style="margin-top:0">Bars show the share of your rolls with each sum. The yellow line marks the long-run share.</p>
+  <div class="hist" id="hist"></div>
+  <div class="qact"><button class="ghost" id="d1">Roll once</button><button class="ghost" id="d100">Roll 100 times</button><button class="ghost" id="d0">Reset</button></div></div>`,
+ init(){const cnt=Array(13).fill(0);let tot=0,last=null;
+  const ways=s=>6-Math.abs(s-7);
+  const draw=()=>{const mx=Math.max(6/36,...cnt.map(c=>tot?c/tot:0));
+    $('hist').innerHTML=Array.from({length:11},(_,i)=>{const s=i+2,f=tot?cnt[s]/tot:0;
+      return `<div class="col"><div class="bx"><i style="height:${f/mx*100}%"></i><b style="bottom:${ways(s)/36/mx*100}%"></b></div><span>${s}</span></div>`}).join('');
+    if(last)$('deq').textContent=`Rolled ${last[0]} + ${last[1]} = ${last[0]+last[1]} · ${tot} roll${tot>1?'s':''} so far`;
+    else $('deq').textContent='Roll the dice to start!';
+    $('dnote').textContent=tot?`A sum of 7 came up ${(cnt[7]/tot*100).toFixed(1)}% of the time. The long-run share is 6/36 ≈ 16.7%. Sums of 2 and 12 have only 1/36 each.`:'Bars show the share of your rolls with each sum. The yellow line marks the long-run share.'};
+  const roll=k=>{for(let i=0;i<k;i++){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);cnt[a+b]++;tot++;last=[a,b]}draw()};
+  $('d1').onclick=()=>roll(1);$('d100').onclick=()=>roll(100);$('d0').onclick=()=>{cnt.fill(0);tot=0;last=null;draw()};draw()}},
+pascal:{html:()=>`<div class="plot"><h2>Try it: explore Pascal's triangle</h2><div class="eq" id="peq">Tap any number</div>
+  <p class="small" id="pnote" style="margin-top:0">Tap a number to see the two numbers above it that add up to it.</p>
+  <div class="scroll"><div class="tri" id="tri"></div></div>
+  <div class="sliders"><label for="p_r">Rows: <span id="pv_r">8</span><input type="range" id="p_r" min="3" max="13" value="8"></label>
+  <label class="chk" for="p_odd"><input type="checkbox" id="p_odd"> Color the odd numbers</label></div></div>`,
+ init(){let sel=null;
+  const draw=()=>{const R=+$('p_r').value,odd=$('p_odd').checked;$('pv_r').textContent=R;if(sel&&sel[0]>=R)sel=null;
+    $('tri').innerHTML=Array.from({length:R},(_,n)=>`<div class="trow">${Array.from({length:n+1},(_,k)=>{const v=C(n,k);
+      let cl=odd&&v%2?'odd':'';if(sel){if(sel[0]===n&&sel[1]===k)cl+=' on';else if(sel[0]-1===n&&(k===sel[1]||k===sel[1]-1))cl+=' par'}
+      return `<button class="tc ${cl}" data-n="${n}" data-k="${k}" aria-label="Row ${n}, entry ${k}: ${v}">${v}</button>`}).join('')}</div>`).join('');
+    $('tri').querySelectorAll('.tc').forEach(b=>b.onclick=()=>{sel=[+b.dataset.n,+b.dataset.k];draw()});
+    if(sel){const[n,k]=sel,v=C(n,k);
+      $('peq').textContent=`Row ${n}, entry ${k}: C(${n}, ${k}) = ${v}`;
+      $('pnote').textContent=n===0?'The top of the triangle, row 0.':k===0||k===n?`Edges are always 1. Row ${n} adds up to 2^${n} = ${2**n}.`:`${C(n-1,k-1)} + ${C(n-1,k)} = ${v}, the two numbers above it. Row ${n} adds up to 2^${n} = ${2**n}.`}
+    else{$('peq').textContent='Tap any number';$('pnote').textContent=odd?'The odd numbers make a pattern of triangles inside triangles, called the Sierpiński triangle. Try 13 rows!':'Tap a number to see the two numbers above it that add up to it.'}};
+  $('p_r').addEventListener('input',draw);$('p_odd').addEventListener('change',draw);draw()}}
+};
+
+/* ---------- quiz ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
+const qOf=s=>CH[s.ch-1].qs[s.i];
+function quiz(c){
+  const mode=c?'ch-'+c.n:'review';
+  if(!S||S.mode!==mode){
+    if(c)S=newSession(mode,c.qs);
+    else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
+  }
+  const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
+    <p class="hook">${Object.keys(P.done).length>=3?'Ten random questions from the chapters you have finished.':'Ten random questions from across the whole book. Finish 3 chapters and this review will use only those chapters.'}</p>
+    <div class="tabs"><button class="sec" id="tHome" style="color:#fff">Quest map</button><button class="sec" id="reroll" style="color:#fff">New set</button></div></div></section>`;
+  app.innerHTML=top+`<section class="band"><div class="wrap qwrap" id="qarea"></div></section>`;math(app.firstElementChild);
+  if(c)bindTop(c);else{$('tHome').onclick=()=>go('home');$('reroll').onclick=()=>{S=null;quiz(null)}}
+  S.done?results(c):question(c);
+}
+const CHEERS=['Woohoo! 🎉','Good job! 🌟','Awesome work! 🚀','You nailed it! 🎯','Yes! Math superstar! ⭐','Boom! Correct! 💥','Way to go! 🙌','Brilliant! 🧠','High five! ✋','Fantastic! 🏆','You rock! 🎸','Spot on! ✨'];
+const NUDGES=['Nice try! Try again! 💪','So close! Give it another go! 🌈','Almost! You can do it! 🙂','Not yet, but keep going! 🚀','Good thinking! Try once more! 🤔'];
+const lastPick={};
+function pick(list){let i;do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===lastPick[list[0]]);lastPick[list[0]]=i;return list[i]}
+const ptsOf=x=>x.res?(x.hint||x.tries?5:10):0;
+function question(c){
+  const s=S.qs[S.at],q=qOf(s),L='ABCD',a=$('qarea'),fin=s.res!==null&&s.res!==undefined;
+  const dots=S.qs.map((x,i)=>`<i class="${x.res===true?'ok':x.res===false?'no':i===S.at?'cur':''}"></i>`).join('');
+  let body;
+  if(q.c){body=`<div class="opts">${s.perm.map((k,j)=>{const ks=String(k);let cl='',off=fin;
+      if(fin){if(k===q.ans)cl='right';else if(ks===s.input||ks===s.wrong)cl='wrong'}
+      else if(ks===s.wrong){cl='wrong';off=true}
+      return `<button class="opt ${cl}" data-k="${k}" ${off?'disabled':''}><span class="l">${L[j]}</span><span>${esc(q.c[k])}</span></button>`}).join('')}</div>`}
+  else body=`<form class="numrow" id="nf"><input id="ans" inputmode="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" value="${esc(s.input)}" ${fin?'disabled':''}>
+      <button class="pri" ${fin?'disabled':''}>${s.tries&&!fin?'Check again':'Check'}</button></form><p class="small">Whole numbers, decimals or fractions like 3/8. Fractions are best for probabilities.</p>`;
+  let fb='';
+  if(fin&&s.res)fb=`<div class="fb ok" role="status"><strong class="pop">${esc(s.cheer)}</strong><span class="xpt">+${ptsOf(s)} XP${s.tries?' · got it on the second try!':''}</span><p>${esc(q.s)}</p></div>`;
+  else if(fin)fb=`<div class="fb no" role="status"><strong>Good effort! Let's learn this one together. 💛</strong>
+      <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
+  else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
+  a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+      <div class="qtext">${esc(q.q)}</div>${body}
+      ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
+      <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
+    </div>`;
+  const grade=(ok,inp)=>{
+    s.input=inp;
+    if(ok){s.res=true;s.cheer=pick(CHEERS);P.xp+=ptsOf(s)}
+    else if(!s.tries){s.tries=1;s.wrong=inp;s.nudge=pick(NUDGES)}
+    else s.res=false;
+    save();stats();question(c);snap()};
+  if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
+  else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
+      if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
+      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=0.005),v)};
+    $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
+    if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
+  if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
+  if($('nextB')){$('nextB').onclick=()=>{if(S.at<S.qs.length-1)S.at++;else finish(c);question2(c)};$('nextB').focus({preventScroll:true})}
+  math(a);
+}
+function question2(c){S.done?results(c):question(c);snap()}
+function finish(c){
+  S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
+  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+}
+function results(c){
+  const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
+  const msg=st===3?'Perfect score! You\'re a counting champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
+  a.innerHTML=`<div class="res">
+    <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
+    <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
+    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems after page ${esc(c.rev)}.`}</p>`:''}
+    <div class="qact">
+      <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
+      ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
+      ${c&&c.n<CH.length?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+    </div>
+    <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
+      ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
+  </div>`;
+  $('again').onclick=()=>{S=null;quiz(c)};
+  if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
+  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('mapB'))$('mapB').onclick=()=>go('home');
+  if(st===3&&!S.boom){S.boom=1;confetti()}
+  math(a);
+}
+function confetti(){const d=document.createElement('div');d.className='confetti';const cs=['#ffd43b','#0b7285','#ff6b5e','#3fd3a3','#ffffff'];
+  d.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.4}s"></i>`).join('');
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+/* ---------- routing ---------- */
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash.slice(1);let m;
+  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  else if(h==='review')quiz(null);
+  else home();
+  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  stats();snap();
+  window.scrollTo({top:0});
+}
+$('mixBtn').onclick=()=>go('review');
+addEventListener('hashchange',route);
+
+/* keep quiz progress across page updates */
+const hot=window.claude&&window.claude.hot;
+function snap(){if(hot)hot.snapshot(()=>({S}))}
+function start(d){if(d&&d.S)S=d.S;route()}
+const boot=()=>{hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{})};
+let tries=0;
+const wait=()=>{if(window.renderMathInElement||tries++>40)boot();else setTimeout(wait,75)};
+wait();
+}
+</script>
+</body>
+</html>

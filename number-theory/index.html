@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Theory Quest</title>
+<meta name="claude:search" content="An interactive number theory course that follows the 15 chapters of an Introduction to Number Theory textbook. Students walk a quest map, read short lessons with examples, play with a prime sieve, a Euclidean algorithm picture, a divisor explorer, a base converter and a modular clock, then take 5-question quizzes with hints, cheers, second tries, stars and XP. A study companion and practice quiz app for middle school math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1208);--ink:light-dark(#2e1a08,#fbf0e2);--mute:light-dark(#6e5640,#ccb59b);--co:light-dark(#a34700,#984305);--coi:#ffffff;--hi:#ffd43b;--soft:light-dark(#fcf2e4,#33220f);--line:light-dark(#efd9bb,#5a3f20);--fg:light-dark(#a34700,#ffb47a);--good:light-dark(#0b8a67,#3fd3a3);--bad:light-dark(#c01048,#ff7a9e);--badbg:light-dark(#fdeaf0,#401528);--goodbg:light-dark(#e8f8f2,#103a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.blue{background:var(--co);color:var(--coi);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.pri{background:var(--hi);color:#141a3a}
+.pri:hover{filter:brightness(1.05)}
+.sec{background:transparent;color:inherit;border-color:currentColor}
+.ghost{background:var(--soft);color:var(--ink)}
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip b{color:var(--co)}
+:root[data-theme=dark] .chip b{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip b{color:var(--hi)}}
+header button{min-height:40px;padding:6px 14px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--hi);border-radius:99px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.blue .sec{color:#fff}
+#map{width:100%;height:auto;display:block}
+#map .node{cursor:pointer}
+#map .node:focus{outline:none}
+#map .node:focus circle.ring{stroke:var(--hi);stroke-width:4}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.steps3 div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps3 b{display:block;font-size:16px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* units */
+.unit{margin-top:34px}
+.unit:first-child{margin-top:0}
+.unit-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.unit-h span{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card:hover{border-color:var(--co)}
+.card .n{font-weight:800;color:var(--co);font-size:14px}
+:root[data-theme=dark] .card .n{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .n{color:var(--hi)}}
+.card h3{margin:2px 0 6px}
+.card .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.stars{letter-spacing:2px;color:var(--line);font-size:16px}
+.stars .on{color:#f5b400}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
+.tips h3{margin-bottom:4px}
+.tips p{color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+/* chapter */
+.ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
+.ch-top h1{margin:6px 0 10px}
+.ch-top .hook{font-size:18px;max-width:40em}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.15);color:#fff}
+.tabs button[aria-selected=true]{background:var(--hi);color:#141a3a}
+.secs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.secs span{background:rgba(255,255,255,.14);border-radius:8px;padding:3px 10px;font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.ideas.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.idea{background:var(--soft);border-radius:16px;padding:16px 18px}
+.idea h3{margin-bottom:6px}
+.idea{display:flex;flex-direction:column}
+.eg{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.egl{font-weight:800;font-size:14px;color:var(--co)}
+:root[data-theme=dark] .egl{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .egl{color:var(--hi)}}
+.eg p{margin:.3em 0}
+.egb{background:var(--bg);color:var(--ink);border-color:var(--line);min-height:40px;padding:6px 14px;font-size:14px}
+.egb:hover{border-color:var(--co)}
+.egs{background:var(--bg);border-radius:10px;padding:8px 12px}
+.idea .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ex{border:2px solid var(--line);border-radius:16px;padding:18px}
+.ex ol{padding-left:22px;margin:10px 0}
+.ex li{margin:6px 0}
+.ex li.hide{display:none}
+.warn{background:var(--badbg);border-radius:16px;padding:16px 18px}
+.warn h3{color:var(--bad);margin-bottom:4px}
+.book{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:16px}
+.plot{border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:34px}
+.plot svg{width:100%;display:block}
+.plot svg text{font:600 14px Lexend,system-ui,sans-serif;fill:var(--ink)}.plot svg .dk{fill:#2e1a08}
+.scroll{overflow-x:auto}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:520px;margin:12px auto}
+.nm{min-height:0;aspect-ratio:1;padding:0;border-radius:8px;font-size:clamp(12px,3.4vw,16px);background:var(--soft);color:var(--ink)}
+.nm:disabled{cursor:default}.nm.xx{background:transparent;color:var(--mute);opacity:.45;text-decoration:line-through}.nm.nw{opacity:1;border-color:var(--line)}
+.nm.kp{background:var(--hi);color:#2e1a08}
+.sq{stroke:var(--bg);stroke-width:2}.sq.s0{fill:color-mix(in srgb,var(--fg) 45%,var(--bg))}.sq.s1{fill:color-mix(in srgb,var(--fg) 22%,var(--bg))}.sq.last{fill:var(--hi)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pairs span{background:var(--soft);border-radius:10px;padding:8px 14px;font-weight:600}.pairs .self{background:var(--hi);color:#2e1a08}
+.places{display:flex;gap:6px;width:max-content;margin:12px auto}.places div{min-width:62px;background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center}.places b{display:block;font-size:26px;line-height:1.3}@media(max-width:600px){.places{gap:4px}.places div{min-width:50px;padding:8px 3px}}
+.places small{font-size:13px;color:var(--mute);line-height:1.3;display:block}.places .z b{color:var(--mute)}
+.kring{fill:none;stroke:var(--line);stroke-width:3}.jump{fill:color-mix(in srgb,var(--fg) 12%,transparent);stroke:var(--fg);stroke-width:2.5;stroke-linejoin:round}
+.noff{fill:var(--bg);stroke:var(--line);stroke-width:2}.non{fill:var(--hi);stroke:var(--fg);stroke-width:2}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 18px;margin-top:10px}
+.sliders label{display:block;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--co);height:32px}
+.eq{font-size:22px;font-weight:800;margin:4px 0 8px;color:var(--co)}
+:root[data-theme=dark] .eq{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eq{color:var(--hi)}}
+.go{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.go .pri,.qbox .pri{background:var(--co);color:#fff}
+/* quiz */
+.qwrap{max-width:780px;margin:0 auto}
+.dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dots i{width:34px;height:8px;border-radius:99px;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}.dots i.cur{background:var(--co)}
+.qbox{border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.qbox .from{color:var(--mute);font-size:14px;font-weight:600}
+.qtext{font-size:20px;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--soft);color:var(--ink);font-weight:400;font-size:17px;display:flex;gap:12px;align-items:center;padding:10px 14px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--co)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:10px;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:18px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;flex:1 1 180px}
+.small{font-size:14px;color:var(--mute);margin-top:6px}
+.hint{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--goodbg)}.fb.no{background:var(--badbg)}.fb.try{background:var(--soft)}
+.fb.try strong{color:var(--co)}
+.fb .xpt{font-weight:600;font-size:14px;color:var(--good)}
+.fb .pop{font-size:24px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fb .pop{animation:none}}
+.fb strong{display:block;font-size:18px}
+.fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}
+.qact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.res{text-align:center}
+.big-stars{font-size:56px;letter-spacing:8px;color:var(--line);line-height:1.2}
+.big-stars .on{color:#f5b400}
+.score{font-size:20px;margin:6px 0 2px}
+.rev{text-align:left;margin-top:24px;display:grid;gap:10px}
+.rev div{border-radius:12px;padding:12px 14px;background:var(--soft)}
+.rev .no{background:var(--badbg)}
+.res .qact{justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.katex{font-size:1.08em}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#a34700"/><circle cx="8" cy="9" r="3" fill="#ffd43b"/><circle cx="15" cy="9" r="3" fill="#ffd43b"/><circle cx="22" cy="9" r="3" fill="#ffd43b"/><circle cx="8" cy="15.5" r="3" fill="#ffd43b"/><circle cx="15" cy="15.5" r="3" fill="#ffd43b"/><circle cx="22" cy="15.5" r="3" fill="#ffd43b"/><circle cx="15" cy="22" r="3" fill="#ffd43b"/></svg>Number Quest</a>
+  <span class="chip">XP <b id="xp">0</b></span>
+  <span class="chip">★ <b id="st">0</b>/45</span>
+  <button class="ghost" id="mixBtn">Mixed review</button>
+</div></header>
+
+<main id="app"><div class="band"><div class="wrap"><p>Loading the quest map…</p></div></div></main>
+
+<footer class="band"><div class="wrap">Lessons and questions are original and follow the chapter order of <em>Introduction to Number Theory</em>. Page numbers point to the matching pages in the book, so you can read the full section and try its exercises. Progress is saved in this browser only.</div></footer>
+
+<script type="text/plain" id="book">
+@ch 1
+title: Integers: The Basics
+pages: 1–24
+rev: 23
+sec: Introduction; Making Integers Out of Integers; Integer Multiples; Divisibility of Integers; Divisors; Using Divisors; Mathematical Symbols
+hook: Counting numbers look simple. Look closer and they are full of patterns that have puzzled people for thousands of years.
+idea: Integers and perfect powers :: The integers are \(\ldots,-2,-1,0,1,2,\ldots\) Add, subtract or multiply integers and you always get an integer. A perfect square is an integer times itself, and a perfect cube is \(n\cdot n\cdot n\).
+eg: List the perfect squares from 50 to 100. >> \(8^2=64\), \(9^2=81\) and \(10^2=100\).
+idea: Multiples :: The multiples of \(n\) are what you get by multiplying \(n\) by an integer: \(0,\pm n,\pm2n,\ldots\) From 1 to \(N\), there are \(N\div n\) multiples of \(n\), rounded down.
+eg: How many multiples of 4 are there from 1 to 50? >> \(50\div4=12.5\), so round down: 12.
+idea: Divisibility :: If \(a\) is a multiple of \(b\), we say \(b\) divides \(a\) and write \(b\mid a\). Then \(b\) is a divisor, or factor, of \(a\).
+eg: Is \(7\mid 91\) true? >> Yes, because \(91=7\cdot13\).
+idea: Divisors come in pairs :: If \(d\) divides \(n\), then so does \(n\div d\). To find every divisor, look for pairs until the two numbers meet.
+eg: Find all the positive divisors of 24. >> \(1\cdot24\), \(2\cdot12\), \(3\cdot8\), \(4\cdot6\). That's 8 divisors.
+ex: How many multiples of 6 are there from 100 to 300?
+step: From 1 to 300 there are \(300\div6=50\) multiples of 6.
+step: From 1 to 99 there are \(99\div6=16.5\), so 16 multiples.
+step: Subtract the ones that come too early: \(50-16=34\).
+warn: \(6\mid42\) is a statement: "6 divides 42". It is not the same as \(6/42\), which is a number.
+q: How many perfect squares are there from 1 to 200?
+a: 14
+h: What is the largest integer whose square is at most 200?
+s: \(14^2=196\) and \(15^2=225\), so the squares are \(1^2\) through \(14^2\).
+q: How many multiples of 7 are there from 1 to 200?
+a: 28
+h: Divide and round down.
+s: \(7\cdot28=196\), and the next multiple is 203. So there are 28.
+q: How many positive divisors does 36 have?
+a: 9
+h: List pairs. One pair is a number with itself.
+s: 1, 2, 3, 4, 6, 9, 12, 18, 36.
+q: What is the smallest multiple of 12 that is greater than 500?
+a: 504
+h: \(12\cdot40=480\).
+s: \(12\cdot41=492\) and \(12\cdot42=504\).
+q: Which statement is true?
+c: *\(6\mid42\) || \(42\mid6\) || \(4\mid42\) || \(8\mid42\)
+h: Read \(a\mid b\) as "\(a\) divides \(b\)".
+s: \(42=6\cdot7\), so 6 divides 42.
+
+@ch 2
+title: Primes and Composites
+pages: 25–38
+rev: 37
+widget: sieve
+sec: Introduction; Primes and Composites; Identifying Primes I; Identifying Primes II
+hook: Primes are the atoms of arithmetic. Every other whole number above 1 is built from them.
+idea: Prime or composite :: A prime has exactly two positive divisors, 1 and itself. A composite number has more than two. The number 1 is neither.
+eg: Is 91 prime? >> No. \(91=7\cdot13\), so it is composite.
+idea: The only even prime :: 2 is prime, and every other even number is a multiple of 2. So 2 is the only even prime.
+eg: Two primes add to 15. What are they? >> An odd sum needs one even number, so one prime is 2. The other is 13.
+idea: Testing a number :: If \(n\) is composite, it has a prime divisor that is at most \(\sqrt n\). So you only need to try primes up to \(\sqrt n\).
+eg: Is 97 prime? >> \(\sqrt{97}<10\), so try 2, 3, 5 and 7. None of them divides 97, so it is prime.
+idea: The sieve :: To list the primes, write the numbers from 2 up. Keep the first number left, cross out its other multiples, and repeat.
+eg: To find all primes up to 100, which primes' multiples do you cross out? >> Only primes up to \(\sqrt{100}=10\): 2, 3, 5 and 7.
+ex: Is 221 prime?
+step: \(\sqrt{221}\) is a little less than 15, so try 2, 3, 5, 7, 11 and 13.
+step: 2, 3, 5, 7 and 11 all leave a remainder.
+step: \(221=13\cdot17\), so it is composite.
+warn: 1 is not prime. And "looks prime" is not a proof: 51, 57, 87 and 91 are all composite.
+q: How many primes are less than 30?
+a: 10
+h: List them, starting with 2.
+s: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.
+q: What is the smallest prime greater than 90?
+a: 97
+h: Watch out for 91 and 93.
+s: \(91=7\cdot13\), \(93=3\cdot31\) and \(95=5\cdot19\). Even numbers are out, so the answer is 97.
+q: You want to check whether 211 is prime. What is the largest prime you need to try?
+a: 13
+h: \(\sqrt{211}\) is between 14 and 15.
+s: You need primes up to 14.5: 2, 3, 5, 7, 11, 13. (None of them works, so 211 is prime.)
+q: Two primes add to 39. What is their product?
+a: 74
+h: The sum is odd. What does that say about one of the primes?
+s: One prime is 2 and the other is 37: \(2\cdot37=74\).
+q: How many composite numbers are there from 1 to 20?
+a: 11
+h: Count the primes. Remember that 1 is neither.
+s: There are 8 primes, plus the number 1. That leaves \(20-8-1=11\).
+
+@ch 3
+title: Multiples and Divisors
+pages: 39–62
+rev: 61
+widget: euclid
+sec: Introduction; Common Divisors; Greatest Common Divisors (GCDs); Common Multiples; Remainders; Multiples, Divisors, and Arithmetic; The Euclidean Algorithm
+hook: A 2,300-year-old trick finds the greatest common divisor of two huge numbers without factoring either one.
+idea: Greatest common divisor :: The GCD of two numbers is the largest number that divides both. If the GCD is 1, the numbers are relatively prime.
+eg: What is \(\gcd(24,36)\)? >> The common divisors are 1, 2, 3, 4, 6 and 12, so the GCD is 12.
+idea: Least common multiple :: The LCM is the smallest positive number that is a multiple of both.
+eg: What is \(\text{lcm}(6,8)\)? >> Multiples of 8: 8, 16, 24. The first one that is also a multiple of 6 is 24.
+idea: Quotient and remainder :: Dividing \(a\) by \(b\) gives \(a=bq+r\), where the remainder \(r\) is at least 0 and less than \(b\).
+eg: What are the quotient and remainder of \(100\div7\)? >> \(100=7\cdot14+2\): quotient 14, remainder 2.
+idea: The Euclidean Algorithm :: A common divisor of \(a\) and \(b\) also divides the remainder. So replace the larger number with its remainder, and repeat until the remainder is 0. The last divisor is the GCD.
+eg: Find \(\gcd(119,84)\). >> \(119=84+35\), \(84=2\cdot35+14\), \(35=2\cdot14+7\), \(14=2\cdot7\). The GCD is 7.
+ex: Find \(\gcd(1071,462)\).
+step: \(1071=2\cdot462+147\), so the GCD equals \(\gcd(462,147)\).
+step: \(462=3\cdot147+21\), so it equals \(\gcd(147,21)\).
+step: \(147=7\cdot21\) with no remainder, so the GCD is 21.
+warn: The GCD is never larger than the smaller number. The LCM is never smaller than the larger number. Use that to check your answers.
+q: What is \(\gcd(48,60)\)?
+a: 12
+h: \(60-48=12\).
+s: 12 divides both, and any common divisor must divide their difference, 12.
+q: What is \(\text{lcm}(12,18)\)?
+a: 36
+h: Go through the multiples of 18.
+s: 18 is not a multiple of 12, but 36 is.
+q: What is the remainder when 200 is divided by 13?
+a: 5
+h: \(13\cdot15=195\).
+s: \(200=13\cdot15+5\).
+q: Use the Euclidean Algorithm to find \(\gcd(403,155)\).
+a: 31
+h: \(403=2\cdot155+93\).
+s: \(\gcd(155,93)=\gcd(93,62)=\gcd(62,31)=31\).
+q: One bus leaves every 12 minutes and another every 20 minutes. Both leave at noon. How many minutes until they next leave together?
+a: 60
+h: You need a common multiple.
+s: \(\text{lcm}(12,20)=60\).
+
+@ch 4
+title: Prime Factorization
+pages: 63–90
+rev: 87
+sec: Introduction; Factor Trees; Factorization and Multiples; Factorization and Divisors; Rational Numbers and Lowest Terms; Prime Factorization and Problem Solving; Relationships Between LCMs and GCDs
+hook: Every whole number above 1 has its own secret code, made of primes. There is exactly one code per number.
+idea: Factor trees :: Keep splitting a number into factors until every piece is prime. However you split it, you end up with the same primes.
+eg: Find the prime factorization of 360. >> \(360=36\cdot10=2^3\cdot3^2\cdot5\).
+idea: GCD and LCM from primes :: For the GCD, take the smaller exponent of each prime. For the LCM, take the larger one.
+eg: Find the GCD and LCM of \(24=2^3\cdot3\) and \(90=2\cdot3^2\cdot5\). >> GCD \(=2\cdot3=6\). LCM \(=2^3\cdot3^2\cdot5=360\).
+idea: Lowest terms :: To write a fraction in lowest terms, divide the top and the bottom by their GCD.
+eg: Write \(\frac{84}{126}\) in lowest terms. >> The GCD is 42, so it is \(\frac23\).
+idea: GCD times LCM :: For any two positive integers, \(\gcd(a,b)\cdot\text{lcm}(a,b)=a\cdot b\).
+eg: Two numbers have GCD 4 and LCM 120. One is 20. What is the other? >> \(\frac{4\cdot120}{20}=24\).
+idea: Perfect powers :: A number is a perfect square when every exponent in its prime factorization is even. It is a perfect cube when every exponent is a multiple of 3.
+eg: What is the smallest positive integer you can multiply by 72 to get a perfect square? >> \(72=2^3\cdot3^2\). It needs one more 2, so multiply by 2: \(144=12^2\).
+ex: Find the smallest positive integer \(n\) so that \(180n\) is a perfect cube.
+step: Factor: \(180=2^2\cdot3^2\cdot5^1\).
+step: Every exponent must be a multiple of 3. The smallest choice is \(2^3\cdot3^3\cdot5^3\).
+step: The missing factors are \(n=2\cdot3\cdot5^2=150\). Check: \(180\cdot150=27000=30^3\).
+warn: The GCD can't include a prime that appears in only one of the numbers. The LCM must include it.
+q: What is the largest prime factor of 1001?
+a: 13
+h: Try 7 first.
+s: \(1001=7\cdot143=7\cdot11\cdot13\).
+q: What is the exponent of 2 in the prime factorization of 480?
+a: 5
+h: Keep dividing by 2 until you get an odd number.
+s: \(480=32\cdot15=2^5\cdot3\cdot5\).
+q: What is the GCD of \(2^4\cdot3^2\cdot5\) and \(2^2\cdot3^3\cdot7\)?
+a: 36
+h: Take the smaller exponent of each prime.
+s: \(2^2\cdot3^2=36\).
+q: Two numbers have GCD 6 and LCM 180. One of them is 36. What is the other?
+a: 30
+h: The GCD times the LCM equals the product of the two numbers.
+s: \(\frac{6\cdot180}{36}=30\).
+q: What is the smallest positive integer \(n\) for which \(90n\) is a perfect square?
+a: 10
+h: \(90=2\cdot3^2\cdot5\).
+s: The 2 and the 5 each need a partner, so \(n=2\cdot5=10\): \(900=30^2\).
+
+@ch 5
+title: Divisor Problems
+pages: 91–108
+rev: 106
+widget: divs
+sec: Introduction; Counting Divisors; Divisor Counting Problems; Divisor Products
+hook: How many divisors does a million have? You can find out in your head, without listing a single one.
+idea: Counting divisors :: If \(n=p^a\cdot q^b\cdots\), a divisor uses anywhere from 0 to \(a\) copies of \(p\), 0 to \(b\) copies of \(q\), and so on. So \(n\) has \((a+1)(b+1)\cdots\) positive divisors.
+eg: How many positive divisors does 72 have? >> \(72=2^3\cdot3^2\), so \((3+1)(2+1)=12\).
+idea: Special divisors :: To count only certain divisors, limit the choices for each prime.
+eg: How many positive divisors of 72 are even? >> An even divisor needs at least one 2: 3 choices for the 2s and 3 for the 3s. \(3\cdot3=9\).
+idea: Squares are odd ones out :: Divisors pair up, except when a number pairs with itself. So only perfect squares have an odd number of divisors.
+eg: How many numbers from 1 to 50 have an odd number of divisors? >> The squares 1, 4, 9, 16, 25, 36 and 49: 7 numbers.
+idea: Divisor products :: Each pair of divisors multiplies to \(n\). If \(n\) has \(t\) positive divisors, their product is \(n^{t/2}\).
+eg: What is the product of the positive divisors of 12? >> 12 has 6 divisors, which make 3 pairs: \(12^3=1728\).
+ex: What is the smallest positive integer with exactly 6 positive divisors?
+step: 6 can come from a single exponent (\(5+1\)) or from two exponents (\(3\cdot2\)).
+step: One prime: \(p^5\). The smallest is \(2^5=32\).
+step: Two primes: \(p^2q\). The smallest is \(2^2\cdot3=12\).
+step: The answer is 12, with divisors 1, 2, 3, 4, 6 and 12.
+warn: Add 1 to each exponent before you multiply. An exponent of 3 gives 4 choices: 0, 1, 2 or 3 copies.
+q: How many positive divisors does 100 have?
+a: 9
+h: \(100=2^2\cdot5^2\).
+s: \((2+1)(2+1)=9\).
+q: How many positive divisors does \(2^3\cdot3\cdot5^2\) have?
+a: 24
+h: A 3 with no exponent showing has exponent 1.
+s: \(4\cdot2\cdot3=24\).
+q: How many positive divisors of 180 are multiples of 3?
+a: 12
+h: \(180=2^2\cdot3^2\cdot5\). The divisor must have at least one 3.
+s: 3 choices for the 2s, 2 choices for the 3s and 2 for the 5: \(3\cdot2\cdot2=12\).
+q: How many numbers from 1 to 100 have exactly 3 positive divisors?
+a: 4
+h: The exponents must give \(a+1=3\).
+s: These are the squares of primes: 4, 9, 25 and 49.
+q: What is the product of all the positive divisors of 20?
+a: 8000
+h: How many pairs of divisors are there?
+s: 20 has 6 divisors, or 3 pairs that each multiply to 20: \(20^3=8000\).
+
+@ch 6
+title: Special Numbers
+pages: 109–124
+rev: 122
+sec: Introduction; Some Special Primes; Factorials, Exponents and Divisibility; Perfect, Abundant, and Deficient Numbers; Palindromes
+hook: Perfect numbers, twin primes, palindromes. Some numbers have personality.
+idea: Special primes :: A Mersenne prime is a prime of the form \(2^p-1\). Twin primes are two primes that differ by 2, like 11 and 13.
+eg: 3 and 7 are Mersenne primes. What is the next one? >> \(2^4-1=15\) is not prime, but \(2^5-1=31\) is.
+idea: Primes in a factorial :: To find how many times \(p\) divides \(n!\), add \(n\div p\), \(n\div p^2\), \(n\div p^3\) and so on, rounding each one down.
+eg: What power of 2 is in \(10!\)? >> \(5+2+1=8\), so \(2^8\).
+idea: Perfect, abundant, deficient :: Add up the divisors of \(n\) that are less than \(n\), called its proper divisors. If the sum equals \(n\), it is perfect. If the sum is more, it is abundant. If it is less, it is deficient.
+eg: What kind of number is 12? >> \(1+2+3+4+6=16\), which is more than 12. It is abundant.
+idea: Palindromes :: A palindrome reads the same forwards and backwards, like 747. Choose the first half and the rest is forced.
+eg: How many 4-digit palindromes are there? >> They look like \(ABBA\): 9 choices for \(A\) and 10 for \(B\), so 90.
+ex: How many zeros are at the end of \(100!\)?
+step: Each zero at the end needs a factor of 10, which is a 2 and a 5. There are plenty of 2s, so count the 5s.
+step: Multiples of 5: \(100\div5=20\). Multiples of 25 give one more each: \(100\div25=4\).
+step: \(20+4=24\) zeros.
+warn: Don't count a number as its own proper divisor when you test whether it is perfect.
+q: What is the largest \(k\) for which \(3^k\) divides \(20!\)?
+a: 8
+h: Count multiples of 3, then multiples of 9.
+s: \(6+2=8\).
+q: How many zeros are at the end of \(50!\)?
+a: 12
+h: Count factors of 5. Don't forget 25 and 50.
+s: \(10+2=12\).
+q: What kind of number is 18?
+c: *Abundant || Perfect || Deficient || Prime
+h: Add the divisors that are less than 18.
+s: \(1+2+3+6+9=21\), which is more than 18.
+q: How many 3-digit palindromes are there?
+a: 90
+h: They look like \(ABA\).
+s: 9 choices for \(A\) and 10 for \(B\): 90.
+q: What is the sum of the proper divisors of 16?
+a: 15
+h: They are all powers of 2.
+s: \(1+2+4+8=15\), just 1 short of perfect.
+
+@ch 7
+title: Algebra With Integers
+pages: 125–140
+rev: 137
+after: The book has no Review Problems for this chapter. After the quiz, go on to its Challenge Problems, starting on page 138.
+sec: Introduction; Problems
+hook: When you know the answer must be a whole number, one equation with two unknowns can be enough.
+idea: Name the numbers :: Write what you know with variables. Consecutive integers can be \(n-1,\ n,\ n+1\). An odd number is \(2k+1\).
+eg: Three consecutive integers add to 72. What are they? >> \((n-1)+n+(n+1)=3n=72\), so \(n=24\): 23, 24, 25.
+idea: Digits :: The two-digit number with digits \(a\) and \(b\) is \(10a+b\), and its reverse is \(10b+a\). They differ by \(9(a-b)\).
+eg: A two-digit number is 27 more than its reverse. How do its digits compare? >> \(9(a-b)=27\), so the first digit is 3 more than the second.
+idea: Factor to find integers :: If a product of integers equals a known number, there are only a few ways to split it.
+eg: Find all positive integers with \((x-2)(y-3)=5\). >> The factors are 1 and 5, in either order: \((3,8)\) and \((7,4)\). The factors \(-1\) and \(-5\) don't give positive answers.
+idea: Prove it with algebra :: Letters can prove a pattern for every integer at once.
+eg: Why is odd times odd always odd? >> \((2a+1)(2b+1)=2(2ab+a+b)+1\), which is 1 more than an even number.
+ex: Find all positive integers \(x\) and \(y\) with \(xy+2x+3y=18\).
+step: Add 6 to both sides so that the left side factors: \(xy+2x+3y+6=24\), or \((x+3)(y+2)=24\).
+step: Since \(x\) and \(y\) are positive, \(x+3\ge4\) and \(y+2\ge3\).
+step: The splits that work are \(4\cdot6\), \(6\cdot4\) and \(8\cdot3\).
+step: The solutions are \((1,4)\), \((3,2)\) and \((5,1)\).
+warn: A two-digit number with digits \(a\) and \(b\) is \(10a+b\), not \(ab\), which means \(a\) times \(b\).
+q: Five consecutive integers add to 100. What is the largest one?
+a: 22
+h: The middle one is the average.
+s: The middle is 20, so they are 18, 19, 20, 21, 22.
+q: The digits of a two-digit number add to 9. Reversing the digits makes the number 27 larger. What is the original number?
+a: 36
+h: The digits differ by \(27\div9\).
+s: The digits differ by 3 and add to 9, so they are 3 and 6. The original is the smaller one, 36.
+q: Two consecutive positive even integers have product 168. What is the smaller one?
+a: 12
+h: \(\sqrt{168}\) is close to 13.
+s: \(12\cdot14=168\).
+q: How many pairs of positive integers \((x,y)\) satisfy \(x^2-y^2=15\)?
+a: 2
+h: Factor the left side.
+s: \((x+y)(x-y)=15\) is \(15\cdot1\) or \(5\cdot3\), which give \((8,7)\) and \((4,1)\).
+q: When \(n\) is divided by 5, the remainder is 3. What is the remainder when \(2n\) is divided by 5?
+a: 1
+h: Write \(n=5k+3\).
+s: \(2n=10k+6=5(2k+1)+1\), so the remainder is 1.
+
+@ch 8
+title: Base Numbers
+pages: 141–164
+rev: 162
+widget: base
+sec: Introduction; Counting in Bundles; Base Numbers; Base Number Digits; Converting Integers Between Bases; Unusual Base Number Problems
+hook: We count in tens because we have ten fingers. Computers count in twos. What if you had eight fingers?
+idea: Counting in bundles :: In base 10, each place is worth 10 times the place to its right. In base \(b\), each place is worth \(b\) times as much: \(1,\ b,\ b^2,\ b^3,\ldots\)
+eg: What is \(213_5\) in base 10? >> \(2\cdot25+1\cdot5+3=58\).
+idea: Digits :: Base \(b\) uses the digits 0 through \(b-1\). When digits run out, use letters: \(A=10\), \(B=11\), and so on.
+eg: What is \(2A_{16}\) in base 10? >> \(2\cdot16+10=42\).
+idea: From base 10, by place value :: Find the largest power of \(b\) that fits, see how many times it goes in, and continue with what is left.
+eg: Write 100 in base 3. >> \(100=81+2\cdot9+0\cdot3+1\), so \(100=10201_3\).
+idea: From base 10, by division :: Divide by \(b\) again and again. The remainders are the digits, from right to left.
+eg: Write 13 in base 2. >> The remainders are 1, 0, 1, 1. Read them backwards: \(1101_2\).
+ex: Write 200 in base 6.
+step: \(200=6\cdot33+2\), so the last digit is 2.
+step: \(33=6\cdot5+3\), so the next digit is 3.
+step: \(5=6\cdot0+5\), so the first digit is 5.
+step: \(200=532_6\). Check: \(5\cdot36+3\cdot6+2=200\).
+warn: A digit can never be as large as the base. There is no digit 5 in base 5: five is written \(10_5\).
+q: What is \(10110_2\) in base 10?
+a: 22
+h: The places are worth 16, 8, 4, 2, 1.
+s: \(16+4+2=22\).
+q: Write 45 in base 2. (Type just the digits.)
+a: 101101
+h: Start with 32.
+s: \(45=32+8+4+1\), so \(45=101101_2\).
+q: What is the smallest base in which 3624 can be a number?
+a: 7
+h: Look at the largest digit.
+s: The digit 6 needs a base of at least 7.
+q: What is \(FF_{16}\) in base 10?
+a: 255
+h: \(F=15\).
+s: \(15\cdot16+15=255\).
+q: In some base \(b\), \(23_b=17\). What is \(b\)?
+a: 7
+h: \(23_b=2b+3\).
+s: \(2b+3=17\), so \(b=7\).
+
+@ch 9
+title: Base Number Arithmetic
+pages: 165–176
+rev: 175
+sec: Introduction; Base Number Addition; Base Number Subtraction; Base Number Multiplication; Base Number Division and Divisibility
+hook: You already know how to carry and borrow. Now do it when ten isn't the magic number.
+idea: Adding :: Add column by column. When a column reaches the base \(b\), carry a group of \(b\) to the next column.
+eg: Find \(24_5+13_5\). >> \(4+3=7=12_5\): write 2, carry 1. Then \(2+1+1=4\). The answer is \(42_5\).
+idea: Subtracting :: When you borrow from the next column, you get \(b\), not 10.
+eg: Find \(42_5-13_5\). >> Borrow 5: \(2+5-3=4\). Then \(3-1=2\). The answer is \(24_5\).
+idea: Multiplying :: Multiply as usual, and write each result in base \(b\) as you carry.
+eg: Find \(23_4\cdot3_4\). >> \(3\cdot3=9=21_4\): write 1, carry 2. Then \(2\cdot3+2=8=20_4\). The answer is \(201_4\).
+idea: Easy divisibility :: In base \(b\), a number that ends in 0 is a multiple of \(b\), and one that ends in 00 is a multiple of \(b^2\).
+eg: Is \(1230_4\) a multiple of 4? >> Yes, because its last digit in base 4 is 0.
+ex: Find \(156_7+264_7\).
+step: Right column: \(6+4=10=13_7\). Write 3 and carry 1.
+step: Middle column: \(5+6+1=12=15_7\). Write 5 and carry 1.
+step: Left column: \(1+2+1=4\). The answer is \(453_7\).
+step: Check in base 10: \(90+144=234\), and \(453_7=4\cdot49+5\cdot7+3=234\).
+warn: Don't slip back into tens. In base 5, \(4+3\) is \(12_5\), not 7.
+q: Find \(1011_2+110_2\). (Give the base 2 digits.)
+a: 10001
+h: \(1+1=10_2\).
+s: In base 10, \(11+6=17=16+1\), which is \(10001_2\).
+q: Find \(34_5+23_5\). (Give the base 5 digits.)
+a: 112
+h: \(4+3=12_5\).
+s: Write 2, carry 1. Then \(3+2+1=6=11_5\). The answer is \(112_5\).
+q: Find \(52_6-15_6\). (Give the base 6 digits.)
+a: 33
+h: Borrow a 6.
+s: \(2+6-5=3\), then \(4-1=3\). The answer is \(33_6\).
+q: Find \(12_3\cdot12_3\). (Give the base 3 digits.)
+a: 221
+h: \(12_3=5\).
+s: \(5\cdot5=25=2\cdot9+2\cdot3+1\), which is \(221_3\).
+q: Which of these is a multiple of 9?
+c: *\(1200_3\) || \(1210_3\) || \(2001_3\) || \(1120_3\)
+h: \(9=3^2\).
+s: A base 3 number is a multiple of 9 exactly when it ends in 00.
+
+@ch 10
+title: Units Digits
+pages: 177–194
+rev: 191
+sec: Introduction; Units Digits in Arithmetic; Base Number Units Digits; Unit Digits Everywhere!
+hook: What is the last digit of \(7^{50}\)? The number has 43 digits, but you only need to track one.
+idea: Only the last digit matters :: The units digit of a sum or a product depends only on the units digits of the numbers you started with.
+eg: What is the units digit of \(37\cdot48\)? >> \(7\cdot8=56\), so it is 6.
+idea: Powers repeat :: The units digits of the powers of a number go around in a cycle.
+eg: What is the units digit of \(7^{50}\)? >> The cycle is 7, 9, 3, 1, with length 4. \(50\) leaves remainder 2 when divided by 4, so it is the second one: 9.
+idea: Units digits in other bases :: The units digit of \(n\) in base \(b\) is the remainder when \(n\) is divided by \(b\).
+eg: What is the units digit of 88 in base 5? >> \(88=5\cdot17+3\), so it is 3.
+idea: Spot the impossible :: Perfect squares can only end in 0, 1, 4, 5, 6 or 9.
+eg: Can 1,234,567 be a perfect square? >> No. It ends in 7, and no square does.
+ex: What is the units digit of \(3^{2023}\)?
+step: List the units digits: \(3^1\to3\), \(3^2\to9\), \(3^3\to7\), \(3^4\to1\). Then they repeat.
+step: The cycle has length 4, and \(2023=4\cdot505+3\).
+step: The third number in the cycle is 7.
+warn: If the exponent is a multiple of the cycle length, use the last number in the cycle, not the first.
+q: What is the units digit of \(2^{100}\)?
+a: 6
+h: The cycle is 2, 4, 8, 6.
+s: 100 is a multiple of 4, so use the last number in the cycle: 6.
+q: What is the units digit of \(123\cdot456\cdot789\)?
+a: 2
+h: Multiply only the units digits.
+s: \(3\cdot6=18\), and \(8\cdot9=72\). It ends in 2.
+q: What is the units digit of \(1!+2!+3!+\cdots+20!\)?
+a: 3
+h: What does \(5!\) end in? What about every factorial after that?
+s: From \(5!\) on, they all end in 0. \(1+2+6+24=33\), so it is 3.
+q: What is the units digit of \(8^{15}\)?
+a: 2
+h: The cycle is 8, 4, 2, 6.
+s: \(15=4\cdot3+3\), so use the third number: 2.
+q: Which of these can never be the units digit of a perfect square?
+c: *7 || 4 || 6 || 9
+h: Square each digit from 0 to 9.
+s: The squares end in 0, 1, 4, 9, 6 or 5. Never 7.
+
+@ch 11
+title: Decimals and Fractions
+pages: 195–216
+rev: 213
+sec: Introduction; Terminating Decimals; Repeating Decimals; Converting Decimals to Fractions; Base Numbers and Decimal Equivalents
+hook: Why does \(\frac18\) stop at 0.125 while \(\frac17\) goes on forever? The primes in the bottom decide.
+idea: Terminating decimals :: Write the fraction in lowest terms. Its decimal ends exactly when the denominator has no prime factors except 2 and 5.
+eg: Does \(\frac{7}{40}\) terminate? >> \(40=2^3\cdot5\), so yes: 0.175.
+idea: Repeating decimals :: Every other fraction has a block of digits that repeats forever. Use the length of the block to find any digit you want.
+eg: \(\frac17=0.\overline{142857}\). What is the 100th digit after the decimal point? >> The block has 6 digits, and 100 leaves remainder 4 when divided by 6. The 4th digit is 8.
+idea: Back to a fraction :: Multiply by a power of 10 that shifts the decimal by one full block, then subtract to cancel the repeating part.
+eg: Write \(x=0.\overline{36}\) as a fraction. >> \(100x-x=36\), so \(x=\frac{36}{99}=\frac4{11}\).
+idea: Places in other bases :: After the point, the places in base \(b\) are worth \(\frac1b,\ \frac1{b^2},\ \ldots\)
+eg: What is \(0.11_2\) as a fraction? >> \(\frac12+\frac14=\frac34\).
+ex: Write \(0.2\overline{45}=0.2454545\ldots\) as a fraction.
+step: Let \(x=0.2454545\ldots\) Then \(1000x=245.4545\ldots\) and \(10x=2.4545\ldots\)
+step: Subtract: \(990x=243\).
+step: \(x=\frac{243}{990}=\frac{27}{110}\).
+warn: Reduce the fraction first. \(\frac{3}{12}\) has a 3 in the bottom, but it equals \(\frac14=0.25\), which terminates.
+q: How many digits come after the decimal point when \(\frac{3}{80}\) is written as a decimal?
+a: 4
+h: \(80=2^4\cdot5\). What power of 10 is a multiple of 80?
+s: \(\frac{3}{80}=\frac{375}{10000}=0.0375\).
+q: How many of the fractions \(\frac12,\frac13,\frac14,\ldots,\frac1{10}\) are terminating decimals?
+a: 5
+h: Which denominators are made of only 2s and 5s?
+s: 2, 4, 5, 8 and 10.
+q: Write \(0.\overline{27}\) as a fraction.
+a: 3/11
+h: \(100x-x=27\).
+s: \(\frac{27}{99}=\frac3{11}\).
+q: \(\frac37=0.\overline{428571}\). What is the 50th digit after the decimal point?
+a: 2
+h: Divide 50 by the length of the block.
+s: \(50=6\cdot8+2\), so it is the 2nd digit of the block: 2.
+q: What is \(0.21_3\) as a base 10 fraction?
+a: 7/9
+h: The places are worth \(\frac13\) and \(\frac19\).
+s: \(\frac23+\frac19=\frac79\).
+
+@ch 12
+title: Introduction to Modular Arithmetic
+pages: 217–246
+rev: 243
+widget: clock
+sec: Introduction; Congruence; Residues; Addition and Subtraction; Multiplication and Exponentiation; Patterns and Exploration
+hook: It's 10 o'clock. In 5 hours it will be 3 o'clock. Congratulations, you just did modular arithmetic.
+idea: Congruence :: \(a\equiv b\pmod m\) means that \(a\) and \(b\) leave the same remainder when divided by \(m\). In other words, \(m\) divides \(a-b\).
+eg: Is \(38\equiv3\pmod7\)? >> \(38-3=35=7\cdot5\), so yes.
+idea: Residues :: Every integer is congruent to exactly one of \(0,1,\ldots,m-1\), called its residue modulo \(m\). For a negative number, add multiples of \(m\).
+eg: What is the residue of \(-5\) modulo 8? >> \(-5+8=3\).
+idea: Add, subtract, multiply :: You can replace any number with one that is congruent to it before you add, subtract or multiply.
+eg: What is the remainder when \(57\cdot83\) is divided by 5? >> \(57\equiv2\) and \(83\equiv3\), so \(2\cdot3=6\equiv1\).
+idea: Powers :: Look for a power that is congruent to 1 or \(-1\). Then big exponents collapse.
+eg: What is the remainder when \(2^{10}\) is divided by 7? >> \(2^3=8\equiv1\), so \(2^{10}=(2^3)^3\cdot2\equiv2\).
+ex: Find the remainder when \(3^{52}\) is divided by 11.
+step: Try small powers: \(3^2=9\), \(3^3=27\equiv5\), \(3^4\equiv15\equiv4\), \(3^5\equiv12\equiv1\).
+step: Split the exponent: \(3^{52}=(3^5)^{10}\cdot3^2\).
+step: That is congruent to \(1^{10}\cdot9=9\).
+warn: You can reduce the base of a power, but not the exponent. \(2^{10}\pmod7\) is not the same as \(2^3\pmod7\), even though \(10\equiv3\).
+q: What is the remainder when 100 is divided by 7?
+a: 2
+h: \(7\cdot14=98\).
+s: \(100=98+2\).
+q: Today is Tuesday. What day of the week will it be in 100 days?
+c: *Thursday || Wednesday || Friday || Monday
+h: Days repeat every 7.
+s: \(100\equiv2\pmod7\), so count 2 days past Tuesday.
+q: What is the remainder when \(41\cdot42\cdot43\) is divided by 40?
+a: 6
+h: Replace each number with a smaller one.
+s: \(1\cdot2\cdot3=6\).
+q: What is the remainder when \(5^{30}\) is divided by 6?
+a: 1
+h: \(5\equiv-1\pmod6\).
+s: \((-1)^{30}=1\).
+q: What is the residue of \(-23\) modulo 9? (Give a number from 0 to 8.)
+a: 4
+h: Keep adding 9.
+s: \(-23+27=4\).
+
+@ch 13
+title: Divisibility Rules
+pages: 247–260
+rev: 259
+sec: Introduction; Divisibility Rules; Divisibility Rules With Algebra
+hook: Is 123,456,789 a multiple of 9? You can answer in three seconds. Here's why the trick works.
+idea: 2, 4, 8 and 5, 25 :: These depend only on the end of the number: the last digit for 2 and 5, the last two digits for 4 and 25, the last three for 8.
+eg: Is 7316 a multiple of 4? >> The last two digits make 16, a multiple of 4. Yes.
+idea: 3 and 9 :: A number and the sum of its digits leave the same remainder when divided by 9, and also when divided by 3.
+eg: Is 5274 a multiple of 9? >> \(5+2+7+4=18\), so yes.
+idea: 11 :: Subtract and add the digits in turn. The number is a multiple of 11 exactly when the result is 0 or a multiple of 11.
+eg: Is 2728 a multiple of 11? >> \(2-7+2-8=-11\), so yes: \(2728=11\cdot248\).
+idea: Combining rules :: If two rules use relatively prime numbers, passing both means passing their product. For 36, test 4 and 9.
+eg: How do you test for a multiple of 6? >> Check 2 and 3: an even number whose digits add to a multiple of 3.
+idea: Why it works :: Since \(10\equiv1\pmod9\), every power of 10 is also congruent to 1. So \(100a+10b+c\equiv a+b+c\).
+eg: Why does the rule for 11 use alternating signs? >> \(10\equiv-1\pmod{11}\), so the powers of 10 go \(1,-1,1,-1,\ldots\)
+ex: The four-digit number \(5A3B\) is a multiple of 36. What can it be?
+step: It must be a multiple of 4, so \(3B\) is 32 or 36. That means \(B=2\) or \(B=6\).
+step: It must be a multiple of 9, so \(5+A+3+B\) is a multiple of 9.
+step: If \(B=2\), then \(A=8\). If \(B=6\), then \(A=4\).
+step: The number is 5832 or 5436.
+warn: To test for 12, use 3 and 4, not 2 and 6. The two numbers must be relatively prime. 18 passes the tests for 2 and 6, but it is not a multiple of 12.
+q: The four-digit number \(47d2\) is a multiple of 9. What is the digit \(d\)?
+a: 5
+h: Add the digits.
+s: \(13+d\) must be 18, so \(d=5\).
+q: The three-digit number \(3d8\) is a multiple of 11. What is the digit \(d\)?
+a: 0
+h: \(3-d+8\) must be 0 or a multiple of 11.
+s: \(11-d\) is a multiple of 11 only when \(d=0\): \(308=11\cdot28\).
+q: Which of these is a multiple of 12?
+c: *5148 || 5146 || 3124 || 2226
+h: Test 3 and 4.
+s: 48 is a multiple of 4, and \(5+1+4+8=18\) is a multiple of 3.
+q: What is the remainder when 8,765,432 is divided by 9?
+a: 8
+h: Add the digits, then find the remainder.
+s: The digits add to 35, and \(35=9\cdot3+8\).
+q: How many of the three-digit numbers \(7A2\) are multiples of 4?
+a: 5
+h: Look only at the last two digits.
+s: 12, 32, 52, 72 and 92 are multiples of 4, so \(A\) can be 1, 3, 5, 7 or 9.
+
+@ch 14
+title: Linear Congruences
+pages: 261–282
+rev: 280
+sec: Introduction; Modular Inverses and Simple Linear Congruences; Solving Linear Congruences; Systems of Linear Congruences
+hook: Count your marbles by threes and 2 are left. Count by fives and 3 are left. How many marbles do you have?
+idea: Modular inverses :: The inverse of \(a\) modulo \(m\) is the number that multiplies with \(a\) to give 1. It exists exactly when \(\gcd(a,m)=1\).
+eg: What is the inverse of 3 modulo 7? >> \(3\cdot5=15\equiv1\), so it is 5.
+idea: Solving a congruence :: You can't divide, but you can multiply both sides by an inverse.
+eg: Solve \(3x\equiv4\pmod7\). >> Multiply by 5: \(x\equiv20\equiv6\pmod7\). Check: \(3\cdot6=18\equiv4\).
+idea: When there is a common factor :: If a number divides both sides and also the modulus, divide all three by it. If it divides the left side and the modulus but not the right side, there is no solution.
+eg: Solve \(4x\equiv6\pmod{10}\). >> Divide by 2: \(2x\equiv3\pmod5\). Multiply by 3: \(x\equiv9\equiv4\pmod5\).
+idea: Systems :: To satisfy two congruences, list the numbers that satisfy the one with the larger modulus, and test them in the other.
+eg: Find the smallest positive \(x\) with \(x\equiv2\pmod3\) and \(x\equiv3\pmod5\). >> Try 3, 8, 13, … The number 8 leaves remainder 2 when divided by 3. So \(x=8\).
+ex: Find the smallest positive \(x\) with \(x\equiv3\pmod7\) and \(x\equiv5\pmod9\).
+step: From the second one, \(x=9k+5\).
+step: Put that in the first: \(9k+5\equiv3\pmod7\), so \(2k\equiv-2\equiv5\pmod7\).
+step: The inverse of 2 modulo 7 is 4, so \(k\equiv20\equiv6\pmod7\).
+step: \(x=9\cdot6+5=59\). Every solution is \(59\) plus a multiple of 63.
+warn: Don't divide both sides and forget the modulus. \(4x\equiv8\pmod{12}\) gives \(x\equiv2\pmod3\), not \(x\equiv2\pmod{12}\).
+q: What is the inverse of 4 modulo 9? (Give a number from 1 to 8.)
+a: 7
+h: Which multiple of 4 is 1 more than a multiple of 9?
+s: \(4\cdot7=28=27+1\).
+q: What is the smallest positive integer \(x\) with \(5x\equiv3\pmod8\)?
+a: 7
+h: 5 is its own inverse modulo 8.
+s: Multiply by 5: \(x\equiv15\equiv7\). Check: \(35=32+3\).
+q: Which number has no inverse modulo 12?
+c: *9 || 5 || 7 || 11
+h: Which one shares a factor with 12?
+s: \(\gcd(9,12)=3\), so 9 has no inverse.
+q: What is the smallest positive \(x\) with \(x\equiv1\pmod4\) and \(x\equiv4\pmod7\)?
+a: 25
+h: List 4, 11, 18, …
+s: 4, 11, 18, 25: the first one that leaves remainder 1 when divided by 4 is 25.
+q: What is the smallest integer greater than 1 that leaves a remainder of 1 when divided by 2, 3, 4 and 5?
+a: 61
+h: Subtract 1. What must that number be a multiple of?
+s: \(x-1\) is a multiple of \(\text{lcm}(2,3,4,5)=60\), so \(x=61\).
+
+@ch 15
+title: Number Sense
+pages: 283–302
+rev: 299
+sec: Introduction; Familiar Factors and Divisibility; Algebraic Methods of Arithmetic; Useful Forms of Numbers; Simplicity
+hook: The final chapter: see the shortcut before you start the long way. That is what number sense means.
+idea: Familiar factors :: Some products are worth knowing by sight: \(1001=7\cdot11\cdot13\), \(111=3\cdot37\), \(91=7\cdot13\).
+eg: What is \(365{,}365\div1001\)? >> Multiplying by 1001 writes a three-digit number twice, so it is 365.
+idea: Use algebra to calculate :: \((a+b)(a-b)=a^2-b^2\) turns hard products into easy ones, and easy squares into factors.
+eg: Compute \(47\cdot53\). >> \((50-3)(50+3)=2500-9=2491\).
+idea: Useful forms :: Rewrite a number as something nearby that is easier: \(999=1000-1\) and \(25=\frac{100}{4}\).
+eg: Compute \(999\cdot7\). >> \(7000-7=6993\).
+idea: Keep it simple :: Cancel and regroup before you multiply.
+eg: Compute \(\frac{20!}{18!}\). >> Almost everything cancels: \(20\cdot19=380\).
+ex: Find the largest prime factor of 9991.
+step: Notice that 9991 is close to 10,000: \(9991=10000-9=100^2-3^2\).
+step: Factor the difference of squares: \((100-3)(100+3)=97\cdot103\).
+step: Both are prime, so the largest prime factor is 103.
+warn: A shortcut only helps if it is exact. Do a quick check with units digits or a rough estimate.
+q: Compute \(98\cdot102\).
+a: 9996
+h: Both numbers are 2 away from 100.
+s: \(100^2-2^2=9996\).
+q: Compute \(75^2-25^2\).
+a: 5000
+h: Difference of squares.
+s: \((75+25)(75-25)=100\cdot50=5000\).
+q: Compute \(124{,}124\div1001\).
+a: 124
+h: What does multiplying a three-digit number by 1001 do?
+s: \(124\cdot1001=124{,}124\).
+q: Compute \(25\cdot37\cdot4\).
+a: 3700
+h: Change the order.
+s: \(25\cdot4=100\), and \(100\cdot37=3700\).
+q: What is the largest prime factor of 899?
+a: 31
+h: \(899=900-1\).
+s: \(30^2-1^2=29\cdot31\), and both are prime.
+</script>
+
+<script>
+{
+const UNITS=[{n:'Building blocks',d:'Multiples, divisors, primes and remainders',ch:[1,2,3]},{n:'Prime power',d:'Factorization, counting divisors and special numbers',ch:[4,5,6,7]},{n:'Bases and digits',d:'Counting without tens, units digits and decimals',ch:[8,9,10,11]},{n:'Modular arithmetic',d:'Clock math, divisibility rules, congruences and number sense',ch:[12,13,14,15]}];
+const CH=[];
+{let cur,q;
+for(const line of document.getElementById('book').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
+  if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push({t:a.trim(),d:b.trim()})}
+  else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
+  else if(k==='step')cur.steps.push(v);
+  else if(k==='q'){q={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
+  else if(k==='a'||k==='h'||k==='s')q[k]=v;
+  else cur[k]=v;
+}}
+const unitOf=n=>UNITS.findIndex(u=>u.ch.includes(n));
+const $=id=>document.getElementById(id);
+const app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='number-quest-v1';
+let P={done:{},xp:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
+const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
+const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+function val(s){s=String(s).trim().replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
+  if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){const[a,b]=s.split('/');return a/b}
+  return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
+
+/* session (quiz state) */
+let S=null;
+
+/* ---------- home ---------- */
+function mapSVG(){
+  const W=640,cols=6,rows=Math.ceil(CH.length/cols),gx=(W-80)/(cols-1),gy=92,H=rows*gy+30;
+  const pts=CH.map((c,i)=>{const r=Math.floor(i/cols),k=i%cols,col=r%2?cols-1-k:k;return{x:40+col*gx,y:46+r*gy,c}});
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+    if(a.y===b.y)d+=` L${b.x} ${b.y}`;else{const dir=a.x>W/2?1:-1;d+=` C${a.x+dir*70} ${a.y},${b.x+dir*70} ${b.y},${b.x} ${b.y}`}}
+  const nx=nextCh().n;
+  const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
+    const fill=dn?'#ffd43b':cur?'#ffffff':'#bd7038',tc=dn||cur?'#141a3a':'#ffffff';
+    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
+      ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
+      <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${tc}">${p.c.n}</text>${st}
+      <title>Chapter ${p.c.n}: ${esc(p.c.title)}</title></g>`}).join('');
+  const flag=pts[pts.length-1],fl=pts.length>1&&pts[pts.length-2].x<flag.x?flag.x+34:flag.x-64;
+  return `<svg id="map" viewBox="-22 0 ${W+44} ${H+10}" role="group" aria-label="Quest map of ${CH.length} chapters">
+    <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(${fl} ${flag.y-40})"><path d="M0 0 V40" stroke="#fff" stroke-width="3"/><path d="M0 0 L26 8 L0 16Z" fill="#ffd43b"/></g>
+    ${nodes}</svg>`;
+}
+function home(){
+  const n=nextCh(),done=Object.keys(P.done).length,started=done>0;
+  app.innerHTML=`
+  <section class="band blue"><div class="wrap hero">
+    <div>
+      <h1>Number Theory Quest</h1>
+      <p class="lead">A guided path through <em>Introduction to Number Theory</em>: 15 chapters, each with a short lesson, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <div style="margin-top:18px;font-weight:600">${done} of ${CH.length} chapters complete</div>
+      <div class="bar"><i style="width:${done/CH.length*100}%"></i></div>
+      <div class="cta">
+        <button class="pri" id="goNext">${started?'Continue':'Start'}: Chapter ${n.n}</button>
+        <button class="sec" id="goMix">Mixed review</button>
+      </div>
+      <div class="steps3"><div><b>Learn</b>Key ideas in plain words</div><div><b>Watch</b>Step-by-step examples</div><div><b>Quiz</b>Hints, answers, stars</div></div>
+    </div>
+    <div>${mapSVG()}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+        <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+  </div></section>
+  <section class="band" style="background:var(--soft)"><div class="wrap">
+    <h2>How to study with the book</h2>
+    <div class="tips">
+      <div><h3>Try before you read</h3><p>The book teaches by posing problems first. Try each one before you read its solution. Struggling a little is how the ideas stick.</p></div>
+      <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+    </div>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+  </div></section>`;
+  $('goNext').onclick=()=>go('ch-'+n.n);
+  $('goMix').onclick=()=>go('review');
+  app.querySelectorAll('[data-ch]').forEach(el=>{el.onclick=()=>go('ch-'+el.dataset.ch);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('ch-'+el.dataset.ch)}}});
+}
+
+/* ---------- chapter ---------- */
+function chTop(c,tab){
+  const u=UNITS[unitOf(c.n)];
+  return `<section class="band blue ch-top"><div class="wrap">
+    <div class="kick">Chapter ${c.n} of ${CH.length} · Unit ${unitOf(c.n)+1}: ${u.n} · Book pp. ${esc(c.pages)}</div>
+    <h1>${esc(c.title)}</h1>
+    <p class="hook">${esc(c.hook)}</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button class="sec" id="tHome" style="color:#fff">Quest map</button>
+    </div>
+  </div></section>`;
+}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function learn(c){
+  app.innerHTML=chTop(c,'learn')+`
+  <section class="band"><div class="wrap">
+    <div class="unit-h"><h2>Key ideas, with examples</h2><span>Try each example before you open its solution.</span><button class="ghost" id="allEg" style="margin-left:auto">Show all solutions</button></div>
+    <div class="ideas${c.ideas.length===5?' five':''}">${c.ideas.map((d,i)=>`<div class="idea"><h3><span class="k">${i+1}</span>${esc(d.t)}</h3><p>${esc(d.d)}</p>${d.eg?`<div class="eg"><div class="egl">Example</div><p>${esc(d.eg.p)}</p><button class="egb" aria-expanded="false">Show solution</button><p class="egs" hidden>${esc(d.eg.s)}</p></div>`:''}</div>`).join('')}</div>
+    ${c.widget?W[c.widget].html():''}
+    <div class="two">
+      <div class="ex"><h2>Worked example</h2><p style="font-size:18px">${esc(c.ex)}</p>
+        <ol id="steps">${c.steps.map((s,i)=>`<li class="${i?'hide':''}">${esc(s)}</li>`).join('')}</ol>
+        <div class="qact"><button class="ghost" id="nextStep">Show next step</button><button class="ghost" id="allSteps">Show all</button></div>
+      </div>
+      <div>
+        <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
+        <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
+          <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
+          <p class="small">${c.after?esc(c.after):`After the quiz, try the Review Problems, starting on page ${esc(c.rev)}.`}</p></div>
+      </div>
+    </div>
+    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
+      ${c.n<CH.length?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
+  </div></section>`;
+  bindTop(c);
+  const lis=[...$('steps').children];
+  const upd=()=>{if(!lis.some(l=>l.classList.contains('hide'))){$('nextStep').disabled=true;$('nextStep').textContent='All steps shown'}};
+  $('nextStep').onclick=()=>{const h=lis.find(l=>l.classList.contains('hide'));if(h)h.classList.remove('hide');upd()};
+  $('allSteps').onclick=()=>{lis.forEach(l=>l.classList.remove('hide'));upd()};
+  const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
+  egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
+  $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
+  if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
+  if(c.widget)W[c.widget].init();
+  math(app);
+}
+
+/* ---------- interactive widgets ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const fact=n=>{const r=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)r.push([p,e])}if(n>1)r.push([n,1]);return r};
+const fit=(svg,H)=>{const w=svg.clientWidth||320;svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.setAttribute('height',H);return w};
+const slider=(id,label,min,max,v)=>`<label for="${id}">${label}: <span id="${id}v">${v}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"></label>`;
+const box=(t,mid,ctl)=>`<div class="plot"><h2>${t}</h2><div class="eq" id="weq"></div><p class="small" id="wnote" style="margin-top:0"></p>${mid}${ctl}</div>`;
+const val2=(id)=>{const v=+$(id).value;$(id+'v').textContent=v;return v};
+const W={
+sieve:{html:()=>box('Try it: catch the primes','<div class="nums" id="nums"></div>','<div class="qact"><button class="ghost" id="sv1">Do the next step</button><button class="ghost" id="sv0">Start over</button></div>'),
+ init(){let keep=[],last=0;
+  const out=n=>keep.some(p=>n>p&&n%p===0);
+  const draw=()=>{const left=Array.from({length:99},(_,i)=>i+2).filter(n=>!out(n));const bad=left.filter(n=>!isP(n)).length;
+    $('nums').innerHTML=Array.from({length:100},(_,i)=>{const n=i+1,x=n===1||out(n),k=keep.includes(n),d=!bad&&!x;
+      return `<button class="nm ${k||d?'kp':x?'xx':''} ${last&&n>last&&n%last===0?'nw':''}" data-n="${n}" aria-label="${n}${x?', crossed out':k||d?', prime':''}" ${x||k?'disabled':''}>${n}</button>`}).join('');
+    $('nums').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>step(+b.dataset.n));
+    $('weq').textContent=bad?`${left.length} numbers left`:`Done! ${left.length} primes from 1 to 100`;
+    $('sv1').disabled=!bad;
+    $('wnote').textContent=!bad?'Everything still standing is prime. You only needed 2, 3, 5 and 7, because the next prime, 11, is bigger than √100.':last?`Crossed out the multiples of ${last}. What is the next number that is still standing?`:'Tap 2 to cross out its other multiples. Then tap the next number that is left, and keep going.'};
+  const step=n=>{if(!keep.includes(n)){const first=Array.from({length:99},(_,i)=>i+2).find(k=>!out(k)&&!keep.includes(k));
+      if(n!==first){$('wnote').textContent=`Not yet! Start with the smallest number that is still standing: ${first}.`;return}
+      keep.push(n);last=n;draw()}};
+  $('sv1').onclick=()=>step(Array.from({length:99},(_,i)=>i+2).find(k=>!out(k)&&!keep.includes(k)));
+  $('sv0').onclick=()=>{keep=[];last=0;draw()};draw()}},
+euclid:{html:()=>box('Try it: the Euclidean Algorithm in squares','<svg id="esvg" role="img" aria-label="Rectangle filled with the largest possible squares"></svg>',`<div class="sliders">${slider('e_a','First number',2,60,45)}${slider('e_b','Second number',2,60,18)}</div>`),
+ init(){const svg=$('esvg');
+  const draw=()=>{if(!svg.isConnected)return;let a=val2('e_a'),b=val2('e_b');if(b>a)[a,b]=[b,a];const g=gcd(a,b),w0=svg.clientWidth||320,s=Math.min((w0-4)/a,280/b),w=fit(svg,b*s+4),ox=(w-a*s)/2;
+    let x=0,y=0,p=a,q=b,h='',st=[],k=0;
+    while(p>0&&q>0){const big=Math.max(p,q),sm=Math.min(p,q),n=Math.floor(big/sm),r=big%sm;st.push(`${big} = ${n} × ${sm}${r?` + ${r}`:''}`);
+      for(let i=0;i<n;i++){h+=`<rect x="${ox+x*s}" y="${2+y*s}" width="${sm*s}" height="${sm*s}" class="sq${sm===g?' last':' s'+k%2}"/>`;
+        if(sm*s>20)h+=`<text x="${ox+(x+sm/2)*s}" y="${2+(y+sm/2)*s+5}" text-anchor="middle" class="${sm===g?'dk':''}">${sm}</text>`;
+        if(p>=q){x+=sm;p-=sm}else{y+=sm;q-=sm}}k++}
+    svg.innerHTML=h;$('weq').textContent=`gcd(${a}, ${b}) = ${g}`;
+    $('wnote').textContent=`Fill a ${a}-by-${b} rectangle with the biggest squares that fit. ${st.join(', then ')}. The smallest squares (yellow) have side ${g}${g===1?', so the numbers are relatively prime':', the GCD'}.`};
+  ['e_a','e_b'].forEach(i=>$(i).addEventListener('input',draw));const ero=new ResizeObserver(draw);ero.observe(svg)}},
+divs:{html:()=>box('Try it: explore the divisors','<div class="pairs" id="dv"></div>',`<div class="sliders">${slider('d_n','Pick a number',1,360,72)}</div><div class="qact"><button class="ghost" id="dm">One less</button><button class="ghost" id="dp">One more</button></div>`),
+ init(){const draw=()=>{const n=val2('d_n'),f=fact(n),ps=[];for(let i=1;i*i<=n;i++)if(n%i===0)ps.push([i,n/i]);const t=ps.reduce((s,p)=>s+(p[0]===p[1]?1:2),0);
+    $('weq').textContent=n===1?'1 has no prime factors':`${n} = ${f.map(([p,e])=>p+(e>1?sup(e):'')).join(' × ')}`;
+    $('wnote').textContent=n===1?'The number 1 has just one divisor: itself.':`${f.length>1?f.map(([,e])=>`(${e} + 1)`).join(' × ')+' = ':`${f[0][1]} + 1 = `}${t} positive divisors.${t%2?` ${n} is a perfect square, so ${Math.sqrt(n)} pairs with itself.`:t===2?` ${n} is prime.`:''}`;
+    $('dv').innerHTML=ps.map(([a,b])=>`<span class="${a===b?'self':''}">${a} × ${b}</span>`).join('')};
+  $('d_n').addEventListener('input',draw);const mv=d=>()=>{$('d_n').value=+$('d_n').value+d;draw()};$('dm').onclick=mv(-1);$('dp').onclick=mv(1);draw()}},
+base:{html:()=>box('Try it: write a number in any base','<div class="scroll"><div class="places" id="pl"></div></div>',`<div class="sliders">${slider('b_n','Number (base 10)',0,300,100)}${slider('b_b','Base',2,16,3)}</div>`),
+ init(){const draw=()=>{const n=val2('b_n'),b=val2('b_b'),ds=n.toString(b).toUpperCase().split(''),k=ds.length;
+    $('weq').innerHTML=`${n} = ${ds.join('')}<sub>${b}</sub>`;
+    $('wnote').textContent=`Base ${b} uses the digits ${b===2?'0 and 1':`0 to ${(b-1).toString(b).toUpperCase()}`}. Each place is worth ${b} times the place to its right.${b>10?' Letters stand for 10 and up: A = 10, B = 11, and so on.':''}`;
+    $('pl').innerHTML=ds.map((d,i)=>{const p=b**(k-1-i),v=parseInt(d,b);return `<div class="${v?'':'z'}"><small>${p}s</small><b>${d}</b><small>${v} × ${p}<br>= ${v*p}</small></div>`}).join('')};
+  ['b_n','b_b'].forEach(i=>$(i).addEventListener('input',draw));draw()}},
+clock:{html:()=>box('Try it: jump around a clock','<svg id="ksvg" role="img" aria-label="Clock with jumps"></svg>',`<div class="sliders">${slider('k_m','Modulus (size of the clock)',3,16,12)}${slider('k_s','Size of each jump',1,20,5)}</div>`),
+ init(){const svg=$('ksvg'),H=310,R=122;
+  const draw=()=>{if(!svg.isConnected)return;const m=val2('k_m'),s=val2('k_s'),w=fit(svg,H),cx=w/2,cy=H/2,at=i=>{const t=2*Math.PI*i/m-Math.PI/2;return[cx+R*Math.cos(t),cy+R*Math.sin(t)]};
+    const v=[0];while((v[v.length-1]+s)%m)v.push((v[v.length-1]+s)%m);const g=gcd(s,m);
+    svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" class="kring"/>${v.length>1?`<path d="M${v.map(i=>at(i).map(n=>n.toFixed(1)).join(' ')).join(' L')}${v.length>2?'Z':''}" class="jump"/>`:''}`+
+      Array.from({length:m},(_,i)=>{const p=at(i),on=v.includes(i);return `<circle cx="${p[0]}" cy="${p[1]}" r="15" class="${on?'non':'noff'}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" class="${on?'dk':''}">${i}</text>`}).join('');
+    $('weq').textContent=s>=m?`${s} ≡ ${s%m} (mod ${m})`:`Count by ${s}, modulo ${m}`;
+    $('wnote').textContent=`Start at 0 and keep adding ${s}: ${v.concat(0).join(', ')}. You land on ${v.length} of the ${m} numbers. ${g===1?`Since gcd(${s}, ${m}) = 1, you reach every one.`:`Since gcd(${s}, ${m}) = ${g}, you reach only the multiples of ${g===m?m+', which is just 0':g}.`}`};
+  ['k_m','k_s'].forEach(i=>$(i).addEventListener('input',draw));const kro=new ResizeObserver(draw);kro.observe(svg)}}
+};
+
+/* ---------- quiz ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
+const qOf=s=>CH[s.ch-1].qs[s.i];
+function quiz(c){
+  const mode=c?'ch-'+c.n:'review';
+  if(!S||S.mode!==mode){
+    if(c)S=newSession(mode,c.qs);
+    else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
+  }
+  const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
+    <p class="hook">${Object.keys(P.done).length>=3?'Ten random questions from the chapters you have finished.':'Ten random questions from across the whole book. Finish 3 chapters and this review will use only those chapters.'}</p>
+    <div class="tabs"><button class="sec" id="tHome" style="color:#fff">Quest map</button><button class="sec" id="reroll" style="color:#fff">New set</button></div></div></section>`;
+  app.innerHTML=top+`<section class="band"><div class="wrap qwrap" id="qarea"></div></section>`;math(app.firstElementChild);
+  if(c)bindTop(c);else{$('tHome').onclick=()=>go('home');$('reroll').onclick=()=>{S=null;quiz(null)}}
+  S.done?results(c):question(c);
+}
+const CHEERS=['Woohoo! 🎉','Good job! 🌟','Awesome work! 🚀','You nailed it! 🎯','Yes! Math superstar! ⭐','Boom! Correct! 💥','Way to go! 🙌','Brilliant! 🧠','High five! ✋','Fantastic! 🏆','You rock! 🎸','Spot on! ✨'];
+const NUDGES=['Nice try! Try again! 💪','So close! Give it another go! 🌈','Almost! You can do it! 🙂','Not yet, but keep going! 🚀','Good thinking! Try once more! 🤔'];
+const lastPick={};
+function pick(list){let i;do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===lastPick[list[0]]);lastPick[list[0]]=i;return list[i]}
+const ptsOf=x=>x.res?(x.hint||x.tries?5:10):0;
+function question(c){
+  const s=S.qs[S.at],q=qOf(s),L='ABCD',a=$('qarea'),fin=s.res!==null&&s.res!==undefined;
+  const dots=S.qs.map((x,i)=>`<i class="${x.res===true?'ok':x.res===false?'no':i===S.at?'cur':''}"></i>`).join('');
+  let body;
+  if(q.c){body=`<div class="opts">${s.perm.map((k,j)=>{const ks=String(k);let cl='',off=fin;
+      if(fin){if(k===q.ans)cl='right';else if(ks===s.input||ks===s.wrong)cl='wrong'}
+      else if(ks===s.wrong){cl='wrong';off=true}
+      return `<button class="opt ${cl}" data-k="${k}" ${off?'disabled':''}><span class="l">${L[j]}</span><span>${esc(q.c[k])}</span></button>`}).join('')}</div>`}
+  else body=`<form class="numrow" id="nf"><input id="ans" inputmode="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" value="${esc(s.input)}" ${fin?'disabled':''}>
+      <button class="pri" ${fin?'disabled':''}>${s.tries&&!fin?'Check again':'Check'}</button></form><p class="small">Whole numbers, decimals or fractions like 3/8. For other bases, type just the digits.</p>`;
+  let fb='';
+  if(fin&&s.res)fb=`<div class="fb ok" role="status"><strong class="pop">${esc(s.cheer)}</strong><span class="xpt">+${ptsOf(s)} XP${s.tries?' · got it on the second try!':''}</span><p>${esc(q.s)}</p></div>`;
+  else if(fin)fb=`<div class="fb no" role="status"><strong>Good effort! Let's learn this one together. 💛</strong>
+      <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
+  else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
+  a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+      <div class="qtext">${esc(q.q)}</div>${body}
+      ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
+      <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
+    </div>`;
+  const grade=(ok,inp)=>{
+    s.input=inp;
+    if(ok){s.res=true;s.cheer=pick(CHEERS);P.xp+=ptsOf(s)}
+    else if(!s.tries){s.tries=1;s.wrong=inp;s.nudge=pick(NUDGES)}
+    else s.res=false;
+    save();stats();question(c);snap()};
+  if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
+  else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
+      if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
+      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=0.005),v)};
+    $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
+    if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
+  if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
+  if($('nextB')){$('nextB').onclick=()=>{if(S.at<S.qs.length-1)S.at++;else finish(c);question2(c)};$('nextB').focus({preventScroll:true})}
+  math(a);
+}
+function question2(c){S.done?results(c):question(c);snap()}
+function finish(c){
+  S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
+  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+}
+function results(c){
+  const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
+  const msg=st===3?'Perfect score! You\'re a number theory champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
+  a.innerHTML=`<div class="res">
+    <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
+    <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
+    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems, starting on page ${esc(c.rev)}.`}</p>`:''}
+    <div class="qact">
+      <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
+      ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
+      ${c&&c.n<CH.length?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+    </div>
+    <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
+      ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
+  </div>`;
+  $('again').onclick=()=>{S=null;quiz(c)};
+  if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
+  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('mapB'))$('mapB').onclick=()=>go('home');
+  if(st===3&&!S.boom){S.boom=1;confetti()}
+  math(a);
+}
+function confetti(){const d=document.createElement('div');d.className='confetti';const cs=['#ffd43b','#a34700','#ff6b5e','#3fd3a3','#ffffff'];
+  d.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.4}s"></i>`).join('');
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+/* ---------- routing ---------- */
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+  const h=location.hash.slice(1);let m;
+  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  else if(h==='review')quiz(null);
+  else home();
+  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  stats();snap();
+  window.scrollTo({top:0});
+}
+$('mixBtn').onclick=()=>go('review');
+addEventListener('hashchange',route);
+
+/* keep quiz progress across page updates */
+const hot=window.claude&&window.claude.hot;
+function snap(){if(hot)hot.snapshot(()=>({S}))}
+function start(d){if(d&&d.S)S=d.S;route()}
+const boot=()=>{hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{})};
+let tries=0;
+const wait=()=>{if(window.renderMathInElement||tries++>40)boot();else setTimeout(wait,75)};
+wait();
+}
+</script>
+</body>
+</html>
