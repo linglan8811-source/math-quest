@@ -7,7 +7,7 @@ Four interactive math courses, each a single web page with a quest map, short le
 | Course | Chapters | Questions |
 |---|---|---|
 | [Algebra](https://linglan8811-source.github.io/math-quest/algebra/) | 22 | 565 |
-| [Counting & Probability](https://linglan8811-source.github.io/math-quest/counting/) | 15 | 75 |
+| [Counting & Probability](https://linglan8811-source.github.io/math-quest/counting/) | 15 | 390 |
 | [Geometry](https://linglan8811-source.github.io/math-quest/geometry/) | 19 | 95 |
 | [Number Theory](https://linglan8811-source.github.io/math-quest/number-theory/) | 15 | 400 |
 

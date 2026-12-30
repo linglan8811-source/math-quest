@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counting &amp; Probability Quest</title>
-<meta name="claude:search" content="An interactive counting and probability course that follows the 15 chapters of an Introduction to Counting &amp; Probability textbook. Students walk a quest map, read short lessons with examples, play with a dice roller, a grid-path counter and a Pascal's triangle explorer, then take 5-question quizzes with hints, cheers, second tries, stars and XP. A combinatorics study companion and practice quiz app for middle school math.">
+<meta name="claude:search" content="An interactive counting and probability course that follows the 15 chapters of an Introduction to Counting &amp; Probability textbook. Students walk a quest map, read short lessons with examples, play with a dice roller, a grid-path counter and a Pascal's triangle explorer, then take quizzes in sets of five with hints, cheers, second tries, stars and XP. A combinatorics study companion and practice quiz app for middle school math.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -61,6 +61,7 @@ header button{min-height:40px;padding:6px 14px;font-size:14px}
 .unit-h span{color:var(--mute);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card{display:flex;flex-direction:column}.card .meta{margin-top:auto}.card>*{width:100%}
 .card:hover{border-color:var(--co)}
 .card .n{font-weight:800;color:var(--co);font-size:14px}
 :root[data-theme=dark] .card .n{color:var(--hi)}
@@ -72,6 +73,8 @@ header button{min-height:40px;padding:6px 14px;font-size:14px}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
 .tips h3{margin-bottom:4px}
 .tips p{color:var(--mute);margin:0}
+.st1{color:#f5b400}.sd{color:var(--mute);font-size:14px;margin:0 0 10px}
+.bk{margin-top:26px}.bkn{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bkn button{background:var(--soft);color:var(--ink);border-color:var(--line);padding:6px 12px;min-width:72px}.bkn button[aria-pressed=true]{background:var(--good);border-color:var(--good);color:light-dark(#fff,#0c2019)}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
 /* chapter */
 .ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
@@ -118,6 +121,7 @@ input[type=range]{width:100%;accent-color:var(--co);height:32px}
 .hist .bx i{display:block;width:100%;background:var(--co);border-radius:6px 6px 0 0;transition:height .2s}
 .hist .bx b{position:absolute;left:-2px;right:-2px;height:3px;background:var(--hi);border-radius:2px}
 .hist span{font-size:13px;font-weight:600;margin-top:4px}
+.scroll{overflow-x:auto}
 .tri{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;width:max-content;min-width:100%}
 .trow{display:flex;gap:4px}
 .tc{min-width:40px;min-height:40px;padding:0 4px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}
@@ -180,7 +184,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <header><div class="wrap">
   <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0b7285"/><rect x="7" y="7" width="16" height="16" rx="4" fill="#ffd43b"/><circle cx="11" cy="11" r="1.8" fill="#0f2a30"/><circle cx="15" cy="15" r="1.8" fill="#0f2a30"/><circle cx="19" cy="19" r="1.8" fill="#0f2a30"/></svg>Counting Quest</a>
   <span class="chip">XP <b id="xp">0</b></span>
-  <span class="chip">★ <b id="st">0</b>/45</span>
+  <span class="chip">★ <b id="st">0</b>/234</span>
   <button class="ghost" id="mixBtn">Mixed review</button>
 </div></header>
 
@@ -192,8 +196,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @ch 1
 title: Counting Is Arithmetic
 pages: 1–26
-rev: 21
+rev: 23
 sec: Introduction; Counting Lists of Numbers; Counting with Addition and Subtraction; Counting Multiple Events; Permutations
+bk: 1.2|1|9|5–6; 1.3|1|5|12; 1.4|1|9|18–19; 1.5|1|4|21; RE|17|28|23–24; CH|29|38|24–25
 hook: A class of 25 can line up in about \(1.55\times10^{25}\) different ways. You don't count those one by one. You use arithmetic.
 idea: Counting lists :: The integers from \(a\) to \(b\) (including both) number \(b-a+1\). For a trickier list, shift and scale it until it looks like \(1,2,3,\ldots\)
 eg: How many numbers are in the list \(4, 7, 10, \ldots, 100\)? >> Subtract 1: \(3,6,\ldots,99\). Divide by 3: \(1,2,\ldots,33\). So there are 33 numbers.
@@ -208,6 +213,7 @@ step: Each letter has 26 choices: \(26\cdot26=676\).
 step: Each digit has 10 choices: \(10\cdot10\cdot10=1000\).
 step: Every letter pair goes with every digit triple, so multiply: \(676\cdot1000=676{,}000\).
 warn: Watch for off-by-one errors. From 12 to 50 there are 39 numbers, not 38: last − first + 1.
+set: Quick check
 q: How many integers are there from 15 to 83, including both?
 a: 69
 h: last − first + 1.
@@ -228,12 +234,118 @@ q: How many positive integers up to 100 are multiples of 3 or of 5?
 a: 47
 h: Multiples of 3, plus multiples of 5, minus the multiples of 15 that you counted twice.
 s: \(33+20-6=47\).
+set: Practice 1
+q: How many integers are there from 27 to 145, including both?
+a: 119
+h: Subtract, then add 1.
+s: \(145-27+1=119\).
+q: How many numbers are in the list \(5, 8, 11, \ldots, 62\)?
+a: 20
+h: Subtract 2 from each number, then divide by 3.
+s: The list becomes \(1,2,\ldots,20\), so there are 20.
+q: In a class of 28 students, 17 have a dog, 12 have a cat and 6 have both. How many have neither?
+a: 5
+h: Find how many have at least one.
+s: \(17+12-6=23\) have at least one, so \(28-23=5\) have neither.
+q: A sandwich has one of 4 breads, one of 5 fillings and one of 3 sauces. How many different sandwiches are possible?
+a: 60
+h: Multiply the choices.
+s: \(4\cdot5\cdot3=60\).
+q: In how many ways can 6 different books be lined up on a shelf?
+a: 720
+h: 6 choices for the first spot, then 5, and so on.
+s: \(6!=720\).
+set: Practice 2
+q: How many multiples of 6 are there from 50 to 200?
+a: 25
+h: Write the first and last as \(6\cdot k\).
+s: They go from \(6\cdot9=54\) to \(6\cdot33=198\). \(33-9+1=25\).
+q: How many numbers are in the list \(100, 96, 92, \ldots, 4, 0\)?
+a: 26
+h: Divide each number by 4.
+s: The list becomes \(25,24,\ldots,1,0\), which has 26 numbers.
+q: In how many ways can a gold, a silver and a bronze medal be given to 3 of 9 runners?
+a: 504
+h: How many runners are left after each medal?
+s: \(9\cdot8\cdot7=504\).
+q: How many two-letter codes can be made from the letters A to E if a letter can be used twice?
+a: 25
+h: There are 5 choices each time.
+s: \(5\cdot5=25\).
+q: How many positive integers less than 200 are perfect squares?
+a: 14
+h: Find the largest square below 200.
+s: \(14^2=196\) and \(15^2=225\), so there are 14.
+set: Practice 3
+q: What is \(\dfrac{8!}{6!}\)?
+a: 56
+h: Cancel \(6!\).
+s: \(8\cdot7=56\).
+q: How many integers from 1 to 150 are not multiples of 7?
+a: 129
+h: Count the multiples and subtract.
+s: There are 21 multiples of 7. \(150-21=129\).
+q: How many three-digit numbers use only odd digits?
+a: 125
+h: How many odd digits are there?
+s: There are 5 odd digits for each place: \(5\cdot5\cdot5=125\).
+q: At a camp, 40 kids swim, 25 hike and 52 do at least one of the two. How many do both?
+a: 13
+h: Adding 40 and 25 counts some kids twice.
+s: \(40+25-52=13\).
+q: A 4-digit PIN uses the digits 0 to 9 with no digit repeated. How many PINs are possible?
+a: 5040
+h: A PIN can start with 0.
+s: \(10\cdot9\cdot8\cdot7=5040\).
+set: Mixed
+q: A fence is 60 meters long. It has a post every 5 meters, with a post at each end. How many posts are there?
+a: 13
+h: Count the gaps first.
+s: There are 12 gaps, so there are 13 posts.
+q: Rosa reads from the top of page 38 to the bottom of page 91. How many pages does she read?
+a: 54
+h: Both pages count.
+s: \(91-38+1=54\).
+q: There are 3 roads from Ash to Birch and 4 roads from Birch to Cedar. In how many ways can you go from Ash to Cedar and back to Ash, passing through Birch each way?
+a: 144
+h: Count one direction first.
+s: There are \(3\cdot4=12\) ways each way, so \(12\cdot12=144\).
+q: A quiz has 6 true-or-false questions. In how many ways can you fill in all the answers?
+a: 64
+h: There are 2 choices for each question.
+s: \(2^6=64\).
+q: 5 friends sit in a row of 5 seats. Maya always takes the middle seat. In how many ways can they sit?
+a: 24
+h: Place Maya first.
+s: The other 4 fill the remaining seats in \(4!=24\) ways.
+set: Challenge
+q: How many integers from 1 to 1000 are multiples of 4 or of 10?
+a: 300
+h: Which numbers get counted twice?
+s: \(250+100-50=300\), since the 50 multiples of 20 are counted twice.
+q: Of 50 students, 24 take art, 22 take band and 20 take chess. 9 take art and band, 8 take band and chess, 7 take art and chess, and 4 take all three. How many take none?
+a: 4
+h: Add the three, subtract the pairs, then add back the triple.
+s: \(24+22+20-9-8-7+4=46\), so \(50-46=4\) take none.
+q: How many zeros do you write when you write all the integers from 1 to 100?
+a: 11
+h: Count the zeros in 10, 20, ..., 90, then in 100.
+s: There are 9 in the tens and 2 in 100, so 11.
+q: How many digits are used to number the pages of a 250-page book?
+a: 642
+h: Split the pages by the number of digits.
+s: \(9\cdot1+90\cdot2+151\cdot3=9+180+453=642\).
+q: For how many positive integers \(n\) is \(n^2\) between 100 and 1000? (Don't count 100 itself.)
+a: 21
+h: Find the smallest and largest \(n\).
+s: \(11^2=121\) and \(31^2=961\). From 11 to 31 there are 21.
 
 @ch 2
 title: Basic Counting Techniques
 pages: 27–48
-rev: 45
+rev: 46
 sec: Introduction; Casework; Complementary Counting; Constructive Counting; Counting with Restrictions
+bk: 2.2|1|6|34–35; 2.3|1|4|38; 2.4|1|5|41; 2.5|1|5|44–45; RE|16|26|46; CH|27|36|47–48
 hook: When a problem looks tangled, break it into pieces, flip it inside out, or build the answer one step at a time.
 idea: Casework :: Split the problem into cases that don't overlap, count each case, then add.
 eg: How many 2-digit numbers have digits that add up to 5? >> List them by tens digit: 14, 23, 32, 41, 50. That's 5.
@@ -248,6 +360,7 @@ step: Total arrangements with no rules: \(5!=120\).
 step: Count the bad ones: glue Al and Bo into one block. Then 4 "things" line up in \(4!=24\) ways, and the block can be AB or BA: \(48\).
 step: Subtract: \(120-48=72\).
 warn: Cases must not overlap. If a case counts something already counted in another case, you will double count.
+set: Quick check
 q: How many 3-digit numbers are even?
 a: 450
 h: Build it: hundreds digit, tens digit, units digit.
@@ -268,12 +381,118 @@ q: How many 3-digit numbers have no repeated digits?
 a: 648
 h: Hundreds digit first: it can't be 0.
 s: \(9\cdot9\cdot8=648\).
+set: Practice 1
+q: How many 2-digit numbers have a tens digit larger than the units digit?
+a: 45
+h: Go through each tens digit.
+s: Tens digit 1 gives 1 number, 2 gives 2, and so on up to 9: \(1+2+\cdots+9=45\).
+q: How many 2-digit numbers have at least one digit equal to 4?
+a: 18
+h: Count the numbers with no 4.
+s: There are 90 numbers, and \(8\cdot9=72\) have no 4. \(90-72=18\).
+q: How many 3-digit numbers end in 5 or 7?
+a: 180
+h: Choose the digits one at a time.
+s: \(9\cdot10\cdot2=180\).
+q: How many 3-digit numbers have all their digits the same?
+a: 9
+h: Can the digit be 0?
+s: 111, 222, up to 999: 9 numbers.
+q: 4 boys and 3 girls line up, with a girl at each end. How many ways are there?
+a: 720
+h: Fill the ends first.
+s: \(3\cdot2=6\) ways for the ends and \(5!=120\) for the middle: \(6\cdot120=720\).
+set: Practice 2
+q: How many 4-letter codes from the letters A, B, C and D have at least one A? (Letters can repeat.)
+a: 175
+h: Subtract the codes with no A.
+s: \(4^4-3^4=256-81=175\).
+q: How many 3-digit numbers have a digit sum of 4?
+a: 10
+h: Go through the hundreds digit.
+s: Hundreds digit 1 gives 4 numbers, 2 gives 3, 3 gives 2 and 4 gives 1: 10 in all.
+q: How many even 3-digit numbers can be made from the digits 1, 2, 3, 4 and 5 with no digit repeated?
+a: 24
+h: Choose the units digit first.
+s: 2 choices for the units digit, then \(4\cdot3\): \(2\cdot4\cdot3=24\).
+q: 6 kids line up. Zoe refuses to be first. How many ways are there?
+a: 600
+h: Subtract the lines with Zoe first.
+s: \(720-120=600\).
+q: 3 math books and 4 art books are lined up with all the math books together. All 7 books are different. How many ways are there?
+a: 720
+h: Treat the math books as one block.
+s: The block and 4 art books can go in \(5!=120\) ways, and the math books in \(3!=6\) ways: 720.
+set: Practice 3
+q: How many 3-digit numbers have exactly one digit equal to 6?
+a: 225
+h: Split into cases by where the 6 is.
+s: 6 first: \(9\cdot9=81\). In the middle: \(8\cdot9=72\). Last: 72. The total is 225.
+q: In how many ways can you make 25 cents using pennies, nickels and dimes?
+a: 12
+h: Go through the number of dimes.
+s: 0 dimes: 6 ways. 1 dime: 4 ways. 2 dimes: 2 ways. The total is 12.
+q: 4 boys and 4 girls line up so that boys and girls alternate. How many ways are there?
+a: 1152
+h: Who can be first?
+s: 2 ways to pick who starts, then \(4!\cdot4!=576\): \(2\cdot576=1152\).
+q: How many 4-digit numbers have no digit larger than 5 and no 0?
+a: 625
+h: Which digits are allowed?
+s: There are 5 choices for each digit: \(5^4=625\).
+q: How many 4-digit numbers have at least two digits the same?
+a: 4464
+h: Subtract the numbers with four different digits.
+s: \(9000-9\cdot9\cdot8\cdot7=9000-4536=4464\).
+set: Mixed
+q: A code has 3 digits, and no two neighboring digits are the same. It can start with 0. How many codes are possible?
+a: 810
+h: Each digit only has to differ from the one before it.
+s: \(10\cdot9\cdot9=810\).
+q: A club of 10 picks a president and a treasurer. Lin and Omar refuse to serve together. How many ways are there?
+a: 88
+h: Subtract the ways with both of them.
+s: \(10\cdot9-2=88\).
+q: Four flags hang in a row. Each is red, white or blue, and flags next to each other must be different colors. How many ways are there?
+a: 24
+h: Choose the flags from left to right.
+s: \(3\cdot2\cdot2\cdot2=24\).
+q: Two dice, one red and one blue, are rolled. In how many ways can the numbers differ by exactly 2?
+a: 8
+h: List the pairs, then count both orders.
+s: The pairs are 1-3, 2-4, 3-5 and 4-6. Each can happen 2 ways, so 8.
+q: How many 3-digit numbers have an odd digit sum?
+a: 450
+h: For any first two digits, how many last digits work?
+s: The last digit has 5 choices every time: \(9\cdot10\cdot5=450\).
+set: Challenge
+q: How many 5-digit numbers read the same forwards and backwards and are even?
+a: 400
+h: The last digit equals the first digit.
+s: The first digit is 2, 4, 6 or 8, and the next two can be anything: \(4\cdot10\cdot10=400\).
+q: 5 kids line up. Ana must stand somewhere in front of Ben, not always right in front. How many ways are there?
+a: 60
+h: Swap Ana and Ben in any lineup.
+s: Exactly half of the \(5!=120\) lineups have Ana first, so 60.
+q: How many 3-digit multiples of 5 have three different digits?
+a: 136
+h: Use two cases for the last digit.
+s: Ending in 0: \(9\cdot8=72\). Ending in 5: \(8\cdot8=64\). The total is 136.
+q: 3 couples sit in a row of 6 chairs, and each couple sits together. How many ways are there?
+a: 48
+h: Treat each couple as a block.
+s: \(3!=6\) ways to order the couples and \(2^3=8\) ways to order the people inside them: 48.
+q: How many integers from 1 to 999 have the digit 3 at least once?
+a: 271
+h: Write the numbers as 000 to 999.
+s: \(1000-9^3=1000-729=271\).
 
 @ch 3
 title: Correcting for Overcounting
 pages: 49–64
-rev: 62
+rev: 63
 sec: Introduction; Permutations with Repeated Elements; Counting Pairs of Items; Counting with Symmetries
+bk: 3.2|1|5|52; 3.3|1|5|57; 3.4|1|5|61–62; RE|11|20|63–64; CH|21|28|64
 hook: Sometimes the easiest way to count is to overcount on purpose, then divide out the extras.
 idea: Repeated letters :: To arrange a word with repeated letters, count as if every letter were different, then divide by the ways to shuffle each repeated letter: \(\frac{n!}{a!\,b!\cdots}\).
 eg: How many ways can you arrange the letters of BOOK? >> \(\frac{4!}{2!}=12\), dividing by \(2!\) for the two O's.
@@ -287,6 +506,7 @@ step: The three A's can be shuffled \(3!=6\) ways without changing anything, so 
 step: The two N's can be swapped, so divide by 2.
 step: \(\frac{720}{6\cdot2}=60\).
 warn: Only divide when every arrangement is overcounted the same number of times.
+set: Quick check
 q: How many ways can you arrange the letters of LEVEL?
 a: 30
 h: Two L's and two E's.
@@ -307,12 +527,97 @@ q: In a tournament, each of 8 teams plays every other team exactly once. How man
 a: 28
 h: Each game is a pair of teams.
 s: \(\frac{8\cdot7}{2}=28\).
+set: Practice 1
+q: How many ways can you arrange the letters of the word EGGS?
+a: 12
+h: Two letters are the same.
+s: \(\frac{4!}{2!}=12\).
+q: How many ways can you arrange the letters of the word TATTOO?
+a: 60
+h: There are 3 T's and 2 O's.
+s: \(\frac{6!}{3!\,2!}=\frac{720}{12}=60\).
+q: 12 people are at a party, and each pair shakes hands once. How many handshakes are there?
+a: 66
+h: Each handshake is counted twice in \(12\cdot11\).
+s: \(\frac{12\cdot11}2=66\).
+q: In how many ways can 7 people sit at a round table, if rotations count as the same?
+a: 720
+h: Divide by the number of rotations.
+s: \(\frac{7!}7=6!=720\).
+q: How many diagonals does an octagon have?
+a: 20
+h: Each corner connects to 5 others with a diagonal.
+s: \(\frac{8\cdot5}2=20\).
+set: Practice 2
+q: How many ways can you arrange the digits 1, 1, 2, 2, 3?
+a: 30
+h: Divide for each repeated digit.
+s: \(\frac{5!}{2!\,2!}=30\).
+q: In how many ways can you choose 2 different flavors from 9?
+a: 36
+h: The order doesn't matter.
+s: \(\frac{9\cdot8}2=36\).
+q: In how many ways can you arrange 3 identical red flags and 4 identical green flags in a row?
+a: 35
+h: Divide \(7!\) twice.
+s: \(\frac{7!}{3!\,4!}=35\).
+q: 5 different keys go on a round key ring. Rotating or flipping the ring makes no difference. How many arrangements are there?
+a: 12
+h: There are 5 rotations, and each can be flipped.
+s: \(\frac{5!}{5\cdot2}=12\).
+q: In a chess club, every player played every other player once. There were 28 games. How many players were there?
+a: 8
+h: Solve \(\frac{n(n-1)}2=28\).
+s: \(n(n-1)=56=8\cdot7\), so \(n=8\).
+set: Mixed
+q: How many different 6-digit numbers can be made from the digits 2, 2, 2, 5, 5 and 7?
+a: 60
+h: Divide by the repeats.
+s: \(\frac{6!}{3!\,2!}=60\).
+q: How many ways can you arrange the letters of the word PEPPER?
+a: 60
+h: There are 3 P's and 2 E's.
+s: \(\frac{6!}{3!\,2!}=60\).
+q: A league has 10 teams. Each pair plays 3 games. How many games are played in all?
+a: 135
+h: Count the pairs first.
+s: There are \(\frac{10\cdot9}2=45\) pairs, and \(45\cdot3=135\).
+q: 6 people sit at a round table. Kai and Lu must sit next to each other. Rotations count as the same. How many ways are there?
+a: 48
+h: Treat the two as one block.
+s: 5 units go around in \(4!=24\) ways, and the pair can swap: 48.
+q: At a meeting, each of 5 girls shakes hands with each of 7 boys. Nobody else shakes hands. How many handshakes are there?
+a: 35
+h: Is any handshake counted twice?
+s: Each girl shakes 7 hands: \(5\cdot7=35\). Nothing is counted twice.
+set: Challenge
+q: How many ways can you arrange the letters of the word SEEDS so that the two E's are not next to each other?
+a: 18
+h: Subtract the ways with EE together.
+s: All: \(\frac{5!}{2!\,2!}=30\). With EE as a block: \(\frac{4!}{2!}=12\). \(30-12=18\).
+q: 4 married couples are at a party. Everyone shakes hands with everyone except their own partner. How many handshakes are there?
+a: 24
+h: Take away the couples.
+s: \(\frac{8\cdot7}2-4=24\).
+q: How many ways can you arrange the letters of the word COFFEE so that both F's come before both E's?
+a: 30
+h: Pick places for C and O. The rest are forced.
+s: C has 6 places and O has 5. The other four places must be F, F, E, E in order. \(6\cdot5=30\).
+q: In how many ways can 3 boys and 3 girls sit at a round table so that boys and girls alternate? Rotations count as the same.
+a: 12
+h: Seat one boy first.
+s: Seat one boy to fix the rotation. The other boys go in \(2!=2\) ways and the girls in \(3!=6\) ways: 12.
+q: A polygon has 35 diagonals. How many sides does it have?
+a: 10
+h: Solve \(\frac{n(n-3)}2=35\).
+s: \(n(n-3)=70=10\cdot7\), so \(n=10\).
 
 @ch 4
 title: Committees and Combinations
 pages: 65–80
-rev: 76
+rev: 77
 sec: Introduction; Committee Forming; How to Compute Combinations; Our First Combinatorial Identity
+bk: 4.2|1|6|68; 4.3|1|5|72; 4.4|1|4|75–76; RE|11|17|77–78; CH|18|25|78–79
 hook: Picking a team of 3 from your friends doesn't care who was picked first. That's a combination.
 idea: When order doesn't matter :: The number of ways to choose \(k\) things from \(n\), when order doesn't matter, is written \(\binom nk\) and read "\(n\) choose \(k\)".
 eg: How many ways can you choose 2 pizza toppings from 4? >> List them: AB, AC, AD, BC, BD, CD. That's \(\binom42=6\).
@@ -325,6 +630,7 @@ step: If order mattered: \(10\cdot9\cdot8\cdot7=5040\).
 step: Each committee got counted once for every order of its 4 members: \(4!=24\) times.
 step: \(\frac{5040}{24}=210\), which is \(\binom{10}{4}\).
 warn: Ask: does order matter? President and vice president is a permutation. A committee is a combination.
+set: Quick check
 q: Compute \(\binom82\).
 a: 28
 h: \(\frac{8\cdot7}{2}\).
@@ -345,13 +651,98 @@ q: A team needs 3 boys chosen from 6 and 2 girls chosen from 5. How many teams a
 a: 200
 h: Choose the boys, choose the girls, then multiply.
 s: \(\binom63\cdot\binom52=20\cdot10=200\).
+set: Practice 1
+q: Compute \(\dbinom{10}{3}\).
+a: 120
+h: Three factors on top, \(3!\) on the bottom.
+s: \(\frac{10\cdot9\cdot8}6=120\).
+q: Compute \(\dbinom{15}{14}\).
+a: 15
+h: Choosing 14 is the same as leaving out 1.
+s: \(\binom{15}{14}=\binom{15}1=15\).
+q: In how many ways can you choose 3 colors from 7?
+a: 35
+h: The order doesn't matter.
+s: \(\binom73=35\).
+q: What is \(\dbinom{9}{0}\)?
+a: 1
+h: In how many ways can you choose nothing?
+s: There is 1 way to choose nothing.
+q: \(\dbinom{11}{4}=\dbinom{11}{k}\) and \(k\ne4\). What is \(k\)?
+a: 7
+h: Choosing 4 leaves out the rest.
+s: \(11-4=7\).
+set: Practice 2
+q: A teacher picks 4 of 12 students for a trip. In how many ways can this be done?
+a: 495
+h: Use \(\frac{12\cdot11\cdot10\cdot9}{4!}\).
+s: \(\frac{11880}{24}=495\).
+q: A pizza shop has 8 toppings. How many pizzas have exactly 5 different toppings?
+a: 56
+h: Choose the 3 toppings to leave off.
+s: \(\binom85=\binom83=56\).
+q: In how many ways can you choose 2 of 6 novels and 2 of 5 comics?
+a: 150
+h: Do each choice, then multiply.
+s: \(15\cdot10=150\).
+q: \(\dbinom n2=55\). What is \(n\)?
+a: 11
+h: Solve \(n(n-1)=110\).
+s: \(11\cdot10=110\), so \(n=11\).
+q: Which of these counts the ways to pick a captain and a co-captain from 9 players?
+c: *\(9\cdot8\) || \(\dbinom92\) || \(9^2\) || \(\dbinom97\)
+h: Are the two jobs different?
+s: The jobs are different, so the order matters: \(9\cdot8=72\).
+set: Mixed
+q: 9 points lie on a circle. How many segments connect two of them?
+a: 36
+h: Each pair of points makes one segment.
+s: \(\binom92=36\).
+q: A deck has 10 cards numbered 1 to 10. How many 3-card hands contain the 7?
+a: 36
+h: The 7 is already chosen. Pick the rest.
+s: Choose 2 more from 9: \(\binom92=36\).
+q: A coach picks 5 starters from 9 players, and Jo must be one of them. How many ways are there?
+a: 70
+h: Pick the other starters.
+s: \(\binom84=70\).
+q: A club has 7 members. How many groups of 2 or 3 members can be made?
+a: 56
+h: Add the two cases.
+s: \(21+35=56\).
+q: A committee of 3 is chosen from 9 people, and then one of the 3 is made chair. How many ways are there?
+a: 252
+h: Choose the group first.
+s: \(\binom93\cdot3=84\cdot3=252\).
+set: Challenge
+q: Compute \(\dbinom{20}{3}-\dbinom{19}{3}\).
+a: 171
+h: Count the groups that contain one special person.
+s: These are the groups of 3 that contain person 20: \(\binom{19}2=171\).
+q: How many groups of 4 can be made from 10 people if Ann and Bob can't both be in the group?
+a: 182
+h: Subtract the groups with both.
+s: \(\binom{10}4-\binom82=210-28=182\).
+q: 10 lines are drawn in a plane. No two are parallel and no three meet at one point. How many crossing points are there?
+a: 45
+h: Each pair of lines crosses once.
+s: \(\binom{10}2=45\).
+q: For what \(n\) is \(\dbinom n3=2\dbinom n2\)?
+a: 8
+h: Write both sides out and cancel \(n(n-1)\).
+s: \(\frac{n-2}6=1\), so \(n=8\). Check: \(56=2\cdot28\).
+q: 5 cards are dealt from a deck with 6 red and 6 black cards. How many hands have exactly 3 red cards?
+a: 300
+h: Choose the red cards, then the black cards.
+s: \(\binom63\binom62=20\cdot15=300\).
 
 @ch 5
 title: More With Combinations
 pages: 81–96
-rev: 92
+rev: 93
 widget: grid
 sec: Introduction; Paths on a Grid; More Committee-type Problems; Distinguishability
+bk: 5.2|1|3|83; 5.3|1|5|88; 5.4|1|3|91–92; RE|10|16|93–94; CH|17|26|94–95
 hook: Walk from one corner of a city grid to the other, going only right or up. How many routes are there? Combinations know.
 idea: Paths on a grid :: A path with \(m\) steps right and \(n\) steps up has \(m+n\) steps in total. Choose which \(m\) of them go right: \(\binom{m+n}{m}\).
 eg: How many paths go 3 right and 2 up? >> \(\binom52=10\).
@@ -364,6 +755,7 @@ step: Choose the seniors: \(\binom52=10\).
 step: Choose the juniors: \(\binom42=6\).
 step: Multiply: \(10\cdot6=60\).
 warn: Always ask whether the objects are identical or different. 5 identical balls go into 2 boxes in 6 ways, but 5 different balls go in \(2^5=32\) ways.
+set: Quick check
 q: How many paths go from \((0,0)\) to \((4,3)\) using only steps right and up?
 a: 35
 h: 7 steps, and 3 of them go up.
@@ -384,12 +776,98 @@ q: 6 identical cookies are shared among 3 kids, and each kid gets at least one. 
 a: 10
 h: Hand out one cookie to each kid first.
 s: 3 cookies are left for 3 kids: \(\binom52=10\).
+set: Practice 1
+q: How many paths go from \((0,0)\) to \((5,2)\) with steps right and up only?
+a: 21
+h: How many steps are there, and how many go up?
+s: There are 7 steps, and 2 go up: \(\binom72=21\).
+q: A committee of 3 is chosen from 6 women and 4 men. How many committees are all women?
+a: 20
+h: Choose only from the women.
+s: \(\binom63=20\).
+q: A committee of 4 is chosen from 5 women and 5 men. How many have 2 of each?
+a: 100
+h: Choose the women, then the men.
+s: \(10\cdot10=100\).
+q: In how many ways can 4 identical balls go into 2 different boxes? A box can be empty.
+a: 5
+h: Look at how many go in the first box.
+s: The first box can hold 0, 1, 2, 3 or 4, so there are 5 ways.
+q: In how many ways can 4 different balls go into 2 different boxes? A box can be empty.
+a: 16
+h: Each ball picks a box.
+s: \(2^4=16\).
+set: Practice 2
+q: How many right-and-up paths go from \((1,1)\) to \((5,4)\)?
+a: 35
+h: How far right and how far up?
+s: 4 right and 3 up: \(\binom73=35\).
+q: How many right-and-up paths from \((0,0)\) to \((4,3)\) pass through \((2,1)\)?
+a: 18
+h: Split the path into two parts.
+s: \(\binom31\cdot\binom42=3\cdot6=18\).
+q: A group of 3 is chosen from 5 cats and 4 dogs. How many groups have at least one dog?
+a: 74
+h: Subtract the groups with no dogs.
+s: \(\binom93-\binom53=84-10=74\).
+q: 7 identical pencils are shared among 4 kids. A kid may get none. How many ways are there?
+a: 120
+h: Use 7 stars and 3 bars.
+s: \(\binom{10}3=120\).
+q: 8 identical coins go into 3 different jars with at least 1 coin in each. How many ways are there?
+a: 21
+h: Put 1 coin in each jar first.
+s: 5 coins are left, with 2 bars: \(\binom72=21\).
+set: Mixed
+q: A robot walks from \((0,0)\) to \((3,3)\) with steps right and up, but the point \((1,1)\) is blocked. How many paths are there?
+a: 8
+h: Subtract the paths through \((1,1)\).
+s: \(\binom63-\binom21\binom42=20-12=8\).
+q: A jury of 5 is chosen from 6 men and 6 women. How many juries have more women than men?
+a: 396
+h: Can there be a tie? Use symmetry.
+s: No tie is possible with 5 people, so it is half of \(\binom{12}5=792\), which is 396.
+q: You buy 5 donuts from a shop with 3 kinds. Only the number of each kind matters. How many ways are there?
+a: 21
+h: Use stars and bars.
+s: 5 stars and 2 bars: \(\binom72=21\).
+q: In how many ways can 5 identical stickers be split into 2 piles that look the same, with no empty pile?
+a: 2
+h: Only the sizes matter.
+s: The sizes are 1 and 4 or 2 and 3, so there are 2 ways.
+q: From 4 juniors and 6 seniors, a team of 4 needs at least 3 seniors. How many teams are there?
+a: 95
+h: Use two cases: 3 seniors or 4 seniors.
+s: \(\binom63\cdot4+\binom64=80+15=95\).
+set: Challenge
+q: How many solutions does \(x+y+z=10\) have in positive integers?
+a: 36
+h: Choose 2 of the 9 gaps between 10 stars.
+s: \(\binom92=36\).
+q: How many solutions in non-negative integers does \(a+b+c\le4\) have?
+a: 35
+h: Add a fourth variable for what is left over.
+s: \(a+b+c+d=4\) has \(\binom73=35\) solutions.
+q: How many right-and-up paths from \((0,0)\) to \((4,4)\) never go above the line \(y=x\)?
+a: 14
+h: Count the paths to each point, and write the numbers on a grid.
+s: Adding up the grid and leaving out points above the line gives 1, 1, 2, 5 and 14 along the diagonal, so 14.
+q: In how many ways can 6 different toys be given to 3 kids so that each kid gets exactly 2?
+a: 90
+h: Choose toys for the first kid, then the second.
+s: \(\binom62\binom42=15\cdot6=90\).
+q: In how many ways can 5 different books go into 2 identical boxes, with no empty box?
+a: 15
+h: First pretend the boxes are different.
+s: \(2^5-2=30\) ways with different boxes. The boxes are the same, so divide by 2: 15.
 
 @ch 6
 title: Some Harder Counting Problems
 pages: 97–110
-rev: 108
+rev: 109
+after: The book has no Review Problems for this chapter. After the quizzes, go on to its Challenge Problems, starting on page 109.
 sec: Introduction; Problems
+bk: CH|8|20|109–110
 hook: Time to mix and match: every tool you've learned, sometimes all in one problem.
 idea: Pick the right tool :: Ask three questions. Does order matter? Are there restrictions? Is it easier to count the opposite?
 eg: How many ways can you choose 2 different numbers from 1 to 10 so that their sum is even? >> Both even: \(\binom52=10\). Both odd: \(\binom52=10\). Total: 20.
@@ -402,6 +880,7 @@ step: Choose the hearts: \(\binom{13}{3}=286\).
 step: The other 2 cards come from the 39 non-hearts: \(\binom{39}{2}=741\).
 step: Multiply: \(286\cdot741=211{,}926\).
 warn: "Exactly 3" and "at least 3" are different questions. Read carefully!
+set: Quick check
 q: A 3-by-3 board of squares is drawn with 4 horizontal and 4 vertical lines. How many rectangles of any size are there?
 a: 36
 h: A rectangle is 2 horizontal lines and 2 vertical lines.
@@ -422,6 +901,90 @@ q: How many ways can 4 people be split into 2 pairs?
 a: 3
 h: Who is the first person's partner?
 s: Person A has 3 choices of partner, and then the other pair is fixed: 3.
+set: Practice 1
+q: How many squares of all sizes are in a 3-by-3 grid of small squares?
+a: 14
+h: Count each size on its own.
+s: \(9+4+1=14\).
+q: How many 3-digit numbers have digits in strictly decreasing order, like 641?
+a: 120
+h: Choose the digits. How many orders work?
+s: Any 3 different digits can be put in just one decreasing order: \(\binom{10}3=120\).
+q: 7 points lie on a circle. How many quadrilaterals have all 4 corners at these points?
+a: 35
+h: Any 4 points work.
+s: \(\binom74=35\).
+q: In how many ways can 6 people be split into a group of 4 and a group of 2?
+a: 15
+h: Choosing one group decides the other.
+s: \(\binom62=15\).
+q: Two different numbers from 1 to 12 have a product that is odd. How many such pairs are there?
+a: 15
+h: Both numbers must be odd.
+s: There are 6 odd numbers: \(\binom62=15\).
+set: Practice 2
+q: How many rectangles of any size are in a 2-by-4 grid of small squares?
+a: 30
+h: Choose 2 horizontal lines and 2 vertical lines.
+s: \(\binom32\binom52=3\cdot10=30\).
+q: In how many ways can 6 people be split into 3 pairs?
+a: 15
+h: The first person picks a partner, then the next free person picks.
+s: \(5\cdot3\cdot1=15\).
+q: How many ways can you choose 3 different numbers from 1 to 9 so that their sum is even?
+a: 44
+h: How many of the three can be odd?
+s: All even: \(\binom43=4\). Two odd and one even: \(\binom52\cdot4=40\). The total is 44.
+q: How many 5-letter arrangements of A, B, C, D, E have A before B and B before C? They don't have to be next to each other.
+a: 20
+h: In how many orders can A, B and C appear?
+s: Only 1 of the \(3!=6\) orders of A, B and C works: \(\frac{120}6=20\).
+q: How many 5-card hands from a 52-card deck have 4 aces?
+a: 48
+h: What is left to choose?
+s: The fifth card can be any of the other 48.
+set: Mixed
+q: A bookshelf has 5 different red books and 2 different blue books. The blue books can't be next to each other. In how many ways can the 7 books be lined up?
+a: 3600
+h: Subtract the ways with the blue books together.
+s: \(7!-2\cdot6!=5040-1440=3600\).
+q: 4 points are on one line and 3 points are on a parallel line. How many triangles have corners at these points?
+a: 30
+h: Three points on the same line don't make a triangle.
+s: \(\binom73-\binom43-\binom33=35-4-1=30\).
+q: A dance has 5 boys and 5 girls. In how many ways can they form 5 boy-girl pairs?
+a: 120
+h: Let the boys pick one at a time.
+s: \(5!=120\).
+q: A bag has 4 different red marbles and 5 different green marbles. In how many ways can you take 3 marbles that are not all the same color?
+a: 70
+h: Subtract the ones with a single color.
+s: \(84-4-10=70\).
+q: 8 kids are split into 2 equal teams that have no names. In how many ways can this be done?
+a: 35
+h: Each split is counted twice in \(\binom84\).
+s: \(\frac{70}2=35\).
+set: Challenge
+q: How many triangles of any size have all three corners on the points of a 3-by-3 square grid of dots?
+a: 76
+h: Subtract the sets of 3 points on one line.
+s: There are \(\binom93=84\) sets of 3 dots, and 8 of them are on a line. \(84-8=76\).
+q: How many 4-digit numbers have a digit sum of 34?
+a: 10
+h: The largest possible sum is 36.
+s: The digits are 9, 9, 9, 7 (4 orders) or 9, 9, 8, 8 (6 orders), so 10.
+q: Every pair of 8 points on a circle is joined by a segment. No three segments meet at one point inside the circle. How many crossing points are inside?
+a: 70
+h: Which points decide a crossing?
+s: Each choice of 4 points gives exactly one crossing: \(\binom84=70\).
+q: How many 6-letter arrangements of the letters AAABBB have no three A's in a row?
+a: 16
+h: Subtract the ones with AAA together.
+s: \(\binom63=20\), and AAA as a block with 3 B's gives 4. \(20-4=16\).
+q: How many 3-digit numbers have a middle digit larger than both of the other digits?
+a: 240
+h: Go through the middle digit \(m\).
+s: The first digit has \(m-1\) choices and the last has \(m\). Adding \(m(m-1)\) for \(m\) from 2 to 9 gives 240.
 
 @ch 7
 title: Introduction to Probability
@@ -429,6 +992,7 @@ pages: 111–122
 rev: 120
 widget: dice
 sec: Introduction; Basic Probability; Equally Likely Outcomes; Counting Techniques in Probability Problems
+bk: 7.2|1|3|114–115; 7.3|1|4|117–118; 7.4|1|6|119–120; RE|11|17|120–121; CH|18|24|121–122
 hook: Probability turns "maybe" into a number between 0 and 1.
 idea: What probability is :: When all outcomes are equally likely, the probability is the number of successful outcomes divided by the total number of outcomes.
 eg: What is the probability that a die shows a number greater than 4? >> 5 and 6 succeed: \(\frac26=\frac13\).
@@ -441,6 +1005,7 @@ step: There are \(2^3=8\) equally likely outcomes.
 step: Exactly 2 heads: HHT, HTH, THH. That's 3.
 step: Probability: \(\frac38\).
 warn: The sums 2 through 12 are 11 outcomes, but they are not equally likely. So the probability of a sum of 7 is not \(\frac{1}{11}\).
+set: Quick check
 q: You draw a card from a standard 52-card deck. What is the probability that it is a king? (Give a fraction.)
 a: 1/13
 h: There are 4 kings.
@@ -461,12 +1026,97 @@ q: Two people are picked at random from 3 boys and 3 girls. What is the probabil
 a: 3/5
 h: Total pairs: \(\binom62\).
 s: \(\frac{3\cdot3}{15}=\frac{9}{15}=\frac35\).
+set: Practice 1
+q: A letter is picked at random from the word SUMMER. What is the probability that it is an M?
+a: 1/3
+h: How many of the letters are M?
+s: \(\frac26=\frac13\).
+q: You roll one die. What is the probability that the number is prime?
+a: 1/2
+h: 1 is not prime.
+s: 2, 3 and 5 are prime: \(\frac36=\frac12\).
+q: Two coins are flipped. What is the probability that both show heads?
+a: 1/4
+h: List the four outcomes.
+s: HH is 1 of 4 outcomes: \(\frac14\).
+q: Two dice are rolled. What is the probability that the sum is 5?
+a: 1/9
+h: List the pairs.
+s: \((1,4),(2,3),(3,2),(4,1)\): \(\frac4{36}=\frac19\).
+q: A number from 1 to 20 is picked at random. What is the probability that it is a multiple of 6?
+a: 3/20
+h: List the multiples.
+s: 6, 12 and 18: \(\frac3{20}\).
+set: Practice 2
+q: Two dice are rolled. What is the probability that the two numbers are the same?
+a: 1/6
+h: How many doubles are there?
+s: \(\frac6{36}=\frac16\).
+q: 3 coins are flipped. What is the probability that all three match?
+a: 1/4
+h: There are 8 outcomes.
+s: HHH and TTT: \(\frac28=\frac14\).
+q: 2 of 5 cards, numbered 1 to 5, are drawn at random. What is the probability that both are odd?
+a: 3/10
+h: Count pairs of odd cards.
+s: \(\frac{\binom32}{\binom52}=\frac3{10}\).
+q: 4 people, including Eli, line up in random order. What is the probability that Eli is last?
+a: 1/4
+h: Is any place more likely for Eli?
+s: All 4 places are equally likely: \(\frac14\).
+q: A bag has 4 red and 6 white marbles. 2 are taken at random. What is the probability that both are red?
+a: 2/15
+h: Use combinations.
+s: \(\frac{\binom42}{\binom{10}2}=\frac6{45}=\frac2{15}\).
+set: Mixed
+q: A 3-digit number is picked at random. What is the probability that all its digits are different?
+a: 18/25
+h: Count the numbers with different digits.
+s: \(\frac{9\cdot9\cdot8}{900}=\frac{648}{900}=\frac{18}{25}\).
+q: A committee of 3 is chosen at random from 5 teachers and 3 parents. What is the probability that it has exactly 1 parent?
+a: 15/28
+h: Choose the parent and the teachers.
+s: \(\frac{3\cdot\binom52}{\binom83}=\frac{30}{56}=\frac{15}{28}\).
+q: Two dice are rolled. What is the probability that at least one shows a 6?
+a: 11/36
+h: How many pairs have no 6?
+s: \(36-25=11\) pairs have a 6: \(\frac{11}{36}\).
+q: The letters of the word MATH are arranged at random. What is the probability that the A comes first?
+a: 1/4
+h: Each letter is equally likely to be first.
+s: \(\frac14\).
+q: A spinner has 8 equal parts numbered 1 to 8. What is the probability of a number that is even or greater than 5?
+a: 5/8
+h: List the numbers that work, once each.
+s: 2, 4, 6, 7 and 8 work: \(\frac58\).
+set: Challenge
+q: 3 dice are rolled. What is the probability that the sum is 5?
+a: 1/36
+h: Which triples add to 5?
+s: 1, 1, 3 (3 orders) and 1, 2, 2 (3 orders): \(\frac6{216}=\frac1{36}\).
+q: 2 different numbers are picked at random from 1 to 10. What is the probability that they are consecutive?
+a: 1/5
+h: How many consecutive pairs are there?
+s: \(\frac9{45}=\frac15\).
+q: 5 people sit in a row in random order. What is the probability that Ann and Bo sit next to each other?
+a: 2/5
+h: Treat them as a block.
+s: \(\frac{2\cdot4!}{5!}=\frac25\).
+q: 3 corners of a regular hexagon are picked at random. What is the probability that they make an equilateral triangle?
+a: 1/10
+h: How many equilateral triangles are there?
+s: There are 2 out of \(\binom63=20\): \(\frac1{10}\).
+q: A 4-digit code is chosen at random from 0000 to 9999. What is the probability that the digits are in strictly increasing order?
+a: 21/1000
+h: Choose the 4 digits. There is one order that works.
+s: \(\frac{\binom{10}4}{10000}=\frac{210}{10000}=\frac{21}{1000}\).
 
 @ch 8
 title: Basic Probability Techniques
 pages: 123–144
-rev: 141
+rev: 142
 sec: Introduction; Probability and Addition; Complementary Probabilities; Probability and Multiplication; Probability with Dependent Events; Shooting Stars – a hard problem
+bk: 8.2|1|7|128; 8.3|1|5|130; 8.4|1|5|135–136; 8.5|1|6|137–138; RE|17|27|142; CH|28|37|143–144
 hook: Three rules do most of the work: add for "or", multiply for "and", and subtract from 1 for "at least one".
 idea: Addition :: If \(A\) and \(B\) can't happen together, \(P(A\text{ or }B)=P(A)+P(B)\). If they can, subtract the overlap.
 eg: What is the probability that a die shows 1 or 6? >> \(\frac16+\frac16=\frac13\).
@@ -481,6 +1131,7 @@ step: Use the complement: find the probability of no 6 at all.
 step: No 6 on one roll: \(\frac56\). On all three rolls: \(\left(\frac56\right)^3=\frac{125}{216}\).
 step: At least one 6: \(1-\frac{125}{216}=\frac{91}{216}\).
 warn: Only multiply when the events are independent, or after you've adjusted the second probability for what already happened.
+set: Quick check
 q: You draw one card from a standard deck. What is the probability that it is a heart or a king?
 a: 4/13
 h: 13 hearts plus 4 kings, but one card is both.
@@ -501,12 +1152,119 @@ q: A player makes 70% of her free throws. What is the probability she makes two 
 a: 0.49
 h: Multiply.
 s: \(0.7\cdot0.7=0.49\).
+set: Practice 1
+q: One card is drawn from a 52-card deck. What is the probability that it is a queen or a king?
+a: 2/13
+h: A card can't be both.
+s: \(\frac1{13}+\frac1{13}=\frac2{13}\).
+q: The probability of rain is 0.35. What is the probability of no rain?
+a: 0.65
+h: The two probabilities add to 1.
+s: \(1-0.35=0.65\).
+q: A coin is flipped 5 times. What is the probability that every flip is heads?
+a: 1/32
+h: Multiply \(\frac12\) five times.
+s: \(\left(\frac12\right)^5=\frac1{32}\).
+q: A bag has 4 red and 5 blue marbles. You take 2, one at a time, and don't put the first back. What is the probability that both are red?
+a: 1/6
+h: How many red ones are left after the first?
+s: \(\frac49\cdot\frac38=\frac16\).
+q: A die is rolled and a coin is flipped. What is the probability of an even number and tails?
+a: 1/4
+h: The two are independent, so multiply.
+s: \(\frac12\cdot\frac12=\frac14\).
+set: Practice 2
+q: One card is drawn from a 52-card deck. What is the probability that it is red or an ace?
+a: 7/13
+h: Red aces are counted twice.
+s: \(\frac{26+4-2}{52}=\frac{28}{52}=\frac7{13}\).
+q: Two dice are rolled. What is the probability that the sum is not 7?
+a: 5/6
+h: Find the probability that it is 7.
+s: \(1-\frac16=\frac56\).
+q: Two dice are rolled. What is the probability that neither shows a 1?
+a: 25/36
+h: Each die misses with probability \(\frac56\).
+s: \(\frac56\cdot\frac56=\frac{25}{36}\).
+q: A drawer has 6 black and 4 white socks. You take 2 without looking. What is the probability that they match?
+a: 7/15
+h: Add the cases of two black and two white.
+s: \(\frac6{10}\cdot\frac59+\frac4{10}\cdot\frac39=\frac{30+12}{90}=\frac7{15}\).
+q: A spinner lands on red with probability \(\frac25\). It is spun twice. What is the probability of exactly one red?
+a: 12/25
+h: Red can come first or second.
+s: \(2\cdot\frac25\cdot\frac35=\frac{12}{25}\).
+set: Practice 3
+q: A die is rolled 2 times. What is the probability of at least one number less than 3?
+a: 5/9
+h: Find the probability of none.
+s: \(1-\left(\frac23\right)^2=\frac59\).
+q: 3 cards are dealt from a 52-card deck. The first two are hearts. What is the probability that the third is also a heart?
+a: 11/50
+h: How many cards are left, and how many are hearts?
+s: 11 hearts are left among 50 cards: \(\frac{11}{50}\).
+q: \(A\) and \(B\) are independent, with \(P(A)=\frac13\) and \(P(B)=\frac14\). What is the probability that at least one happens?
+a: 1/2
+h: Find the probability that neither happens.
+s: \(1-\frac23\cdot\frac34=\frac12\).
+q: \(P(A)=0.5\), \(P(B)=0.4\) and \(P(A\text{ and }B)=0.15\). What is \(P(A\text{ or }B)\)?
+a: 0.75
+h: Subtract the part counted twice.
+s: \(0.5+0.4-0.15=0.75\).
+q: A box has 3 good and 2 broken bulbs. You test bulbs one at a time without putting them back. What is the probability that the first broken one is the second one you test?
+a: 3/10
+h: The first is good and the second is broken.
+s: \(\frac35\cdot\frac24=\frac3{10}\).
+set: Mixed
+q: Ty hits a target with probability \(\frac34\) on each throw. What is the probability that he hits it on all 3 throws?
+a: 27/64
+h: Multiply.
+s: \(\left(\frac34\right)^3=\frac{27}{64}\).
+q: Bag 1 has 2 red and 3 blue marbles. Bag 2 has 4 red and 1 blue. A bag is picked by flipping a coin, and one marble is taken. What is the probability that it is red?
+a: 3/5
+h: Add the two cases.
+s: \(\frac12\cdot\frac25+\frac12\cdot\frac45=\frac35\).
+q: Two teams play until one wins 2 games. Each game is a 50-50 chance. What is the probability that they need a third game?
+a: 1/2
+h: When are they tied after 2 games?
+s: They need game 3 if they split the first two: \(\frac24=\frac12\).
+q: A light is green for 30 seconds, yellow for 5 and red for 25, over and over. You arrive at a random time. What is the probability that it is not red?
+a: 7/12
+h: How long is one full cycle?
+s: \(\frac{35}{60}=\frac7{12}\).
+q: The chance of rain is \(\frac12\) on Saturday and \(\frac13\) on Sunday, independently. What is the probability of rain on exactly one of the days?
+a: 1/2
+h: Add two cases.
+s: \(\frac12\cdot\frac23+\frac12\cdot\frac13=\frac12\).
+set: Challenge
+q: Two players take turns rolling a die. The first to roll a 6 wins. What is the probability that the first player wins?
+a: 6/11
+h: Call it \(p\). After two misses, the game starts over.
+s: \(p=\frac16+\frac{25}{36}p\), so \(\frac{11}{36}p=\frac16\) and \(p=\frac6{11}\).
+q: 4 people are in a room. What is the probability that at least two were born in the same month? Treat all 12 months as equally likely.
+a: 41/96
+h: Find the probability that all four are different.
+s: \(1-\frac{12\cdot11\cdot10\cdot9}{12^4}=1-\frac{55}{96}=\frac{41}{96}\).
+q: A bag has 5 marbles, and some are red. The probability that 2 marbles taken at random are both red is \(\frac35\). How many are red?
+a: 4
+h: There are \(\binom52=10\) pairs.
+s: 6 pairs must be red, and \(\binom42=6\), so 4 marbles are red.
+q: Three dice are rolled. What is the probability that all three numbers are different?
+a: 5/9
+h: Roll them one at a time.
+s: \(1\cdot\frac56\cdot\frac46=\frac59\).
+q: A coin is flipped until it lands heads. What is the probability that this takes an even number of flips?
+a: 1/3
+h: Add \(\frac14+\frac1{16}+\frac1{64}+\cdots\)
+s: It is a geometric series: \(\frac{1/4}{1-1/4}=\frac13\).
 
 @ch 9
 title: Think About It!
 pages: 145–152
-rev: 150
+rev: 151
+after: The book has no Review Problems for this chapter. After the quizzes, go on to its Challenge Problems, starting on page 151.
 sec: Introduction; Problems
+bk: CH|8|18|151–152
 hook: The cleverest probability problems often need one big idea, not long calculations.
 idea: Symmetry :: If two outcomes play exactly the same role, they are equally likely. Use that to skip the work.
 eg: 3 people each draw a straw, and one straw is short. Does it matter whether you draw first? >> No. By symmetry, everyone has the same chance: \(\frac13\).
@@ -519,6 +1277,7 @@ step: Compare your first 2 coins with your friend's 2. You're ahead or behind wi
 step: If you're ahead, you stay ahead. If you're behind, your third coin can at best tie, so you can't win. If you're tied, your third coin wins it with probability \(\frac12\).
 step: \(P=p+\frac t2\), and \(2p+t=1\), so \(P=\frac{2p+t}{2}=\frac12\).
 warn: Symmetry needs a real reason. Check that swapping the two outcomes truly changes nothing.
+set: Quick check
 q: Roll two dice. What is the probability that the first die shows a larger number than the second?
 a: 5/12
 h: Remove the ties, then use symmetry.
@@ -539,12 +1298,97 @@ q: Flip 10 coins. What is the probability of more heads than tails?
 a: 193/512
 h: Exactly 5 heads happens \(\frac{252}{1024}\) of the time. The rest splits evenly.
 s: \(\frac{1-\frac{252}{1024}}{2}=\frac{772}{2048}=\frac{193}{512}\).
+set: Practice 1
+q: A deck of 52 cards is shuffled. What is the probability that the 10th card is a spade?
+a: 1/4
+h: Is the 10th card any different from the first?
+s: Every position is equally likely to hold any card, so \(\frac{13}{52}=\frac14\).
+q: Ann, Bo and Cy line up in random order. What is the probability that Ann is ahead of Bo?
+a: 1/2
+h: Swap Ann and Bo in any lineup.
+s: Half of the lineups have Ann ahead, so \(\frac12\).
+q: A coin is flipped 7 times. What is the probability of more tails than heads?
+a: 1/2
+h: Can there be a tie?
+s: 7 is odd, so there are no ties. By symmetry it is \(\frac12\).
+q: 8 raffle tickets are in a hat, and 1 wins. You take the last ticket, after 7 others have picked. What is your probability of winning?
+a: 1/8
+h: Does the order of picking matter?
+s: Every ticket is equally likely to win, so it is \(\frac18\).
+q: A bag has 4 red, 3 green and 2 blue marbles. All are drawn one by one. What is the probability that the 5th one is green?
+a: 1/3
+h: Look at just the 5th marble.
+s: Any marble is equally likely to be 5th: \(\frac39=\frac13\).
+set: Practice 2
+q: Two dice are rolled. What is the probability that the first number is less than the second?
+a: 5/12
+h: Take away the ties, then use symmetry.
+s: \(\frac12\left(1-\frac16\right)=\frac5{12}\).
+q: You flip 4 coins and a friend flips 4 coins. The probability that you both get the same number of heads is \(\frac{35}{128}\). What is the probability that you get more?
+a: 93/256
+h: Split what is left evenly.
+s: \(\frac12\left(1-\frac{35}{128}\right)=\frac{93}{256}\).
+q: 5 kids, including Mo and Nia, stand in random order. What is the probability that Mo is somewhere ahead of Nia?
+a: 1/2
+h: The other kids don't matter.
+s: Swapping the two matches up the lineups, so it is \(\frac12\).
+q: The top 2 cards of a shuffled 52-card deck are turned over. What is the probability that they have the same suit?
+a: 4/17
+h: Turn over the first card. What must the second be?
+s: 12 of the other 51 cards match: \(\frac{12}{51}=\frac4{17}\).
+q: A random 3-digit number is chosen. What is the probability that its units digit is even?
+a: 1/2
+h: Only the last digit matters.
+s: 5 of the 10 last digits are even: \(\frac12\).
+set: Mixed
+q: 4 cards numbered 1 to 4 are shuffled and laid in a row. What is the probability that 1 is to the left of both 2 and 3?
+a: 1/3
+h: Look only at the order of 1, 2 and 3.
+s: Each of the three is equally likely to be the leftmost: \(\frac13\).
+q: Three dice are rolled. What is the probability that the sum is more than 10?
+a: 1/2
+h: Replace each number \(x\) with \(7-x\).
+s: A sum \(s\) turns into \(21-s\), so sums over 10 match sums of 10 or less. It is \(\frac12\).
+q: A random subset of \(\{1,2,3,4,5\}\) is chosen, with all 32 equally likely. What is the probability that it contains 3?
+a: 1/2
+h: Pair each subset with the one where 3 is switched in or out.
+s: Half of the subsets contain 3, so \(\frac12\).
+q: 6 people, including Raj and Sue, sit at a round table in random order. What is the probability that they sit next to each other?
+a: 2/5
+h: Seat Raj first.
+s: 2 of the other 5 seats are next to Raj: \(\frac25\).
+q: 6 people sit at a round table in random order. What is the probability that Raj and Sue sit directly across from each other?
+a: 1/5
+h: Seat Raj first.
+s: Only 1 of the other 5 seats is across: \(\frac15\).
+set: Challenge
+q: You flip 6 coins and a friend flips 5. What is the probability that you get more heads?
+a: 1/2
+h: You get either more heads or more tails than your friend. Can you get both?
+s: With one extra coin, exactly one of the two must happen. By symmetry it is \(\frac12\).
+q: 100 people board a plane with 100 seats. The first one sits in a random seat. Everyone after that takes their own seat if it is free, or a random free seat if not. What is the probability that the last person gets their own seat?
+a: 1/2
+h: Try it with 2 people, then 3.
+s: At every random choice, seat 1 and the last seat are equally likely to be taken first. So it is \(\frac12\).
+q: A 5-digit number is made by arranging 1, 2, 3, 4 and 5 at random. What is the probability that it is greater than 30,000 and odd?
+a: 7/20
+h: Count by the first digit.
+s: First digit 3 or 5 leaves 2 odd last digits each: 4. First digit 4 leaves 3. That is 7 of the \(5\cdot4=20\) first-last pairs: \(\frac7{20}\).
+q: A bag has 3 red and 4 blue marbles. They are drawn one by one until all the red ones are out. What is the probability that the bag is then empty?
+a: 3/7
+h: The bag is empty only if the last marble of all is red.
+s: The last marble is red with probability \(\frac37\).
+q: Two different numbers are picked at random from 1 to 9. What is the probability that the first is more than twice the second?
+a: 2/9
+h: Go through the second number.
+s: If the second is 1, 2, 3 or 4, the first has 7, 5, 3 or 1 choices: 16. There are 72 pairs, so \(\frac{16}{72}=\frac29\).
 
 @ch 10
 title: Geometric Probability
 pages: 153–164
 rev: 162
 sec: Introduction; Probability Using Lengths; Probability Using Areas
+bk: 10.2|1|5|156; 10.3|1|4|161–162; RE|7|14|162–163; CH|15|21|163–164
 hook: When the outcomes are points on a line or in a shape, probability becomes a ratio of lengths or areas.
 idea: Using lengths :: For a random point on a segment, \(P=\frac{\text{good length}}{\text{total length}}\).
 eg: Pick a random number from 0 to 10. What is the probability that it's more than 7? >> \(\frac{3}{10}\).
@@ -557,6 +1401,7 @@ step: The total window is 30 minutes long.
 step: You catch the bus only if it arrives between 8:10 and 8:20, a 10-minute window.
 step: Probability: \(\frac{10}{30}=\frac13\).
 warn: A random point means every equal-sized piece is equally likely. Use the same units for the good part and the whole.
+set: Quick check
 q: A random point is chosen on a segment from 0 to 12. What is the probability that it is within 2 of the number 6?
 a: 1/3
 h: From 4 to 8.
@@ -577,12 +1422,97 @@ q: Numbers \(x\) and \(y\) are each chosen at random from 0 to 2. What is the pr
 a: 1/8
 h: The good region is a triangle. The whole region is a 2-by-2 square.
 s: Triangle area \(\frac12\), square area 4: \(\frac{1/2}{4}=\frac18\).
+set: Practice 1
+q: A real number is picked at random from 0 to 20. What is the probability that it is less than 5?
+a: 1/4
+h: Compare the lengths.
+s: \(\frac5{20}=\frac14\).
+q: A point is picked at random on a 30 cm stick. What is the probability that it is within 3 cm of either end?
+a: 1/5
+h: There are two good pieces.
+s: \(\frac{3+3}{30}=\frac15\).
+q: A dart hits a random point of an 8-by-10 board. A 4-by-5 card is taped to it. What is the probability that the dart hits the card?
+a: 1/4
+h: Compare the areas.
+s: \(\frac{20}{80}=\frac14\).
+q: A circle of radius 2 is inside a circle of radius 6. A point is picked at random in the larger circle. What is the probability that it is in the smaller one?
+a: 1/9
+h: Areas go with the square of the radius.
+s: \(\frac{4\pi}{36\pi}=\frac19\).
+q: \(x\) and \(y\) are picked at random from 0 to 1. What is the probability that \(x<y\)?
+a: 1/2
+h: The line \(y=x\) cuts the square in half.
+s: By symmetry, it is \(\frac12\).
+set: Practice 2
+q: A real number \(x\) is picked at random from \(-4\) to 6. What is the probability that \(|x|<2\)?
+a: 2/5
+h: \(|x|<2\) means \(-2<x<2\).
+s: \(\frac4{10}=\frac25\).
+q: A real number \(x\) is picked at random from 0 to 5. What is the probability that \(x^2>9\)?
+a: 2/5
+h: When is \(x^2\) equal to 9?
+s: \(x\) must be more than 3: \(\frac25\).
+q: \(x\) and \(y\) are picked at random from 0 to 4. What is the probability that \(x>3\) and \(y<1\)?
+a: 1/16
+h: The region is a small square.
+s: \(\frac{1\cdot1}{16}=\frac1{16}\).
+q: A target has circles of radius 1, 2 and 3 with the same center. A dart hits the target at a random point. What is the probability that it lands between the circles of radius 1 and 2?
+a: 1/3
+h: Subtract the inner area.
+s: \(\frac{4\pi-\pi}{9\pi}=\frac39=\frac13\).
+q: \(x\) and \(y\) are picked at random from 0 to 6. What is the probability that \(x+y<4\)?
+a: 2/9
+h: The region is a triangle.
+s: The triangle has area \(\frac{4\cdot4}2=8\): \(\frac8{36}=\frac29\).
+set: Mixed
+q: A train stops at the station for 4 minutes at a random time that starts between 3:00 and 3:20. You arrive at exactly 3:10. What is the probability that the train is there?
+a: 1/5
+h: When must the train arrive for it to be there at 3:10?
+s: It must arrive between 3:06 and 3:10: \(\frac4{20}=\frac15\).
+q: A 12-inch string is cut at a random point. What is the probability that the longer piece is at least twice as long as the shorter one?
+a: 2/3
+h: Where can the cut be?
+s: The cut must be within 4 inches of an end: \(\frac8{12}=\frac23\).
+q: A coin of radius 1 lands with its center at a random point in a 6-by-6 square. What is the probability that the coin is completely inside the square?
+a: 4/9
+h: How close to an edge can the center be?
+s: The center must be in the middle 4-by-4 square: \(\frac{16}{36}=\frac49\).
+q: A point is picked at random inside a 10-by-10 square. What is the probability that it is more than 2 units from every side?
+a: 9/25
+h: What shape do those points make?
+s: They make a 6-by-6 square in the middle: \(\frac{36}{100}=\frac9{25}\).
+q: A bus comes every 15 minutes. You arrive at a random time. What is the probability that you wait less than 6 minutes?
+a: 2/5
+h: Think of your arrival in one 15-minute gap.
+s: You must arrive in the last 6 minutes of the gap: \(\frac6{15}=\frac25\).
+set: Challenge
+q: Two friends each arrive at a random time between noon and 1:00 and wait 20 minutes. What is the probability that they meet?
+a: 5/9
+h: Draw a square. Shade where \(|x-y|<20\).
+s: The two corner triangles make a 40-by-40 square: \(1-\left(\frac23\right)^2=\frac59\).
+q: \(x\) and \(y\) are picked at random from 0 to 1. What is the probability that \(y>2x\)?
+a: 1/4
+h: Draw the line \(y=2x\) in the square.
+s: It cuts off a triangle with base \(\frac12\) and height 1. The area is \(\frac14\).
+q: A point is picked at random inside an equilateral triangle. The midpoints of the sides are joined to make a smaller triangle in the middle. What is the probability that the point is in it?
+a: 1/4
+h: How many equal triangles are there?
+s: The segments make 4 equal triangles, so it is \(\frac14\).
+q: \(x\) is picked at random from 0 to 3, and \(y\) from 0 to 2. What is the probability that \(x>y\)?
+a: 2/3
+h: Find the area where \(x<y\).
+s: \(x<y\) is a triangle of area \(\frac{2\cdot2}2=2\) in a rectangle of area 6. \(1-\frac26=\frac23\).
+q: A stick is cut at two random points. What is the probability that the three pieces can form a triangle?
+a: 1/4
+h: Every piece must be shorter than half of the stick.
+s: Draw the two cuts as a point in a square. The region that works is two triangles with total area \(\frac14\).
 
 @ch 11
 title: Expected Value
 pages: 165–174
-rev: 171
+rev: 172
 sec: Introduction; Definition of Expected Value; Expected Value Problems; A Funky Game
+bk: 11.2|1|3|166; 11.3|1|6|169; 11.4|1|1|171; RE|6|13|172; CH|14|20|173
 hook: If you played a game thousands of times, how much would you win on average? That's expected value.
 idea: The definition :: Expected value is the sum of each value times its probability: \(E=\sum(\text{value})\cdot(\text{probability})\).
 eg: What is the expected roll of a fair die? >> \(\frac{1+2+3+4+5+6}{6}=3.5\).
@@ -595,6 +1525,7 @@ step: \(2\cdot\frac12=1\).
 step: \(6\cdot\frac13=2\) and \(12\cdot\frac16=2\).
 step: \(E=1+2+2=\$5\).
 warn: The expected value doesn't have to be a possible outcome. A die never shows 3.5.
+set: Quick check
 q: You flip 10 coins. What is the expected number of heads?
 a: 5
 h: Each coin contributes \(\frac12\).
@@ -615,6 +1546,90 @@ q: Draw one card. You win $10 for an ace and $1 for any other card. What is your
 a: 22/13
 h: 4 aces and 48 other cards.
 s: \(\frac{4\cdot10+48\cdot1}{52}=\frac{88}{52}=\frac{22}{13}\approx\$1.69\).
+set: Practice 1
+q: A coin pays $4 for heads and $10 for tails. What is the expected payout in dollars?
+a: 7
+h: Average the two equally likely amounts.
+s: \(\frac12\cdot4+\frac12\cdot10=7\).
+q: A bag has 3 cards marked 2 and 1 card marked 10. You pick one card. What is the expected value?
+a: 4
+h: Weigh each value by its probability.
+s: \(\frac34\cdot2+\frac14\cdot10=4\).
+q: You roll 4 dice. What is the expected sum?
+a: 14
+h: The expected value of one die is 3.5.
+s: \(4\cdot3.5=14\).
+q: You guess on 20 questions with 4 choices each. What is the expected number you get right?
+a: 5
+h: You get each one right with probability \(\frac14\).
+s: \(20\cdot\frac14=5\).
+q: A fair spinner has the numbers 1, 1, 2, 3 and 8. What is the expected value of one spin?
+a: 3
+h: Average the five numbers.
+s: \(\frac{1+1+2+3+8}5=3\).
+set: Practice 2
+q: A game pays $12 with probability \(\frac16\) and costs $3 to play. What is your expected gain, in dollars?
+a: -1
+h: Subtract the cost from the expected payout.
+s: \(12\cdot\frac16-3=-1\), so you lose $1 on average.
+q: You roll one die and win that many dollars if it is even, and nothing if it is odd. What is your expected win in dollars?
+a: 2
+h: Odd rolls count as 0.
+s: \(\frac{2+4+6}6=2\).
+q: A box has 5 red and 3 blue marbles. You take 4 without looking. What is the expected number of red ones?
+a: 5/2
+h: Each marble you take is red with probability \(\frac58\).
+s: \(4\cdot\frac58=\frac52\).
+q: A spinner gives 10 points with probability 0.2, 5 points with probability 0.5, and 0 points otherwise. What is the expected number of points?
+a: 4.5
+h: Multiply each value by its probability.
+s: \(10\cdot0.2+5\cdot0.5=4.5\).
+q: A die has faces 1, 2, 3, 4, 5 and \(n\). Its expected roll is 5. What is \(n\)?
+a: 15
+h: What must the faces add up to?
+s: They must add to \(6\cdot5=30\), and \(30-15=15\).
+set: Mixed
+q: A store gives a scratch card to each shopper. 1 card in 50 wins $20 and 1 in 10 wins $2. What is the expected prize, in cents?
+a: 60
+h: Add the two parts.
+s: \(\frac{2000}{50}+\frac{200}{10}=40+20=60\).
+q: A basketball player makes 60% of her 2-point shots and 40% of her 3-point shots. She takes 10 of each. What is her expected total?
+a: 24
+h: Find the expected points for each kind.
+s: \(10\cdot0.6\cdot2+10\cdot0.4\cdot3=12+12=24\).
+q: Two dice are rolled. What is the expected value of the larger number? (If they match, use that number.)
+a: 161/36
+h: The larger number is \(k\) in \(2k-1\) ways.
+s: \(\frac{1\cdot1+2\cdot3+3\cdot5+4\cdot7+5\cdot9+6\cdot11}{36}=\frac{161}{36}\).
+q: A coin is flipped 3 times. You win $1 for the first head, $1 more for the second, and $1 more for the third. What is your expected win in dollars?
+a: 1.5
+h: Your win equals the number of heads.
+s: \(3\cdot\frac12=1.5\).
+q: A game costs $5. You roll two dice and win $20 if the sum is 7, and $15 if the sum is 11. What is your expected gain in dollars?
+a: -5/6
+h: Find the two probabilities.
+s: \(20\cdot\frac16+15\cdot\frac1{18}-5=\frac{10}3+\frac56-5=-\frac56\).
+set: Challenge
+q: A die is rolled until a 6 appears. What is the expected number of rolls?
+a: 6
+h: Call it \(E\). After a miss, you start over.
+s: \(E=1+\frac56E\), so \(E=6\).
+q: You roll a die. You may keep the number, or roll once more and take the second number. With the best plan, what is the expected value?
+a: 17/4
+h: Roll again when the first number is below 3.5.
+s: Keep 4, 5 and 6. \(\frac{4+5+6}6+\frac12\cdot3.5=2.5+1.75=\frac{17}4\).
+q: 4 people put their hats in a box, and each takes one at random. What is the expected number of people who get their own hat?
+a: 1
+h: Find the chance for one person, then add.
+s: Each person has probability \(\frac14\), so \(4\cdot\frac14=1\).
+q: 5 boys and 5 girls line up in random order. What is the expected number of places where a boy and a girl stand next to each other?
+a: 5
+h: There are 9 neighboring pairs. Find the probability for one pair.
+s: A pair is mixed with probability \(\frac59\), so \(9\cdot\frac59=5\).
+q: 2 different numbers are picked at random from 1 to 5. What is the expected value of the larger one?
+a: 4
+h: Count how often each number is the larger.
+s: \(\frac{2\cdot1+3\cdot2+4\cdot3+5\cdot4}{10}=\frac{40}{10}=4\).
 
 @ch 12
 title: Pascal's Triangle
@@ -622,6 +1637,7 @@ pages: 175–190
 rev: 187
 widget: pascal
 sec: Introduction; Constructing Pascal's Triangle; Those Numbers Look Familiar!; An Interesting Combinatorial Identity; Another Interesting Combinatorial Identity
+bk: 12.3|1|3|180; 12.4|1|1|184; 12.5|1|3|186; RE|11|15|187–188; CH|16|20|188–189
 hook: A triangle built by simple addition hides combinations, powers of 2 and more.
 idea: Building it :: Each number is the sum of the two numbers above it, and the edges are all 1s.
 eg: What row comes after 1 4 6 4 1? >> 1 5 10 10 5 1.
@@ -637,6 +1653,7 @@ step: Pairs without Sam: choose 2 from the other 5, \(\binom52=10\).
 step: Pairs with Sam: choose his partner from 5, \(\binom51=5\).
 step: \(10+5=15=\binom62\) ✓.
 warn: Rows and positions start at 0. The top 1 is row 0, and 1 4 6 4 1 is row 4.
+set: Quick check
 q: What is the sum of the numbers in row 8 of Pascal's triangle?
 a: 256
 h: Powers of 2.
@@ -657,12 +1674,97 @@ q: Compute \(1^2+4^2+6^2+4^2+1^2\).
 a: 70
 h: It's \(\binom84\).
 s: \(1+16+36+16+1=70=\binom84\).
+set: Practice 1
+q: What is the sum of the numbers in row 5 of Pascal's triangle (counting the top as row 0)?
+a: 32
+h: Each row's sum is a power of 2.
+s: \(2^5=32\).
+q: Row 6 starts 1, 6, 15. What is the next number?
+a: 20
+h: It is \(\binom63\).
+s: \(\binom63=20\).
+q: Two neighbors in row 9 are 36 and 84. What number is below and between them in row 10?
+a: 120
+h: Add the two numbers above.
+s: \(36+84=120\).
+q: \(\dbinom85+\dbinom86=\dbinom nr\) with \(n=9\). What is the larger possible \(r\)?
+a: 6
+h: Use Pascal's Identity.
+s: \(56+28=84=\binom96\), which also equals \(\binom93\). The larger \(r\) is 6.
+q: How many subsets does a set with 6 elements have, counting the empty set?
+a: 64
+h: Each element is in or out.
+s: \(2^6=64\).
+set: Practice 2
+q: What is the largest number in row 7 of Pascal's triangle?
+a: 35
+h: Look in the middle.
+s: \(\binom73=\binom74=35\).
+q: Which row of Pascal's triangle has numbers that add to 1024?
+a: 10
+h: 1024 is a power of 2.
+s: \(2^{10}=1024\), so it is row 10.
+q: How many subsets of a 7-element set have an even number of elements, counting the empty set?
+a: 64
+h: Exactly half of the subsets do.
+s: \(\frac{2^7}2=64\).
+q: The second number in a row is 13 (the row starts 1, 13). What is the third number?
+a: 78
+h: Which row is it?
+s: It is row 13, and \(\binom{13}2=78\).
+q: \(\dbinom{12}{4}-\dbinom{11}{4}=\dbinom{11}{k}\) with \(k<5\). What is \(k\)?
+a: 3
+h: Use Pascal's Identity.
+s: \(\binom{12}4=\binom{11}4+\binom{11}3\), so \(k=3\).
+set: Mixed
+q: A pizza shop has 5 toppings. How many pizzas can be made with any number of toppings, including none?
+a: 32
+h: Each topping is on or off.
+s: \(2^5=32\).
+q: You have 8 different coins. In how many ways can you pick at least one of them?
+a: 255
+h: Subtract the way with no coins.
+s: \(2^8-1=255\).
+q: Compute \(1^2+5^2+10^2+10^2+5^2+1^2\).
+a: 252
+h: These are the squares of row 5.
+s: The sum is \(\binom{10}5=252\).
+q: How many subsets of \(\{1,2,3,4,5,6\}\) contain 1 but not 2?
+a: 16
+h: 1 and 2 are already decided.
+s: The other 4 are free: \(2^4=16\).
+q: How many odd numbers are in row 5 of Pascal's triangle?
+a: 4
+h: Write out the row.
+s: 1, 5, 10, 10, 5, 1 has 4 odd numbers.
+set: Challenge
+q: Find \(\dbinom{10}{0}+\dbinom{10}{1}+\dbinom{10}{2}+\dbinom{10}{3}+\dbinom{10}{4}\).
+a: 386
+h: The row is symmetric.
+s: \(\frac{1024-252}2=386\).
+q: Three numbers in a row next to each other in Pascal's triangle are in the ratio \(1:2:3\). Which row are they in?
+a: 14
+h: Use \(\frac{\binom n{k+1}}{\binom nk}=\frac{n-k}{k+1}\).
+s: \(n-k=2(k+1)\) and \(\frac{n-k-1}{k+2}=\frac32\). These give \(k=4\) and \(n=14\): 1001, 2002, 3003.
+q: Which row number, from 1 to 20, is the smallest one after row 7 where every entry is odd?
+a: 15
+h: Rows 1, 3 and 7 work too. Look for the pattern.
+s: The pattern is one less than a power of 2: 1, 3, 7, 15.
+q: Find \(\dbinom{6}{0}\dbinom{5}{3}+\dbinom{6}{1}\dbinom{5}{2}+\dbinom{6}{2}\dbinom{5}{1}+\dbinom{6}{3}\dbinom{5}{0}\).
+a: 165
+h: Think of choosing 3 people from 6 boys and 5 girls.
+s: It counts all groups of 3 from 11 people: \(\binom{11}3=165\).
+q: How many subsets of \(\{1,2,\ldots,8\}\) have more than 4 elements?
+a: 93
+h: Use symmetry, but watch the middle.
+s: \(\frac{256-70}2=93\).
 
 @ch 13
 title: The Hockey Stick Identity
 pages: 191–208
 rev: 205
 sec: Introduction; The Problem; A Step-by-Step Solution; A Clever Solution; The Identity
+bk: 13.3|1|3|197–198; 13.4|1|3|199; 13.5|1|2|204; RE|4|7|205–206; CH|8|13|206–207
 hook: Add the numbers along a diagonal of Pascal's triangle and the answer sits just below the turn, like the blade of a hockey stick.
 idea: The identity :: \(\binom rr+\binom{r+1}r+\cdots+\binom nr=\binom{n+1}{r+1}\).
 eg: Use it to find \(1+2+3+4\). >> \(\binom11+\binom21+\binom31+\binom41=\binom52=10\).
@@ -675,6 +1777,7 @@ step: Write them as \(\binom22+\binom32+\binom42+\binom52+\binom62\).
 step: Hockey stick: the sum is \(\binom73\).
 step: \(\binom73=35\). Check: \(1+3+6+10+15=35\) ✓.
 warn: Every term must have the same bottom number \(r\), and the top numbers must go up by 1 each time.
+set: Quick check
 q: Use the hockey stick identity to find \(1+2+\cdots+20\).
 a: 210
 h: Write \(k\) as \(\binom k1\).
@@ -695,12 +1798,97 @@ q: How many 3-element subsets of \(\{1,\ldots,8\}\) have 6 as their largest numb
 a: 10
 h: The other 2 numbers come from \(\{1,\ldots,5\}\).
 s: \(\binom52=10\).
+set: Practice 1
+q: Compute \(\dbinom22+\dbinom32+\dbinom42+\dbinom52\).
+a: 20
+h: The sum is one number in the next row.
+s: \(\binom63=20\).
+q: Compute \(\dbinom11+\dbinom21+\dbinom31+\cdots+\dbinom{12}1\).
+a: 78
+h: It equals \(\binom{13}2\).
+s: \(\binom{13}2=78\).
+q: \(\dbinom33+\dbinom43+\cdots+\dbinom93=\dbinom{10}k\) with \(k<5\). What is \(k\)?
+a: 4
+h: The bottom number goes up by 1.
+s: It is \(\binom{10}4\), so \(k=4\).
+q: \(\dbinom55+\dbinom65+\dbinom75+\dbinom85=\dbinom n6\). What is \(n\)?
+a: 9
+h: The top number goes up by 1.
+s: The last top number is 8, so \(n=9\).
+q: Find \(1+3+6+10+15+21\).
+a: 56
+h: These are \(\binom22\) to \(\binom72\).
+s: \(\binom83=56\).
+set: Practice 2
+q: Compute \(\dbinom44+\dbinom54+\dbinom64+\dbinom74\).
+a: 56
+h: Add 1 to the top and to the bottom of the last one.
+s: \(\binom85=56\).
+q: Compute \(\dbinom30+\dbinom41+\dbinom52+\dbinom63\).
+a: 35
+h: Use \(\binom nr=\binom n{n-r}\) on each one.
+s: They become \(\binom33+\binom43+\binom53+\binom63=\binom74=35\).
+q: How many 3-element subsets of \(\{1,\ldots,9\}\) have 9 as their largest number?
+a: 28
+h: Choose the other two from 1 to 8.
+s: \(\binom82=28\).
+q: How many 4-element subsets of \(\{1,\ldots,8\}\) have 3 as their smallest number?
+a: 10
+h: Choose the other three from 4 to 8.
+s: \(\binom53=10\).
+q: Compute \(\dbinom62+\dbinom72+\dbinom82\).
+a: 64
+h: Take one hockey stick away from a longer one.
+s: \(\binom93-\binom63=84-20=64\).
+set: Mixed
+q: A pile of oranges has triangle layers with 1, 3, 6, 10, ... oranges. There are 8 layers. How many oranges are there?
+a: 120
+h: The layers are \(\binom22\) to \(\binom92\).
+s: \(\binom{10}3=120\).
+q: On day 1 you get 1 gift. On day 2 you get \(1+2\) gifts, and on day 3 you get \(1+2+3\). How many gifts do you get in all over 12 days?
+a: 364
+h: Add the triangular numbers.
+s: \(\binom{14}3=364\).
+q: How many solutions in non-negative integers does \(x+y\le6\) have?
+a: 28
+h: Count the solutions for each sum.
+s: \(1+2+\cdots+7=28=\binom82\).
+q: Find \(1\cdot2+2\cdot3+3\cdot4+\cdots+9\cdot10\).
+a: 330
+h: \(k(k+1)=2\binom{k+1}2\).
+s: \(2\binom{11}3=2\cdot165=330\).
+q: The numbers \(\dbinom22,\dbinom32,\ldots,\dbinom n2\) add up to 84. What is \(n\)?
+a: 8
+h: The sum is \(\binom{n+1}3\).
+s: \(\binom93=84\), so \(n=8\).
+set: Challenge
+q: Use \(k^2=2\dbinom k2+k\) to find \(1^2+2^2+\cdots+20^2\).
+a: 2870
+h: Add up each part with a hockey stick.
+s: \(2\binom{21}3+\binom{21}2=2660+210=2870\).
+q: Find \(1\cdot2\cdot3+2\cdot3\cdot4+\cdots+6\cdot7\cdot8\).
+a: 756
+h: \(k(k+1)(k+2)=6\binom{k+2}3\).
+s: \(6\binom94=6\cdot126=756\).
+q: What is the sum of the largest numbers of all the 3-element subsets of \(\{1,\ldots,5\}\)?
+a: 45
+h: Largest number \(m\) happens \(\binom{m-1}2\) times.
+s: \(3\cdot1+4\cdot3+5\cdot6=45\).
+q: How many solutions in non-negative integers does \(x+y+z\le5\) have?
+a: 56
+h: Add up the solutions for each sum from 0 to 5.
+s: \(\binom22+\binom32+\cdots+\binom72=\binom83=56\).
+q: How many cubes of all sizes are in a 4-by-4-by-4 cube made of small cubes?
+a: 100
+h: Count the cubes of each size.
+s: \(4^3+3^3+2^3+1^3=64+27+8+1=100\).
 
 @ch 14
 title: The Binomial Theorem
 pages: 209–218
 rev: 216
 sec: Introduction; A Little Algebra; The Theorem; Applications of the Binomial Theorem; Using the Binomial Theorem in Identities
+bk: 14.4|1|7|214; 14.5|1|4|215; RE|8|12|216–217; CH|13|17|217
 hook: Pascal's triangle meets algebra: the coefficients of \((x+y)^n\) are combinations.
 idea: Small powers :: \((x+y)^2=x^2+2xy+y^2\) and \((x+y)^3=x^3+3x^2y+3xy^2+y^3\). The coefficients are rows of Pascal's triangle.
 eg: Expand \((x+1)^4\). >> Row 4 is 1 4 6 4 1: \(x^4+4x^3+6x^2+4x+1\).
@@ -715,6 +1903,7 @@ step: A general term is \(\binom5k x^{5-k}(-2)^k\).
 step: We need \(5-k=3\), so \(k=2\).
 step: \(\binom52\cdot(-2)^2=10\cdot4=40\).
 warn: Raise the constant to its power, sign included. In \((x-2)^5\), the \((-2)^k\) part makes some coefficients negative.
+set: Quick check
 q: What is the coefficient of \(x^2\) in \((x+3)^4\)?
 a: 54
 h: \(\binom42x^2\cdot3^2\).
@@ -735,13 +1924,98 @@ q: What is the sum of the coefficients of \((x+2)^4\)?
 a: 81
 h: Plug in \(x=1\).
 s: \((1+2)^4=81\).
+set: Practice 1
+q: What is the coefficient of \(x^3\) in \((x+1)^7\)?
+a: 35
+h: Use row 7 of Pascal's triangle.
+s: \(\binom73=35\).
+q: How many terms does \((x+y)^9\) have after like terms are combined?
+a: 10
+h: The powers of \(y\) go from 0 to 9.
+s: That makes 10 terms.
+q: What is the coefficient of \(x^2\) in \((x+2)^4\)?
+a: 24
+h: The term is \(\binom42x^2\cdot2^2\).
+s: \(6\cdot4=24\).
+q: What is the constant term of \((x-3)^4\)?
+a: 81
+h: Put \(x=0\).
+s: \((-3)^4=81\).
+q: What is the coefficient of \(a^3b^2\) in \((a+b)^5\)?
+a: 10
+h: Choose which factors give \(b\).
+s: \(\binom52=10\).
+set: Practice 2
+q: What is the coefficient of \(x^2\) in \((3x+1)^4\)?
+a: 54
+h: Square the 3 too.
+s: \(\binom42\cdot3^2=6\cdot9=54\).
+q: What is the coefficient of \(x^3\) in \((x-1)^6\)?
+a: -20
+h: \((-1)^3\) is negative.
+s: \(\binom63(-1)^3=-20\).
+q: What is the sum of the coefficients of \((2x-1)^7\)?
+a: 1
+h: Put \(x=1\).
+s: \((2-1)^7=1\).
+q: What is the coefficient of \(x^3y^2\) in \((x+2y)^5\)?
+a: 40
+h: The term is \(\binom52x^3(2y)^2\).
+s: \(10\cdot4=40\).
+q: Which is the expansion of \((x-2)^3\)?
+c: *\(x^3-6x^2+12x-8\) || \(x^3-8\) || \(x^3-6x^2-12x-8\) || \(x^3+6x^2+12x+8\)
+h: Use 1, 3, 3, 1 with powers of \(-2\).
+s: \(x^3+3x^2(-2)+3x(4)+(-8)=x^3-6x^2+12x-8\).
+set: Mixed
+q: Use \((100-1)^3\) to compute \(99^3\).
+a: 970299
+h: Use 1, 3, 3, 1 with changing signs.
+s: \(1{,}000{,}000-30{,}000+300-1=970{,}299\).
+q: Use \((1+0.1)^4\) to compute \(1.1^4\).
+a: 1.4641
+h: Use row 4: 1, 4, 6, 4, 1.
+s: \(1+0.4+0.06+0.004+0.0001=1.4641\).
+q: The coefficients of \(x^2\) and \(x^3\) in \((x+1)^n\) are equal. What is \(n\)?
+a: 5
+h: When is \(\binom n2=\binom n3\)?
+s: When \(2+3=n\), so \(n=5\).
+q: What is the coefficient of \(x\) in \((x+1)^3(x+2)\)?
+a: 7
+h: Expand the cube first.
+s: \((x^3+3x^2+3x+1)(x+2)\): the \(x\) terms are \(6x+x=7x\).
+q: Find \(\dbinom40+2\dbinom41+4\dbinom42+8\dbinom43+16\dbinom44\).
+a: 81
+h: It is \((1+2)^4\).
+s: \(3^4=81\).
+set: Challenge
+q: What is the constant term of \(\left(x+\dfrac2x\right)^6\)?
+a: 160
+h: You need three \(x\)'s and three \(\frac2x\)'s.
+s: \(\binom63\cdot2^3=20\cdot8=160\).
+q: What is the remainder when \(6^{10}\) is divided by 25?
+a: 1
+h: Write \(6=5+1\).
+s: Every term of \((5+1)^{10}\) with \(5^2\) or more is a multiple of 25. What is left is \(10\cdot5+1=51\), which leaves 1.
+q: \((1+\sqrt2)^4=a+b\sqrt2\) with integers \(a\) and \(b\). What is \(a\)?
+a: 17
+h: Use the terms with even powers of \(\sqrt2\).
+s: \(1+6\cdot2+4=17\).
+q: What is the coefficient of \(x^4\) in \((1+x^2)^5(1+x)\)?
+a: 10
+h: The first factor has only even powers.
+s: \(x^4\) comes from \(\binom52(x^2)^2\cdot1\), so it is 10.
+q: Find \(\dbinom81+2\dbinom82+3\dbinom83+\cdots+8\dbinom88\).
+a: 1024
+h: Count the ways to pick a team of any size with a captain.
+s: Pick the captain first (8 ways), then any subset of the other 7: \(8\cdot2^7=1024\).
 
 @ch 15
 title: More Challenging Problems
 pages: 219–230
-rev: 219
-after: Then work through the book's challenge problems, starting on page 219.
+rev: 227
+after: The book has no Review Problems for this chapter. After the quizzes, go on to its Challenge Problems, starting on page 227.
 sec: Introduction; Problems
+bk: CH|7|27|227–230
 hook: The final boss: problems that mix counting, probability and Pascal's triangle.
 idea: Combine tools :: Many hard problems are probability on the outside and combinations on the inside.
 eg: What is the probability that a 5-card hand is all hearts? >> \(\frac{\binom{13}{5}}{\binom{52}{5}}=\frac{1287}{2598960}=\frac{33}{66640}\).
@@ -754,6 +2028,7 @@ step: Write the choice as \(a<b<c\), with gaps of at least 2.
 step: Squeeze the gaps: \(a,\ b-1,\ c-2\) are 3 different numbers from 1 to 8, with no restriction. Every such choice comes from exactly one original choice.
 step: \(\binom83=56\).
 warn: Hard problems reward patience. Try small cases and look for a pattern before reaching for a formula.
+set: Quick check
 q: How many ways can you climb 7 stairs taking 1 or 2 steps at a time?
 a: 21
 h: Continue 1, 2, 3, 5, 8, …
@@ -774,6 +2049,90 @@ q: A 3-person committee is chosen at random from 4 girls and 4 boys. What is the
 a: 1/2
 h: You could count, or use symmetry.
 s: By symmetry, "more girls" and "more boys" are equally likely, and a 3-person committee can't tie. So \(\frac12\).
+set: Practice 1
+q: In how many ways can you climb 6 stairs, 1 or 2 at a time?
+a: 13
+h: Each number of ways is the sum of the two before it.
+s: 1, 2, 3, 5, 8, 13, so 13.
+q: How many subsets of \(\{1,\ldots,7\}\) have exactly 3 elements and contain the number 7?
+a: 15
+h: Choose the other two.
+s: \(\binom62=15\).
+q: A 5-letter code uses only X and Y. How many codes have exactly 2 X's?
+a: 10
+h: Choose the places for the X's.
+s: \(\binom52=10\).
+q: Three different numbers are picked at random from 1 to 6. What is the probability that the largest is 5?
+a: 3/10
+h: The other two come from 1 to 4.
+s: \(\frac{\binom42}{\binom63}=\frac6{20}=\frac3{10}\).
+q: How many 4-digit numbers have digits that add up to 3?
+a: 10
+h: Give 1 to the first digit, then share out the other 2.
+s: 2 stars and 3 bars: \(\binom52=10\).
+set: Practice 2
+q: How many ways can you put 5 different letters into 5 addressed envelopes so that exactly 3 are right?
+a: 10
+h: Choose the 3 that are right. What happens to the other 2?
+s: The other 2 must be swapped, so \(\binom53=10\).
+q: How many ways can you tile a 2-by-8 board with 2-by-1 dominoes?
+a: 34
+h: The left end is one standing domino or two lying down.
+s: It follows the same rule as the stairs: 1, 2, 3, 5, 8, 13, 21, 34.
+q: A coin is flipped 6 times. What is the probability of exactly 3 heads?
+a: 5/16
+h: Choose which flips are heads.
+s: \(\frac{\binom63}{64}=\frac{20}{64}=\frac5{16}\).
+q: How many strings of 6 letters, each A or B, have no two A's next to each other?
+a: 21
+h: Count the strings of length 1, 2, 3 and look for the pattern.
+s: 2, 3, 5, 8, 13, 21, so 21.
+q: In how many ways can 3 people be put in order in a race if ties are allowed?
+a: 13
+h: Use cases: no ties, a tie for two, or all three tied.
+s: No ties: 6. Two tied: \(3\cdot2=6\). All tied: 1. The total is 13.
+set: Mixed
+q: A game is won by the first player to get 3 points. Each point is a 50-50 chance. Player A leads 2 to 1. What is the probability that A wins?
+a: 3/4
+h: What must happen for B to win?
+s: B must win two points in a row: \(1-\frac14=\frac34\).
+q: How many different sums can you make with one or more of these coins: a penny, a nickel, a dime and a quarter?
+a: 15
+h: Is any sum made in two ways?
+s: Each non-empty subset gives a different sum: \(2^4-1=15\).
+q: 5 cards are numbered 1 to 5. You pick 3 at random and add them. What is the probability that the sum is a multiple of 3?
+a: 2/5
+h: List the 10 choices, or use remainders.
+s: 1-2-3, 2-3-4, 3-4-5 and 1-3-5 work: \(\frac4{10}=\frac25\).
+q: In how many ways can you walk along the edges of a cube from one corner to the opposite corner in exactly 3 steps?
+a: 6
+h: You must move once in each direction.
+s: The 3 directions can be in any order: \(3!=6\).
+q: How many 3-digit numbers have a product of digits equal to 12?
+a: 15
+h: List the sets of three digits.
+s: \(1,2,6\) and \(1,3,4\) give 6 each, and \(2,2,3\) gives 3. The total is 15.
+set: Challenge
+q: In how many ways can you climb 8 stairs if you can take 1, 2 or 3 at a time?
+a: 81
+h: Each number of ways is the sum of the three before it.
+s: 1, 2, 4, 7, 13, 24, 44, 81.
+q: 4 letters are put at random into 4 addressed envelopes. What is the probability that none is in the right one?
+a: 3/8
+h: Count the arrangements with no letter in place.
+s: There are 9 of them out of 24: \(\frac9{24}=\frac38\).
+q: How many ways can you choose 4 numbers from 1 to 12 with no two consecutive?
+a: 126
+h: Set aside 3 numbers to act as gaps.
+s: It matches choosing 4 from \(12-3=9\): \(\binom94=126\).
+q: 3 dice are rolled. What is the probability that the largest number is exactly 4?
+a: 37/216
+h: Subtract: all at most 4, minus all at most 3.
+s: \(\frac{4^3-3^3}{216}=\frac{37}{216}\).
+q: How many 5-digit numbers made of only 1s and 2s are multiples of 3?
+a: 10
+h: The digit sum is 5 plus the number of 2s.
+s: You need 1 or 4 twos: that gives \(\binom51+\binom54=10\).
 </script>
 
 <script>
@@ -783,12 +2142,13 @@ const CH=[];
 {let cur,q;
 for(const line of document.getElementById('book').textContent.split('\n')){
   const t=line.trim();if(!t)continue;
-  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],sets:[],qs:[]};CH.push(cur);continue}
   const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
   if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push({t:a.trim(),d:b.trim()})}
   else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
   else if(k==='step')cur.steps.push(v);
-  else if(k==='q'){q={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='set')cur.sets.push(v);
+  else if(k==='q'){q={q:v,ch:cur.n,set:cur.sets.length-1};cur.qs.push(q)}
   else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
   else if(k==='a'||k==='h'||k==='s')q[k]=v;
   else cur[k]=v;
@@ -800,11 +2160,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const KEY='counting-quest-v1';
 let P={done:{},xp:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+if(!P.sets)P.sets={};if(!P.book)P.book={};
+/* set 0 lives in P.done (older saves), later sets in P.sets['chapter-set'] */
+const setRes=(n,k)=>k?P.sets[n+'-'+k]:P.done[n];
+const chStars=c=>c.sets.reduce((a,_,k)=>a+((setRes(c.n,k)||{}).stars||0),0),chMax=c=>c.sets.length*3;
+const bookOf=c=>c.bk.split(';').map(g=>{const[t,a,b,p]=g.trim().split('|'),ex=t.includes('.');return{t:ex?'Exercises '+t+': '+c.sec.split(';')[t.split('.')[1]-1].trim():t==='RE'?'Review Problems':'Challenge Problems',p,ids:Array.from({length:b-a+1},(_,i)=>(ex?t:c.n)+'.'+(+a+i))}});
+const ticked=ids=>ids.filter(i=>P.book[i]).length,pps=p=>(p.includes('–')?'pages ':'page ')+p;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
 const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
-const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
-const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+const totalStars=()=>CH.reduce((a,c)=>a+chStars(c),0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>chStars(c)<chMax(c))||CH[0]);
 function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
 function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
 function val(s){s=String(s).trim().replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
@@ -823,15 +2189,15 @@ function mapSVG(){
     if(a.y===b.y)d+=` L${b.x} ${b.y}`;else{const dir=a.x>W/2?1:-1;d+=` C${a.x+dir*70} ${a.y},${b.x+dir*70} ${b.y},${b.x} ${b.y}`}}
   const nx=nextCh().n;
   const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
-    const fill=dn?'#ffd43b':cur?'#ffffff':'rgba(255,255,255,.16)',tc=dn||cur?'#141a3a':'#ffffff';
-    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    const fill=dn?'#ffd43b':cur?'#ffffff':'#3a8b9b',tc=dn||cur?'#141a3a':'#ffffff';
+    const sn=chStars(p.c),st=dn?`<text x="${p.x}" y="${p.y+39}" font-size="13" font-weight="600" text-anchor="middle" fill="#ffd43b">★ ${sn}/${chMax(p.c)}</text>`:'';
     return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
       ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
       <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
       <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${tc}">${p.c.n}</text>${st}
       <title>Chapter ${p.c.n}: ${esc(p.c.title)}</title></g>`}).join('');
   const flag=pts[pts.length-1],fl=pts.length>1&&pts[pts.length-2].x<flag.x?flag.x+34:flag.x-64;
-  return `<svg id="map" viewBox="0 0 ${W} ${H+10}" role="group" aria-label="Quest map of ${CH.length} chapters">
+  return `<svg id="map" viewBox="-22 0 ${W+44} ${H+10}" role="group" aria-label="Quest map of ${CH.length} chapters">
     <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
     <g transform="translate(${fl} ${flag.y-40})"><path d="M0 0 V40" stroke="#fff" stroke-width="3"/><path d="M0 0 L26 8 L0 16Z" fill="#ffd43b"/></g>
@@ -843,7 +2209,7 @@ function home(){
   <section class="band blue"><div class="wrap hero">
     <div>
       <h1>Counting &amp; Probability Quest</h1>
-      <p class="lead">A guided path through <em>Introduction to Counting &amp; Probability</em>: 15 chapters, each with a short lesson, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <p class="lead">A guided path through <em>Introduction to Counting &amp; Probability</em>: 15 chapters, each with a short lesson, a worked example and 25 to 30 quiz questions in sets of five. Earn up to 3 stars per set.</p>
       <div style="margin-top:18px;font-weight:600">${done} of ${CH.length} chapters complete</div>
       <div class="bar"><i style="width:${done/CH.length*100}%"></i></div>
       <div class="cta">
@@ -856,19 +2222,19 @@ function home(){
   </div></section>
   <section class="band"><div class="wrap">
     ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
-      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1];return `<button class="card" data-ch="${k}">
         <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
-        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span><span><span class="st1">★</span> ${chStars(c)}/${chMax(c)}</span></div></button>`}).join('')}</div></div>`).join('')}
   </div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap">
     <h2>How to study with the book</h2>
     <div class="tips">
       <div><h3>Try before you read</h3><p>The book teaches by posing problems first. Try each one before you read its solution. Struggling a little is how the ideas stick.</p></div>
       <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
-      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
-      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that quiz set a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>Each chapter's Book problems tab lists every exercise, review and challenge problem by number and page. Solve them in the book and tick them off.</p></div>
     </div>
-    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use a quiz set as an exit ticket.</p>
   </div></section>`;
   $('goNext').onclick=()=>go('ch-'+n.n);
   $('goMix').onclick=()=>go('review');
@@ -884,12 +2250,13 @@ function chTop(c,tab){
     <p class="hook">${esc(c.hook)}</p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
-      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quizzes${chStars(c)?` · ★ ${chStars(c)}/${chMax(c)}`:''}</button>
+      <button role="tab" aria-selected="${tab==='book'}" id="tBook">Book problems</button>
       <button class="sec" id="tHome" style="color:#fff">Quest map</button>
     </div>
   </div></section>`;
 }
-function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tBook').onclick=()=>go('ch-'+c.n+'-book');$('tHome').onclick=()=>go('home')}
 function learn(c){
   app.innerHTML=chTop(c,'learn')+`
   <section class="band"><div class="wrap">
@@ -905,10 +2272,10 @@ function learn(c){
         <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
         <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
           <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
-          <p class="small">${c.after?esc(c.after):`After the quiz, try the Review Problems after the summary on page ${esc(c.rev)}.`}</p></div>
+          <p class="small">${c.after?esc(c.after):`After the quizzes, try the Review Problems, starting on page ${esc(c.rev)}.`}</p><button class="ghost" id="toBook">Book problem checklist</button></div>
       </div>
     </div>
-    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
+    <div class="go"><button class="pri" id="startQ">Go to the quizzes: ${c.qs.length} questions</button>
       ${c.n<CH.length?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
   </div></section>`;
   bindTop(c);
@@ -919,6 +2286,7 @@ function learn(c){
   const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
   egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
   $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('toBook').onclick=()=>go('ch-'+c.n+'-book');
   $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
   if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
   if(c.widget)W[c.widget].init();
@@ -934,7 +2302,7 @@ grid:{html:()=>`<div class="plot"><h2>Try it: count the paths</h2><div class="eq
   <label for="g_n">Steps up: <span id="gv_n">3</span><input type="range" id="g_n" min="1" max="6" value="3"></label></div>
   <div class="qact"><button class="ghost" id="gpath">Show a random path</button></div></div>`,
  init(){const svg=$('gsvg');let path=null;
-  const draw=()=>{const m=+$('g_m').value,n=+$('g_n').value;$('gv_m').textContent=m;$('gv_n').textContent=n;
+  const draw=()=>{if(!svg.isConnected)return;const m=+$('g_m').value,n=+$('g_n').value;$('gv_m').textContent=m;$('gv_n').textContent=n;
     $('geq').textContent=`C(${m+n}, ${m}) = ${C(m+n,m)} paths`;
     $('gnote').textContent=`Every path has ${m+n} steps. Choose which ${m} of them go right. Each dot shows how many paths reach it: the dot to its left plus the dot below it.`;
     if(path&&path.length!==m+n)path=null;
@@ -990,10 +2358,27 @@ pascal:{html:()=>`<div class="plot"><h2>Try it: explore Pascal's triangle</h2><d
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
 const qOf=s=>CH[s.ch-1].qs[s.i];
-function quiz(c){
-  const mode=c?'ch-'+c.n:'review';
+const SETD={'Quick check':'The main ideas of the chapter','Practice 1':'One skill at a time','Practice 2':'More skills from the chapter','Practice 3':'A bit further','Mixed':'Word problems and combined skills','Challenge':'Harder problems that take some thought'};
+function pickSet(c){
+  app.innerHTML=chTop(c,'quiz')+`<section class="band"><div class="wrap"><div class="unit-h"><h2>Pick a set</h2><span>Five questions each. Start with the Quick check.</span></div>
+    <div class="grid">${c.sets.map((n,k)=>{const r=setRes(c.n,k);return `<button class="card" data-set="${k}"><div class="n">Set ${k+1}</div><h3>${esc(n)}</h3><p class="sd">${SETD[n]}</p>
+      <div class="meta"><span>${r?`Best ${r.best}/5`:'Not tried yet'}</span>${starHTML(r?r.stars:0)}</div></button>`}).join('')}</div></div></section>`;
+  bindTop(c);math(app);
+  app.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>go('ch-'+c.n+'-quiz-'+(+b.dataset.set+1)));
+}
+function book(c){
+  const gs=bookOf(c),all=gs.flatMap(g=>g.ids);
+  app.innerHTML=chTop(c,'book')+`<section class="band"><div class="wrap"><div class="unit-h"><h2>Problems in the book</h2><span id="bkT"></span></div>
+    <p style="max-width:44em">Solve these in your copy of the book. Tap a number when you have finished it. Tap again to undo.</p>
+    ${gs.map((g,i)=>`<div class="bk"><h3>${esc(g.t)}</h3><p class="small">Book ${pps(g.p)} · <span id="bk${i}"></span></p><div class="bkn">${g.ids.map(d=>`<button data-b="${d}" aria-pressed="${!!P.book[d]}">${d}</button>`).join('')}</div></div>`).join('')}</div></section>`;
+  bindTop(c);math(app);
+  const upd=()=>{$('bkT').textContent=`${ticked(all)} of ${all.length} done`;gs.forEach((g,i)=>$('bk'+i).textContent=`${ticked(g.ids)} of ${g.ids.length} done`)};upd();
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const d=b.dataset.b;if(P.book[d])delete P.book[d];else P.book[d]=1;b.setAttribute('aria-pressed',!!P.book[d]);save();upd()});
+}
+function quiz(c,k){
+  const mode=c?'ch-'+c.n+'-'+k:'review';
   if(!S||S.mode!==mode){
-    if(c)S=newSession(mode,c.qs);
+    if(c){S=newSession(mode,c.qs.filter(q=>q.set===k));S.k=k}
     else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
   }
   const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
@@ -1024,7 +2409,7 @@ function question(c){
       <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
   else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
   a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
-    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):' · '+esc(c.sets[S.k])}</div>
       <div class="qtext">${esc(q.q)}</div>${body}
       ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
       <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
@@ -1038,7 +2423,7 @@ function question(c){
   if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
   else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
       if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
-      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=0.005),v)};
+      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=Math.min(.005,Math.abs(t)*.03)),v)};
     $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
     if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
   if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
@@ -1048,27 +2433,30 @@ function question(c){
 function question2(c){S.done?results(c):question(c);snap()}
 function finish(c){
   S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
-  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+  if(c){const r={best:n,stars:starsFor(n,5)},old=setRes(c.n,S.k);if(!old||n>old.best){if(S.k)P.sets[c.n+'-'+S.k]=r;else P.done[c.n]=r}save();stats()}
 }
 function results(c){
   const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const nx=!c?null:S.k<c.sets.length-1?[c.sets[S.k+1],'ch-'+c.n+'-quiz-'+(S.k+2)]:c.n<CH.length?['Chapter '+(c.n+1),'ch-'+(c.n+1)]:null;
   const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
   const msg=st===3?'Perfect score! You\'re a counting champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
   a.innerHTML=`<div class="res">
     <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
     <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
-    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems after page ${esc(c.rev)}.`}</p>`:''}
+    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems, starting on page ${esc(c.rev)}. Tick them off in the Book problems tab.`}</p>`:''}
     <div class="qact">
       <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
       ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
-      ${c&&c.n<CH.length?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+      ${c?'<button class="ghost" id="setsB">All sets</button>':''}
+      ${nx?`<button class="pri" id="nxt">Next: ${nx[0]}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
     </div>
     <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
       ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
   </div>`;
-  $('again').onclick=()=>{S=null;quiz(c)};
+  $('again').onclick=()=>{const k=S.k;S=null;quiz(c,k)};
+  if($('setsB'))$('setsB').onclick=()=>go('ch-'+c.n+'-quiz');
   if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
-  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('nxt'))$('nxt').onclick=()=>go(nx[1]);
   if($('mapB'))$('mapB').onclick=()=>go('home');
   if(st===3&&!S.boom){S.boom=1;confetti()}
   math(a);
@@ -1081,10 +2469,10 @@ function confetti(){const d=document.createElement('div');d.className='confetti'
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function route(){
   const h=location.hash.slice(1);let m;
-  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  if((m=h.match(/^ch-(\d+)(-quiz|-book)?(?:-(\d+))?$/))&&CH[m[1]-1]){const c=CH[m[1]-1],k=m[3]-1;if(m[2]==='-book')book(c);else if(!m[2])learn(c);else if(k>=0&&k<c.sets.length)quiz(c,k);else pickSet(c)}
   else if(h==='review')quiz(null);
   else home();
-  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  if(!(m&&m[3])&&h!=='review')S=S&&S.done?null:S;
   stats();snap();
   window.scrollTo({top:0});
 }
