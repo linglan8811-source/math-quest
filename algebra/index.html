@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algebra Quest</title>
-<meta name="claude:search" content="An interactive algebra course that follows the 22 chapters of an Introduction to Algebra textbook. Students walk a winding quest map, read short lessons with an example for every key idea, worked examples and interactive graphs, then take 5-question quizzes with hints, cheers for right answers, a second try after a miss, explanations, stars and XP. A study companion, lesson planner and practice quiz app for middle school math.">
+<meta name="claude:search" content="An interactive algebra course that follows the 22 chapters of an Introduction to Algebra textbook. Students walk a winding quest map, read short lessons with an example for every key idea, worked examples and interactive graphs, then take quizzes in sets of five with hints, cheers for right answers, a second try after a miss, explanations, stars and XP. A study companion, lesson planner and practice quiz app for middle school math.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -61,6 +61,7 @@ header button{min-height:40px;padding:6px 14px;font-size:14px}
 .unit-h span{color:var(--mute);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card{display:flex;flex-direction:column}.card .meta{margin-top:auto}.card>*{width:100%}
 .card:hover{border-color:var(--co)}
 .card .n{font-weight:800;color:var(--co);font-size:14px}
 :root[data-theme=dark] .card .n{color:var(--hi)}
@@ -72,6 +73,8 @@ header button{min-height:40px;padding:6px 14px;font-size:14px}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
 .tips h3{margin-bottom:4px}
 .tips p{color:var(--mute);margin:0}
+.st1{color:#f5b400}.sd{color:var(--mute);font-size:14px;margin:0 0 10px}
+.bk{margin-top:26px}.bkn{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bkn button{background:var(--soft);color:var(--ink);border-color:var(--line);padding:6px 12px;min-width:72px}.bkn button[aria-pressed=true]{background:var(--good);border-color:var(--good);color:light-dark(#fff,#0c2019)}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
 /* chapter */
 .ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
@@ -165,7 +168,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <header><div class="wrap">
   <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2b44d9"/><path d="M8 21 L15 9 L22 21" stroke="#ffd43b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="9" r="2.6" fill="#fff"/></svg>Algebra Quest</a>
   <span class="chip">XP <b id="xp">0</b></span>
-  <span class="chip">★ <b id="st">0</b>/66</span>
+  <span class="chip">★ <b id="st">0</b>/339</span>
   <button class="ghost" id="mixBtn">Mixed review</button>
 </div></header>
 
@@ -178,7 +181,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 title: Follow the Rules
 pages: 1–30
 rev: 28
+after: The book has no Review or Challenge Problems for this chapter. After the quizzes, finish the exercises in the Book problems tab.
 sec: Numbers; Order of Operations; When Does Order Matter?; Distribution and Factoring; Equations
+bk: 1.2|1|1|5; 1.3|1|4|12; 1.4|1|5|17; 1.5|1|3|28
 hook: Math has traffic rules. Break them and two people get two different answers to the same problem.
 idea: Order of operations :: Parentheses first, then exponents, then multiplication and division from left to right, then addition and subtraction from left to right.
 eg: Evaluate \(6+18\div3^2\). >> Exponent first: \(3^2=9\). Then \(18\div9=2\), so \(6+2=8\).
@@ -194,6 +199,7 @@ step: Exponent: \(2^2=4\), so we have \(20-3\cdot4\div6\).
 step: Multiply and divide left to right: \(3\cdot4=12\), then \(12\div6=2\).
 step: Subtract: \(20-2=18\).
 warn: \(-3^2=-9\), not \(9\). The exponent only touches the 3. If you want the square of negative three, write \((-3)^2=9\).
+set: Quick check
 q: Evaluate \(8+12\div4\cdot2-1\).
 a: 13
 h: Do \(12\div4\) first, then multiply by 2.
@@ -214,12 +220,97 @@ q: Evaluate \(\dfrac{2+4\cdot3^2}{2}\).
 a: 19
 h: The fraction bar acts like parentheses around the top.
 s: \(3^2=9\), \(4\cdot9=36\), \(2+36=38\), and \(38\div2=19\).
+set: Practice 1
+q: Evaluate \(30-4\cdot6+5\).
+a: 11
+h: Multiply before you add or subtract.
+s: \(30-24+5=11\).
+q: Evaluate \((9-5)^2\div8\).
+a: 2
+h: Parentheses first, then the exponent.
+s: \(4^2\div8=16\div8=2\).
+q: Evaluate \(48\div6\div2\).
+a: 4
+h: Work from left to right.
+s: \(48\div6=8\), then \(8\div2=4\).
+q: Evaluate \(3+2\left[10-(7-4)\right]\).
+a: 17
+h: Start with the innermost parentheses.
+s: \(7-4=3\), \(10-3=7\), and \(3+2\cdot7=17\).
+q: What is \((-2)^4\)?
+a: 16
+h: The parentheses mean the whole \(-2\) is raised to the power.
+s: \((-2)(-2)(-2)(-2)=16\). Without the parentheses it would be \(-16\).
+set: Practice 2
+q: Compute \(389+47-289\) the easy way.
+a: 147
+h: Change the order.
+s: \(389-289=100\), and \(100+47=147\).
+q: Compute \(\frac15\cdot83\cdot20\).
+a: 332
+h: Multiply \(\frac15\) by 20 first.
+s: \(\frac15\cdot20=4\), and \(4\cdot83=332\).
+q: Use factoring to compute \(27\cdot64-27\cdot54\).
+a: 270
+h: Both terms have a factor of 27.
+s: \(27(64-54)=27\cdot10=270\).
+q: Use the distributive property to compute \(8\cdot125.5\).
+a: 1004
+h: Split 125.5 into \(125+0.5\).
+s: \(8\cdot125+8\cdot0.5=1000+4=1004\).
+q: Which expression is equal to \(12-(5-3)\)?
+c: *\(12-5+3\) || \(12-5-3\) || \(5-3-12\) || \(12+5-3\)
+h: Subtracting a group changes the sign of everything in it.
+s: \(12-(5-3)=12-2=10\), and \(12-5+3=10\).
+set: Mixed
+q: Evaluate \(\dfrac{6\cdot(8+7)}{2\cdot9-3}\).
+a: 6
+h: Work out the top and the bottom separately.
+s: \(\frac{6\cdot15}{15}=6\).
+q: What is the reciprocal of \(\frac25+\frac1{10}\)?
+a: 2
+h: Add first, then flip the result.
+s: \(\frac4{10}+\frac1{10}=\frac12\), and its reciprocal is 2.
+q: Tickets cost $12 each and a booking costs $5 extra. Three friends each book 4 tickets separately. How many dollars do they pay in all?
+a: 159
+h: Write the total as \(3(4\cdot12+5)\).
+s: \(3(48+5)=3\cdot53=159\).
+q: Evaluate \(5-5^2+(-5)^2\).
+a: 5
+h: \(-5^2\) and \((-5)^2\) are different.
+s: \(5-25+25=5\).
+q: Which equation is NOT true for all numbers \(a\), \(b\) and \(c\)?
+c: *\(a-(b-c)=(a-b)-c\) || \(a+(b+c)=(a+b)+c\) || \(a(b-c)=ab-ac\) || \(a\cdot b\cdot c=c\cdot b\cdot a\)
+h: Try \(a=10\), \(b=5\), \(c=2\).
+s: \(10-(5-2)=7\), but \((10-5)-2=3\). Subtraction is not associative.
+set: Challenge
+q: Compute \(99\cdot101+99\cdot99\).
+a: 19800
+h: Factor out 99.
+s: \(99(101+99)=99\cdot200=19{,}800\).
+q: Compute \(\left(\frac12-\frac13\right)\cdot\left(\frac12+\frac13\right)\cdot36\).
+a: 5
+h: Split 36 into \(6\cdot6\).
+s: \(\frac16\cdot6=1\) and \(\frac56\cdot6=5\), so the product is 5.
+q: What is the largest value you can get by putting one pair of parentheses into \(2\cdot3+4\cdot5\)?
+a: 70
+h: Try to make a large number multiply a large number.
+s: \(2\cdot(3+4)\cdot5=70\). The other choices give \(2(3+20)=46\) and \((6+4)\cdot5=50\).
+q: Compute \(1-2-3+4+5-6-7+8+\cdots+97-98-99+100\).
+a: 0
+h: Group the numbers in fours.
+s: \(1-2-3+4=0\), and so is every other group of four. The total is 0.
+q: Three numbers have \(a+b=20\), \(c=a\), and \(c\cdot b=96\). If \(a>b\), what is \(a\)?
+a: 12
+h: Replace \(c\) with \(a\).
+s: \(ab=96\) and \(a+b=20\). \(12\cdot8=96\), so \(a=12\).
 
 @ch 2
 title: x Marks the Spot
 pages: 31–57
-rev: 54
+rev: 55
 sec: Expressions; Arithmetic with Expressions; Distribution, Subtraction, and Factoring; Fractions
+bk: 2.1|1|2|34; 2.2|1|7|42; 2.3|1|6|48; 2.4|1|6|53–54; RE|17|35|55–56; CH|36|42|57
 hook: A variable is a mystery box. Algebra lets you work with the box before you even open it.
 idea: Variables hold numbers :: \(3x+5\) is an expression whose value depends on \(x\). To evaluate it, swap in the number: if \(x=4\), it's \(17\).
 eg: Evaluate \(4x-3\) when \(x=-2\). >> \(4(-2)-3=-8-3=-11\).
@@ -234,6 +325,7 @@ step: Distribute the 3: \(6x-15\).
 step: Distribute the \(-2\) to both terms: \(-2x+8\).
 step: Combine: \(6x-2x=4x\) and \(-15+8=-7\), giving \(4x-7\).
 warn: \(-(x-4)\) is \(-x+4\), not \(-x-4\). The minus sign hits every term in the parentheses.
+set: Quick check
 q: Evaluate \(2x^2-3x+1\) when \(x=4\).
 a: 21
 h: Square first: \(4^2=16\).
@@ -254,12 +346,97 @@ q: If \(a=3\), what is \(5a-(a-7)\)?
 a: 19
 h: Simplify first: \(5a-a+7\).
 s: \(5a-(a-7)=4a+7=12+7=19\).
+set: Practice 1
+q: Evaluate \(3x^2+2x\) when \(x=-2\).
+a: 8
+h: Square first. \((-2)^2=4\).
+s: \(3\cdot4+2(-2)=12-4=8\).
+q: What is the coefficient of \(x\) when \(5x-3+2x+8\) is simplified?
+a: 7
+h: Combine the like terms.
+s: \(5x+2x=7x\), so the expression is \(7x+5\) and the coefficient is 7.
+q: Simplify \(4(x+3)-(x-2)\).
+c: *\(3x+14\) || \(3x+10\) || \(5x+10\) || \(3x+1\)
+h: The minus sign changes both signs in \((x-2)\).
+s: \(4x+12-x+2=3x+14\).
+q: Which phrase matches \(2(n+5)\)?
+c: *Twice the sum of a number and 5 || 5 more than twice a number || Twice a number, plus 5 || The sum of 2, a number and 5
+h: The parentheses say what happens first.
+s: Add 5 first, then double. The second and third phrases both mean \(2n+5\).
+q: Simplify \(\dfrac{3x}{5}+\dfrac{x}{10}\).
+c: *\(\dfrac{7x}{10}\) || \(\dfrac{4x}{15}\) || \(\dfrac{4x}{10}\) || \(\dfrac{3x}{50}\)
+h: Use 10 as the common denominator.
+s: \(\frac{6x}{10}+\frac{x}{10}=\frac{7x}{10}\).
+set: Practice 2
+q: Simplify \(\dfrac{12x^3}{8x}\) for \(x\ne0\), then find its value when \(x=4\).
+a: 24
+h: Cancel the shared factor \(4x\).
+s: \(\frac{12x^3}{8x}=\frac{3x^2}2\), and \(\frac{3\cdot16}2=24\).
+q: What is the largest number you can factor out of every term of \(18x^2+30x-42\)?
+a: 6
+h: Find the GCD of 18, 30 and 42.
+s: The GCD is 6: \(6(3x^2+5x-7)\).
+q: Which expression is equal to \(-3(2-x)\)?
+c: *\(3x-6\) || \(-6-3x\) || \(6-3x\) || \(-6-x\)
+h: Multiply both terms by \(-3\).
+s: \(-3\cdot2=-6\) and \(-3\cdot(-x)=3x\), so it is \(3x-6\).
+q: Simplify \(x\cdot x^4\cdot x^2\). What is the exponent of \(x\)?
+a: 7
+h: Remember that \(x=x^1\).
+s: \(1+4+2=7\).
+q: Simplify \(\dfrac{x}{2}\div\dfrac{x}{6}\) for \(x\ne0\).
+a: 3
+h: Dividing is the same as multiplying by the reciprocal.
+s: \(\frac x2\cdot\frac6x=3\).
+set: Mixed
+q: A taxi charges $4 plus $3 per mile. How many dollars does a trip of \(m\) miles cost when \(m=7\)?
+a: 25
+h: Write the cost as \(4+3m\).
+s: \(4+3\cdot7=25\).
+q: Sam has \(n\) stickers. Ria has twice as many, less 5. Together they have \(3n-k\) stickers. What is \(k\)?
+a: 5
+h: Ria has \(2n-5\).
+s: \(n+(2n-5)=3n-5\), so \(k=5\).
+q: If \(2x+7=19\), what is \(6x+21\)?
+a: 57
+h: You don't need to find \(x\).
+s: \(6x+21=3(2x+7)=3\cdot19=57\).
+q: \(5(x+2)+3(x-4)=8x+c\) for every \(x\). What is \(c\)?
+a: -2
+h: Expand the left side.
+s: \(5x+10+3x-12=8x-2\), so \(c=-2\).
+q: Simplify \(\dfrac{4x+8}{4}-x\).
+a: 2
+h: Divide both terms on top by 4.
+s: \(x+2-x=2\).
+set: Challenge
+q: Simplify \(\dfrac{x+3}{2}-\dfrac{x-1}{3}\), then find its value when \(x=7\).
+a: 3
+h: Use 6 as the common denominator.
+s: \(\frac{3x+9-2x+2}6=\frac{x+11}6\), and \(\frac{18}6=3\).
+q: Pick any number. Add 6, double it, subtract 4, halve it, then subtract your original number. What do you always get?
+a: 4
+h: Call the number \(x\) and simplify after each step.
+s: \(\frac{2(x+6)-4}2-x=x+4-x=4\).
+q: For how many positive integers \(n\) is \(\dfrac{6n+12}{n+2}-\dfrac{12}{n}\) a positive integer?
+a: 4
+h: Simplify the first fraction.
+s: The first fraction is always 6, so \(6-\frac{12}n\) must be a positive integer. \(n\) divides 12 and is greater than 2: 3, 4, 6 or 12. That is 4 values.
+q: \(\dfrac{a}{3}+\dfrac{a}{4}+\dfrac{a}{6}=ka\) for every \(a\). What is \(k\)?
+a: 3/4
+h: Factor out \(a\).
+s: \(\frac{4+3+2}{12}=\frac9{12}=\frac34\).
+q: When \(x+x^2+x^3+x^4\) is divided by \(x\) and then evaluated at \(x=3\), what is the result?
+a: 40
+h: Factor out \(x\).
+s: \(1+x+x^2+x^3=1+3+9+27=40\).
 
 @ch 3
 title: One-Variable Linear Equations
 pages: 58–83
-rev: 79
+rev: 82
 sec: Solving Linear Equations I; Solving Linear Equations II; Word Problems; Linear Equations in Disguise
+bk: 3.1|1|5|63; 3.2|1|4|69; 3.3|1|6|73; 3.4|1|5|79; RE|19|34|82–83; CH|35|44|83
 hook: Every equation is a locked box with one key. Today you learn to pick the lock in reverse.
 idea: Undo in reverse :: To isolate \(x\), undo what was done to it, last step first. In \(2x+5=17\), subtract 5, then divide by 2.
 eg: Solve \(\frac{x}{4}-3=2\). >> Undo the subtraction first: \(\frac{x}{4}=5\). Then multiply by 4: \(x=20\).
@@ -275,6 +452,7 @@ step: Expand: \(4x+4-3x+6=24\).
 step: Simplify: \(x+10=24\), so \(x=14\).
 step: Check: \(\frac{15}{3}-\frac{12}{4}=5-3=2\). ✓
 warn: When you multiply by 12, multiply every term, including the lonely 2 on the right side.
+set: Quick check
 q: Solve \(5x-7=3x+9\).
 a: 8
 h: Get the \(x\)'s on one side: subtract \(3x\).
@@ -295,12 +473,97 @@ q: Maya is 3 times as old as her brother. In 6 years she will be twice as old as
 a: 6
 h: Let him be \(b\). In 6 years: Maya is \(3b+6\), he is \(b+6\).
 s: \(3b+6=2(b+6)\) gives \(3b+6=2b+12\), so \(b=6\).
+set: Practice 1
+q: Solve \(x-14=-5\).
+a: 9
+h: Add 14 to both sides.
+s: \(x=-5+14=9\).
+q: Solve \(7x+4=39\).
+a: 5
+h: Subtract 4 first.
+s: \(7x=35\), so \(x=5\).
+q: Solve \(12-3x=27\).
+a: -5
+h: Subtract 12 from both sides.
+s: \(-3x=15\), so \(x=-5\).
+q: Solve \(\dfrac{3x}{4}=18\).
+a: 24
+h: Multiply both sides by \(\frac43\).
+s: \(x=18\cdot\frac43=24\).
+q: Solve \(8x-5=2x+13\).
+a: 3
+h: Get all the \(x\)s on one side.
+s: \(6x=18\), so \(x=3\).
+set: Practice 2
+q: Solve \(4(2x-1)=3(x+7)\).
+a: 5
+h: Expand both sides.
+s: \(8x-4=3x+21\), so \(5x=25\) and \(x=5\).
+q: Solve \(\dfrac{x}{2}+\dfrac{x}{3}=10\).
+a: 12
+h: Multiply everything by 6.
+s: \(3x+2x=60\), so \(x=12\).
+q: Solve \(0.2x+1.5=3.1\).
+a: 8
+h: Multiply by 10 to clear the decimals.
+s: \(2x+15=31\), so \(2x=16\) and \(x=8\).
+q: How many solutions does \(3(x+2)=3x+5\) have?
+a: 0
+h: Expand the left side.
+s: \(3x+6=3x+5\) means \(6=5\), which is never true. There are 0 solutions.
+q: Solve \(\dfrac{12}{x}=\dfrac{3}{5}\).
+a: 20
+h: Cross-multiply.
+s: \(3x=60\), so \(x=20\).
+set: Mixed
+q: A number is doubled and then 9 is added. The result is 41. What is the number?
+a: 16
+h: Write \(2x+9=41\).
+s: \(2x=32\), so \(x=16\).
+q: A rectangle's length is 4 cm more than its width. Its perimeter is 52 cm. What is its width in cm?
+a: 11
+h: Width plus length is half of the perimeter.
+s: \(w+(w+4)=26\), so \(2w=22\) and \(w=11\).
+q: A jar has nickels and dimes only, 30 coins worth $2.15. How many dimes are there?
+a: 13
+h: If there are \(d\) dimes, there are \(30-d\) nickels.
+s: \(10d+5(30-d)=215\), so \(5d=65\) and \(d=13\).
+q: Leo is 4 years older than Ana. In 3 years, the sum of their ages will be 40. How old is Ana now?
+a: 15
+h: In 3 years, both of them are 3 years older.
+s: \((a+3)+(a+7)=40\), so \(2a=30\) and \(a=15\).
+q: Two trains leave the same station in opposite directions at 60 mph and 75 mph. After how many hours are they 405 miles apart?
+a: 3
+h: Add the speeds.
+s: \(135t=405\), so \(t=3\).
+set: Challenge
+q: Solve \(\dfrac{2x-1}{3}-\dfrac{x+2}{4}=\dfrac{x}{6}\).
+a: 10/3
+h: Multiply everything by 12.
+s: \(8x-4-3x-6=2x\), so \(3x=10\) and \(x=\frac{10}3\).
+q: For what value of \(k\) does \(kx+6=4x-1\) have no solution?
+a: 4
+h: The \(x\) terms must cancel.
+s: If \(k=4\), the equation says \(6=-1\), which is never true.
+q: Solve \(\dfrac{5}{x-1}=\dfrac{3}{x-3}\).
+a: 6
+h: Cross-multiply, then check that no denominator is 0.
+s: \(5x-15=3x-3\), so \(2x=12\) and \(x=6\).
+q: Half of a flock flew away. Then 6 birds came back. Then a third of the birds there left, and 20 were still there. How many birds were in the flock at first?
+a: 48
+h: Work backwards from 20.
+s: Before a third left there were 30. Before 6 came back there were 24. So the flock had 48.
+q: How many liters of water must be added to 12 liters of a 30% juice drink to make it 20% juice?
+a: 6
+h: The amount of juice stays the same.
+s: The juice is 3.6 liters. \(0.2(12+w)=3.6\), so \(12+w=18\) and \(w=6\).
 
 @ch 4
 title: More Variables
 pages: 84–103
 rev: 101
 sec: Evaluating Multi-Variable Expressions; Still More Arithmetic; Distribution and Factoring; Fractions; Equations
+bk: 4.1|1|2|86–87; 4.2|1|5|91; 4.3|1|7|96; 4.4|1|4|99; 4.5|1|2|101; RE|18|33|101–102; CH|34|41|103
 hook: One letter was fun. Now the whole alphabet joins the party, and the same rules keep everyone in line.
 idea: Substitute every variable :: Replace each letter with its number (use parentheses around negatives!) and then follow the order of operations.
 eg: Evaluate \(a^2-2ab\) when \(a=3\) and \(b=-1\). >> \(9-2(3)(-1)=9+6=15\).
@@ -315,6 +578,7 @@ step: Collect the \(x\) terms on the left: \(ax-cx=d-b\).
 step: Factor out \(x\): \(x(a-c)=d-b\).
 step: Divide: \(x=\dfrac{d-b}{a-c}\).
 warn: You may divide by \(a-c\) only because we know \(a\ne c\). Dividing by something that might be zero is a classic trap.
+set: Quick check
 q: If \(x=2\) and \(y=-3\), find \(x^2y-2xy^2\).
 a: -48
 h: \(y^2=9\), and keep the sign of \(y\) in the first term.
@@ -335,12 +599,97 @@ q: If \(\dfrac{a}{b}=3\) and \(\dfrac{b}{c}=4\), what is \(\dfrac{a}{c}\)?
 a: 12
 h: Multiply the two fractions.
 s: \(\frac{a}{b}\cdot\frac{b}{c}=\frac{a}{c}\), so \(\frac{a}{c}=3\cdot4=12\).
+set: Practice 1
+q: If \(a=5\) and \(b=-2\), what is \(ab+b^2\)?
+a: -6
+h: Watch the signs.
+s: \(-10+4=-6\).
+q: What is the coefficient of \(xy\) in \(7xy-2x+3yx-xy\)?
+a: 9
+h: \(yx\) is the same as \(xy\).
+s: \(7+3-1=9\).
+q: Which expression is equal to \(2x(3y-x)\)?
+c: *\(6xy-2x^2\) || \(6xy-2x\) || \(5xy-2x^2\) || \(6xy-x^2\)
+h: Multiply \(2x\) by each term.
+s: \(2x\cdot3y=6xy\) and \(2x\cdot x=2x^2\), so it is \(6xy-2x^2\).
+q: Which is the complete factorization of \(8a^2b+12ab\)?
+c: *\(4ab(2a+3)\) || \(4a(2ab+3b)\) || \(2ab(4a+6)\) || \(4ab(2a+3b)\)
+h: Take out everything the two terms share.
+s: They share \(4ab\): \(4ab\cdot2a+4ab\cdot3\). The second and third choices can still be factored more, and the last one has the wrong value.
+q: Solve \(y=3x-7\) for \(x\), then find \(x\) when \(y=11\).
+a: 6
+h: Add 7 to both sides, then divide by 3.
+s: \(x=\frac{y+7}3=\frac{18}3=6\).
+set: Practice 2
+q: Simplify \(\dfrac{6x^2y}{9xy^2}\) for non-zero \(x\) and \(y\).
+c: *\(\dfrac{2x}{3y}\) || \(\dfrac{2y}{3x}\) || \(\dfrac{2}{3xy}\) || \(\dfrac{2xy}{3}\)
+h: Cancel \(3xy\) from the top and bottom.
+s: \(\frac{3xy\cdot2x}{3xy\cdot3y}=\frac{2x}{3y}\).
+q: Simplify \(\dfrac1a+\dfrac1b\) for non-zero \(a\) and \(b\).
+c: *\(\dfrac{a+b}{ab}\) || \(\dfrac{2}{a+b}\) || \(\dfrac{1}{a+b}\) || \(\dfrac{2}{ab}\)
+h: The common denominator is \(ab\).
+s: \(\frac b{ab}+\frac a{ab}=\frac{a+b}{ab}\).
+q: \((3a-2b)-(a-5b)=2a+kb\) for all \(a\) and \(b\). What is \(k\)?
+a: 3
+h: Subtracting \(-5b\) adds \(5b\).
+s: \(-2b+5b=3b\), so \(k=3\).
+q: The area of a triangle is \(A=\frac12bh\). What is \(h\) when \(A=54\) and \(b=9\)?
+a: 12
+h: Solve for \(h\) first: \(h=\frac{2A}b\).
+s: \(\frac{108}9=12\).
+q: If \(x=-1\), \(y=4\) and \(z=3\), what is \(\dfrac{x-yz}{x+y}\)?
+a: -13/3
+h: Work out the top and bottom separately.
+s: The top is \(-1-12=-13\) and the bottom is 3, so it is \(-\frac{13}3\).
+set: Mixed
+q: If \(x+y=9\) and \(z=4\), what is \(xz+yz\)?
+a: 36
+h: Factor out \(z\).
+s: \(z(x+y)=4\cdot9=36\).
+q: \(C=\frac59(F-32)\) turns Fahrenheit into Celsius. What Fahrenheit temperature equals \(35^\circ\) Celsius?
+a: 95
+h: Multiply by \(\frac95\), then add 32.
+s: \(35\cdot\frac95=63\), and \(63+32=95\).
+q: A shop sells \(p\) pens at $2 each and \(n\) notebooks at $5 each. If \(p=3n\) and \(n=8\), how many dollars does it take in?
+a: 88
+h: Write the total with \(n\) only.
+s: \(2p+5n=6n+5n=11n=88\).
+q: If \(\dfrac{x}{y}=\dfrac23\), what is \(\dfrac{x+y}{y}\)?
+a: 5/3
+h: Split the fraction.
+s: \(\frac xy+\frac yy=\frac23+1=\frac53\).
+q: If \(2a-3b=7\), what is \(9b-6a\)?
+a: -21
+h: Compare the coefficients with \(2a-3b\).
+s: \(9b-6a=-3(2a-3b)=-21\).
+set: Challenge
+q: If \(\dfrac{a}{b}=\dfrac{3}{4}\) and \(\dfrac{b}{c}=\dfrac{8}{9}\), what is \(\dfrac{a+c}{b}\)?
+a: 15/8
+h: Split it into \(\frac ab+\frac cb\).
+s: \(\frac34+\frac98=\frac{15}8\).
+q: If \(xy=6\) and \(x+y=5\), what is \(\dfrac1x+\dfrac1y\)?
+a: 5/6
+h: Combine the fractions.
+s: \(\frac{x+y}{xy}=\frac56\).
+q: If \(\dfrac{1}{x}=\dfrac{1}{a}+\dfrac{1}{b}\), what is \(x\) when \(a=12\) and \(b=20\)?
+a: 15/2
+h: Solving for \(x\) gives \(\frac{ab}{a+b}\).
+s: \(\frac{240}{32}=\frac{15}2\).
+q: Solve \(ax-3=bx+5\) for \(x\) in terms of \(a\) and \(b\). What is \(x\) when \(a-b=4\)?
+a: 2
+h: Collect the \(x\) terms and factor.
+s: \(x(a-b)=8\), so \(x=\frac8{a-b}=2\).
+q: If \(\dfrac{x+2y}{x-y}=5\), what is \(\dfrac{x}{y}\)?
+a: 7/4
+h: Clear the fraction and collect like terms.
+s: \(x+2y=5x-5y\), so \(7y=4x\) and \(\frac xy=\frac74\).
 
 @ch 5
 title: Multi-Variable Linear Equations
 pages: 104–137
-rev: 131
+rev: 133
 sec: Introduction to Two-Variable Linear Equations; Substitution; Elimination; Word Problems; More Linear Equations in Disguise; More Variables
+bk: 5.1|1|5|107–108; 5.2|1|4|111–112; 5.3|1|4|117; 5.4|1|5|122; 5.5|1|3|125–126; 5.6|1|4|130–131; RE|20|31|133–135; CH|32|41|135–136
 hook: Two unknowns, two clues. Like a detective, you combine the clues until only one suspect is left.
 idea: Two unknowns need two equations :: \(x+y=10\) alone has endless solutions. Add a second clue like \(x-y=2\) and only one pair works.
 eg: Find two different solutions of \(x+y=10\). >> \((3,7)\) and \((12,-2)\) both work, and so do infinitely many other pairs.
@@ -356,6 +705,7 @@ step: Substitute: \(2(y+1)+3y=12\), so \(5y+2=12\) and \(y=2\).
 step: Then \(x=y+1=3\).
 step: Check in both equations: \(6+6=12\) ✓ and \(3-2=1\) ✓.
 warn: Finding one variable isn't the finish line. Plug it back in to get the other, then check both original equations.
+set: Quick check
 q: If \(x+y=11\) and \(x-y=3\), what is \(x\)?
 a: 7
 h: Add the two equations.
@@ -376,12 +726,118 @@ q: If \(4x+3y=29\) and \(3x+4y=27\), what is \(x+y\)?
 a: 8
 h: Don't solve for \(x\) and \(y\) separately. Add!
 s: Adding gives \(7x+7y=56\), so \(x+y=8\).
+set: Practice 1
+q: \(y=2x+1\) and \(x=4\). What is \(y\)?
+a: 9
+h: Put 4 in place of \(x\).
+s: \(2\cdot4+1=9\).
+q: Solve \(y=x+3\) and \(2x+y=18\). What is \(x\)?
+a: 5
+h: Substitute \(x+3\) for \(y\).
+s: \(3x+3=18\), so \(x=5\).
+q: Solve \(5x+2y=24\) and \(3x-2y=8\). What is \(x\)?
+a: 4
+h: Add the equations.
+s: \(8x=32\), so \(x=4\).
+q: Solve \(x+4y=17\) and \(x+y=8\). What is \(y\)?
+a: 3
+h: Subtract the equations.
+s: \(3y=9\), so \(y=3\).
+q: The pair \((3,k)\) is a solution of \(4x-5y=2\). What is \(k\)?
+a: 2
+h: Put \(x=3\) and \(y=k\).
+s: \(12-5k=2\), so \(5k=10\) and \(k=2\).
+set: Practice 2
+q: Solve \(2x+3y=13\) and \(5x-2y=4\). What is \(x+y\)?
+a: 5
+h: Multiply the first by 2 and the second by 3, then add.
+s: \(4x+15x=26+12\), so \(19x=38\), \(x=2\) and \(y=3\). The sum is 5.
+q: How many solutions does the system \(2x-y=3\) and \(4x-2y=7\) have?
+a: 0
+h: Double the first equation.
+s: \(4x-2y=6\), but it should also be 7. That is impossible, so there are 0 solutions.
+q: Solve \(\dfrac{x}{2}+y=7\) and \(x-y=5\). What is \(x\)?
+a: 8
+h: Add the equations.
+s: \(\frac{3x}2=12\), so \(x=8\).
+q: \(x+y+z=12\), \(y=2x\) and \(z=3x\). What is \(z\)?
+a: 6
+h: Write everything with \(x\).
+s: \(6x=12\), so \(x=2\) and \(z=6\).
+q: \(3x+y=10\) and \(x+3y=14\). What is \(x+y\)?
+a: 6
+h: Add the equations before solving.
+s: \(4x+4y=24\), so \(x+y=6\).
+set: Practice 3
+q: \(x+y=10\), \(y+z=7\) and \(x-z=3\). How many solutions does this system have?
+c: *Infinitely many || None || Exactly one || Exactly three
+h: Subtract the second equation from the first.
+s: Subtracting gives \(x-z=3\), which is the third equation. It tells us nothing new, so there are infinitely many.
+q: Solve \(\dfrac1x+\dfrac1y=5\) and \(\dfrac1x-\dfrac1y=1\). What is \(x\)?
+a: 1/3
+h: Treat \(\frac1x\) as a new variable.
+s: Adding gives \(\frac2x=6\), so \(\frac1x=3\) and \(x=\frac13\).
+q: \(a+b+c=6\), \(a-b+c=2\) and \(a+b-c=0\). What is \(a\)?
+a: 1
+h: Subtract the second equation from the first.
+s: \(2b=4\), so \(b=2\). First minus third gives \(2c=6\), so \(c=3\). Then \(a=1\).
+q: For what value of \(k\) do \(kx+6y=9\) and \(2x+3y=5\) have no solution?
+a: 4
+h: The \(x\) and \(y\) coefficients must be in the same ratio.
+s: \(6=2\cdot3\), so \(k=2\cdot2=4\). Then \(4x+6y\) would need to be both 9 and 10.
+q: \(100x+99y=301\) and \(99x+100y=296\). What is \(x-y\)?
+a: 5
+h: Subtract the equations.
+s: \(x-y=301-296=5\).
+set: Mixed
+q: Two numbers have a sum of 41 and a difference of 13. What is the larger one?
+a: 27
+h: Add the two equations.
+s: Twice the larger number is 54, so it is 27.
+q: Three apples and two pears cost $4.10. One apple and two pears cost $2.70. How many cents does a pear cost?
+a: 100
+h: Subtract to find the price of an apple.
+s: Two apples cost $1.40, so one costs 70 cents. Then two pears cost \(270-70=200\), and one costs 100 cents.
+q: A farm has chickens and goats: 22 heads and 60 legs. How many goats are there?
+a: 8
+h: If they were all chickens, how many legs would there be?
+s: 22 chickens have 44 legs. The other 16 legs come from goats, 2 extra each, so there are 8.
+q: A boat goes 24 miles downstream in 2 hours and takes 3 hours to come back. What is the speed of the current, in mph?
+a: 2
+h: Downstream speed is boat plus current. Upstream speed is boat minus current.
+s: The speeds are 12 and 8. The current is \((12-8)\div2=2\).
+q: Chemist Mei mixes a 10% acid solution with a 40% one to get 30 liters that is 20% acid. How many liters of the 40% solution does she use?
+a: 10
+h: Write one equation for the liters and one for the acid.
+s: \(x+y=30\) and \(0.1x+0.4y=6\). Then \(0.3y=3\), so \(y=10\).
+set: Challenge
+q: \(ab=12\), \(bc=20\) and \(ca=15\), and all three numbers are positive. What is \(abc\)?
+a: 60
+h: Multiply all three equations.
+s: \((abc)^2=12\cdot20\cdot15=3600\), so \(abc=60\).
+q: The sum of four numbers is 100. Each of the first three is half of the one after it. What is the largest number?
+a: 160/3
+h: Call the first one \(x\).
+s: \(x+2x+4x+8x=15x=100\), so \(x=\frac{20}3\) and the largest is \(8x=\frac{160}3\).
+q: \(\dfrac{xy}{x+y}=2\) and \(x=3y\). What is \(y\)?
+a: 8/3
+h: Substitute \(3y\) for \(x\) and cancel.
+s: \(\frac{3y^2}{4y}=\frac{3y}4=2\), so \(y=\frac83\).
+q: Five years ago, Kim was 4 times as old as Lee. Five years from now, Kim will be twice as old as Lee. How old is Kim now?
+a: 25
+h: Write both equations with their ages now.
+s: \(K-5=4(L-5)\) and \(K+5=2(L+5)\). Subtracting gives \(L=10\), and \(K=25\).
+q: \(w+x+y=10\), \(x+y+z=13\), \(y+z+w=15\) and \(z+w+x=16\). What is \(w\)?
+a: 5
+h: Add all four equations.
+s: \(3(w+x+y+z)=54\), so the total is 18. \(w=18-13=5\).
 
 @ch 6
 title: Ratios and Percents
 pages: 138–167
-rev: 163
+rev: 165
 sec: Basic Ratio Problems; More Challenging Ratio Problems; Conversion Factors; Percent; Percentage Problems
+bk: 6.1|1|5|142; 6.2|1|6|147; 6.3|1|6|153; 6.4|1|5|157; 6.5|1|7|163; RE|21|43|165–166; CH|44|55|166–167
 hook: Shops, recipes, sports stats: percents and ratios are the math you'll meet most often in real life.
 idea: Ratios are parts :: A ratio of 3 : 5 means 3 parts to 5 parts, so 8 equal parts in total.
 eg: Red and blue marbles are in the ratio 3 : 5. There are 40 marbles. How many are red? >> 8 parts make 40, so each part is 5. Red: \(3\cdot5=15\).
@@ -397,6 +853,7 @@ step: Up 20%: \(100\cdot1.2=120\).
 step: Down 20%: \(120\cdot0.8=96\).
 step: The final price is 4% lower than the start.
 warn: Up 20% then down 20% does not bring you back. The second 20% is taken from a bigger number.
+set: Quick check
 q: The ratio of boys to girls in a class is 4 : 5. There are 36 students. How many are girls?
 a: 20
 h: How many equal parts are there in total?
@@ -417,12 +874,97 @@ q: A town grows from 800 people to 1000 people. What is the percent increase?
 a: 25
 h: Divide the change by the original.
 s: \(\frac{200}{800}=0.25=25\%\).
+set: Practice 1
+q: The ratio of red to blue beads is 3 : 7. There are 21 red beads. How many blue beads are there?
+a: 49
+h: How many times bigger is 21 than 3?
+s: \(21=3\cdot7\), so blue is \(7\cdot7=49\).
+q: What is 35% of 80?
+a: 28
+h: 35% is \(\frac{7}{20}\).
+s: \(0.35\cdot80=28\).
+q: 18 is what percent of 72?
+a: 25
+h: Write it as a fraction first.
+s: \(\frac{18}{72}=\frac14=25\%\).
+q: 24 is 60% of what number?
+a: 40
+h: Write \(0.6x=24\).
+s: \(x=24\div0.6=40\).
+q: How many inches are in 5 yards?
+a: 180
+h: There are 3 feet in a yard and 12 inches in a foot.
+s: \(5\cdot3\cdot12=180\).
+set: Practice 2
+q: A recipe uses flour, sugar and butter in the ratio 5 : 2 : 1. The mix weighs 640 grams. How many grams is the sugar?
+a: 160
+h: How many equal parts are there?
+s: There are 8 parts of 80 grams, and sugar is 2 parts: 160.
+q: A $60 jacket goes up in price by 15%. How many dollars does it cost now?
+a: 69
+h: Multiply by 1.15.
+s: 15% of 60 is 9, so it costs \(60+9=69\).
+q: A price drops from $80 to $68. What is the percent decrease?
+a: 15
+h: Divide the change by the original price.
+s: \(\frac{12}{80}=0.15\), which is 15%.
+q: \(x:y=2:3\) and \(y:z=6:5\). What is \(\dfrac{x}{z}\)?
+a: 4/5
+h: Multiply the two fractions.
+s: \(\frac23\cdot\frac65=\frac{12}{15}=\frac45\).
+q: A machine fills 45 bottles in a minute. How many bottles does it fill in 3 hours?
+a: 8100
+h: Change the hours to minutes.
+s: \(45\cdot60\cdot3=8100\).
+set: Mixed
+q: A map uses a scale of 1 inch to 25 miles. Two towns are 3.4 inches apart on the map. How many miles apart are they?
+a: 85
+h: Multiply.
+s: \(3.4\cdot25=85\).
+q: In a school, 40% of the students are in band, and 25% of the band students play drums. What percent of all the students play drums in the band?
+a: 10
+h: Take a percent of a percent.
+s: \(0.4\cdot0.25=0.1\), which is 10%.
+q: A shirt is marked up 50% and then sold at 20% off the new price. It sells for $36. What was the price before the markup, in dollars?
+a: 30
+h: Multiply the two changes together.
+s: \(1.5\cdot0.8=1.2\), and \(36\div1.2=30\).
+q: The ratio of cats to dogs at a shelter is 5 : 4. After 6 more dogs arrive, it is 1 : 1. How many cats are there?
+a: 30
+h: Call them \(5x\) and \(4x\).
+s: \(4x+6=5x\), so \(x=6\) and there are 30 cats.
+q: A test has 40 questions. Dana got 85% right. How many did Dana get wrong?
+a: 6
+h: What percent were wrong?
+s: 15% of 40 is 6.
+set: Challenge
+q: A number is increased by 25%. By what percent must the result be decreased to get back to the original number?
+a: 20
+h: Try starting with 100.
+s: 100 becomes 125. Going back takes off 25 out of 125, which is 20%.
+q: Fresh grapes are 80% water. Raisins are 20% water. How many pounds of fresh grapes make 5 pounds of raisins?
+a: 20
+h: The part that is not water stays the same.
+s: 5 pounds of raisins hold 4 pounds that is not water. That is 20% of the grapes, so there were 20 pounds.
+q: \(a:b=3:4\) and \(a+b=c\). What percent of \(c\) is \(b-a\)? Give a fraction of 100, such as 50/3.
+a: 100/7
+h: Use \(a=3\) and \(b=4\).
+s: \(c=7\) and \(b-a=1\), so it is \(\frac{100}7\) percent.
+q: Paint is mixed 2 : 3 (blue to yellow). There are 20 liters. How many liters of blue must be added to make the ratio 1 : 1?
+a: 4
+h: How much of each color is there now?
+s: There are 8 liters of blue and 12 of yellow, so add 4.
+q: A square's side length grows by 10%. By what percent does its area grow?
+a: 21
+h: Multiply the growth factor by itself.
+s: \(1.1^2=1.21\), so the area grows by 21%.
 
 @ch 7
 title: Proportion
 pages: 168–188
-rev: 185
+rev: 186
 sec: Direct Proportion; Inverse Proportion; Joint Proportion; Rate Problems
+bk: 7.1|1|4|171; 7.2|1|3|173; 7.3|1|2|178; 7.4|1|7|184; RE|17|33|186–187; CH|34|49|187–188
 hook: Double the pizza, double the price. Double the friends, half the slices each. That's proportion.
 idea: Direct proportion :: \(y=kx\). If \(x\) doubles, \(y\) doubles. The ratio \(\frac{y}{x}\) stays the same.
 eg: 3 notebooks cost $4.50. How much do 7 cost? >> Each costs \(\$1.50\), so 7 cost \(7\cdot1.50=\$10.50\).
@@ -437,6 +979,7 @@ step: Pipe A fills \(\frac13\) of the tank per hour. Pipe B fills \(\frac16\).
 step: Together: \(\frac13+\frac16=\frac12\) tank per hour.
 step: So the full tank takes 2 hours.
 warn: Average speed is total distance divided by total time. It is usually not the average of the two speeds.
+set: Quick check
 q: \(y\) varies directly with \(x\), and \(y=12\) when \(x=4\). Find \(y\) when \(x=10\).
 a: 30
 h: Find \(k\) from \(y=kx\).
@@ -457,13 +1000,98 @@ q: \(z\) varies jointly with \(x\) and \(y\). If \(z=24\) when \(x=2\) and \(y=3
 a: 80
 h: \(z=kxy\). Find \(k\).
 s: \(24=6k\) gives \(k=4\), so \(z=4\cdot5\cdot4=80\).
+set: Practice 1
+q: \(y\) varies directly with \(x\), and \(y=15\) when \(x=6\). What is \(y\) when \(x=14\)?
+a: 35
+h: Find \(\frac yx\).
+s: \(\frac yx=\frac52\), so \(y=\frac52\cdot14=35\).
+q: \(y\) varies inversely with \(x\), and \(y=10\) when \(x=9\). What is \(x\) when \(y=15\)?
+a: 6
+h: The product \(xy\) stays the same.
+s: \(xy=90\), so \(x=90\div15=6\).
+q: Which table shows \(y\) directly proportional to \(x\)?
+c: *\((2,6),\ (3,9),\ (5,15)\) || \((1,3),\ (2,4),\ (3,5)\) || \((1,12),\ (2,6),\ (3,4)\) || \((1,1),\ (2,4),\ (3,9)\)
+h: Divide \(y\) by \(x\) in each pair.
+s: In the first table \(\frac yx\) is always 3.
+q: A car uses 4 gallons to go 130 miles. How many miles does it go on 10 gallons?
+a: 325
+h: Miles are directly proportional to gallons.
+s: \(130\div4=32.5\) miles per gallon, and \(32.5\cdot10=325\).
+q: \(z\) varies jointly with \(x\) and \(y\), and \(z=30\) when \(x=3\) and \(y=5\). What is \(z\) when \(x=4\) and \(y=7\)?
+a: 56
+h: Write \(z=kxy\).
+s: \(30=15k\), so \(k=2\) and \(z=2\cdot28=56\).
+set: Practice 2
+q: \(y\) is directly proportional to \(x^2\), and \(y=12\) when \(x=2\). What is \(y\) when \(x=5\)?
+a: 75
+h: Write \(y=kx^2\).
+s: \(12=4k\), so \(k=3\) and \(y=3\cdot25=75\).
+q: \(y\) is inversely proportional to \(x\). If \(x\) is tripled, \(y\) becomes 8. What was \(y\) before?
+a: 24
+h: Tripling one divides the other by 3.
+s: \(y\) was \(8\cdot3=24\).
+q: \(z\) is directly proportional to \(x\) and inversely proportional to \(y\). \(z=6\) when \(x=9\) and \(y=3\). What is \(z\) when \(x=10\) and \(y=4\)?
+a: 5
+h: Write \(z=\frac{kx}y\).
+s: \(6=3k\), so \(k=2\) and \(z=\frac{20}4=5\).
+q: 6 printers finish a job in 20 minutes. How many minutes do 8 printers take?
+a: 15
+h: The number of printer-minutes stays the same.
+s: \(6\cdot20=120\), and \(120\div8=15\).
+q: A cyclist rides at 18 mph. How many minutes does a 6-mile ride take?
+a: 20
+h: Time is distance divided by speed.
+s: \(\frac6{18}=\frac13\) hour, which is 20 minutes.
+set: Mixed
+q: Tia paints a fence in 4 hours. Ben paints it in 12 hours. How many hours do they take together?
+a: 3
+h: Add the parts they paint in one hour.
+s: \(\frac14+\frac1{12}=\frac13\) of the fence each hour, so 3 hours.
+q: Two cars start 300 miles apart and drive toward each other at 55 mph and 45 mph. In how many hours do they meet?
+a: 3
+h: How fast does the gap close?
+s: It closes at 100 mph, so they meet after 3 hours.
+q: 4 cooks make 60 pies in 5 hours. How many pies do 6 cooks make in 8 hours?
+a: 144
+h: Find how many pies one cook makes in one hour.
+s: \(60\div20=3\) pies per cook per hour, and \(3\cdot6\cdot8=144\).
+q: A runner leaves at 6 mph. Half an hour later, a cyclist leaves on the same path at 15 mph. How many minutes does the cyclist take to catch up?
+a: 20
+h: How far ahead is the runner? How fast does the gap close?
+s: The runner is 3 miles ahead and the gap closes at 9 mph. \(\frac39\) hour is 20 minutes.
+q: A pump fills a pool in 6 hours. A leak would empty the full pool in 10 hours. With both going, how many hours does it take to fill?
+a: 15
+h: Subtract the leak's rate.
+s: \(\frac16-\frac1{10}=\frac1{15}\) of the pool each hour, so 15 hours.
+set: Challenge
+q: You walk up a hill at 2 mph and down the same path at 6 mph. What is your average speed for the whole walk, in mph?
+a: 3
+h: Pick a distance, such as 6 miles each way.
+s: 6 miles up takes 3 hours and down takes 1 hour. 12 miles in 4 hours is 3 mph.
+q: Ana and Raj paint a room together in 6 hours. Ana alone takes 10 hours. How many hours does Raj take alone?
+a: 15
+h: Subtract Ana's hourly part from the part they do together.
+s: \(\frac16-\frac1{10}=\frac1{15}\), so Raj takes 15 hours.
+q: \(x\) is directly proportional to \(y\), and \(y\) is inversely proportional to \(z\). When \(x=12\), \(z=5\). What is \(x\) when \(z=15\)?
+a: 4
+h: How are \(x\) and \(z\) related?
+s: \(x\) is inversely proportional to \(z\), so \(xz=60\) and \(x=60\div15=4\).
+q: At a steady rate, 5 cats catch 5 mice in 5 minutes. How many cats are needed to catch 100 mice in 50 minutes?
+a: 10
+h: How many mice does one cat catch in 50 minutes?
+s: One cat catches 1 mouse in 5 minutes, so 10 mice in 50 minutes. That takes 10 cats.
+q: A train passes a pole in 8 seconds and a 180-meter platform in 20 seconds. How many meters long is the train?
+a: 120
+h: The extra 12 seconds come from the platform.
+s: The speed is \(180\div12=15\) meters per second, so the train is \(15\cdot8=120\) meters long.
 
 @ch 8
 title: Graphing Lines
 pages: 189–232
-rev: 226
+rev: 229
 widget: line
 sec: The Number Line and the Cartesian Plane; Introduction to Graphing Linear Equations; Using Slope in Problems; Find the Equation; Slope and Intercepts; Comparing Lines
+bk: 8.1|1|6|195–196; 8.2|1|4|205; 8.3|1|5|209; 8.4|1|5|213; 8.5|1|7|218–219; 8.6|1|5|225–226; RE|28|48|229–230; CH|49|60|230–231
 hook: Equations have pictures. A linear equation draws a perfectly straight road across the plane.
 idea: The coordinate plane :: Every point is an address \((x,y)\): how far right, then how far up.
 eg: In which quadrant is \((-3,5)\)? >> Left 3 and up 5: Quadrant II (top left).
@@ -478,6 +1106,7 @@ step: Slope: \(m=\frac{11-2}{4-1}=\frac93=3\).
 step: Use \(y=3x+b\) with the point \((1,2)\): \(2=3+b\), so \(b=-1\).
 step: The line is \(y=3x-1\). Check with \((4,11)\): \(12-1=11\) ✓.
 warn: Subtract in the same order on top and bottom. \(\frac{11-2}{1-4}\) gives the wrong sign.
+set: Quick check
 q: What is the slope of the line through \((2,-1)\) and \((6,7)\)?
 a: 2
 h: Rise: \(7-(-1)\). Run: \(6-2\).
@@ -498,12 +1127,118 @@ q: A line passes through \((0,5)\) and is parallel to \(y=-3x+1\). What is \(y\)
 a: -1
 h: Same slope, new intercept.
 s: The line is \(y=-3x+5\), so \(y=-6+5=-1\).
+set: Practice 1
+q: What is the distance between 8 and \(-5\) on the number line?
+a: 13
+h: Subtract the smaller from the larger.
+s: \(8-(-5)=13\).
+q: What is the slope of the line through \((1,8)\) and \((5,-4)\)?
+a: -3
+h: Divide the change in \(y\) by the change in \(x\).
+s: \(\frac{-4-8}{5-1}=\frac{-12}4=-3\).
+q: What is the slope of the line \(6x-2y=9\)?
+a: 3
+h: Solve for \(y\).
+s: \(y=3x-\frac92\), so the slope is 3.
+q: What is the \(y\)-intercept of \(y=5x-8\)?
+a: -8
+h: Put \(x=0\).
+s: When \(x=0\), \(y=-8\).
+q: What is the slope of the horizontal line through \((4,7)\)?
+a: 0
+h: How much does \(y\) change along the line?
+s: \(y\) never changes, so the slope is 0.
+set: Practice 2
+q: A line has slope 2 and passes through \((3,1)\). What is \(y\) on this line when \(x=10\)?
+a: 15
+h: How far does \(x\) move?
+s: \(x\) goes up by 7, so \(y\) goes up by 14: \(1+14=15\).
+q: Which equation is the line through \((0,-2)\) and \((4,6)\)?
+c: *\(y=2x-2\) || \(y=-2x+2\) || \(y=\frac12x-2\) || \(y=2x+2\)
+h: Find the slope. One point gives you the intercept.
+s: The slope is \(\frac84=2\) and the \(y\)-intercept is \(-2\), so \(y=2x-2\).
+q: What is the slope of a line perpendicular to \(y=-\frac14x+3\)?
+a: 4
+h: The product of the two slopes is \(-1\).
+s: \(-\frac14\cdot4=-1\), so the slope is 4.
+q: What is the \(x\)-intercept of \(5x+3y=30\)?
+a: 6
+h: Put \(y=0\).
+s: \(5x=30\), so \(x=6\).
+q: The points \((2,3)\), \((4,k)\) and \((7,13)\) are on one line. What is \(k\)?
+a: 7
+h: Find the slope from the first and last points.
+s: The slope is \(\frac{10}5=2\), so \(k=3+2\cdot2=7\).
+set: Practice 3
+q: Where do \(y=x+1\) and \(y=3x-5\) cross? Give the \(x\)-coordinate.
+a: 3
+h: Set them equal.
+s: \(x+1=3x-5\), so \(2x=6\) and \(x=3\).
+q: What is the \(x\)-coordinate of the point halfway between \((-3,5)\) and \((11,1)\)?
+a: 4
+h: Average the two \(x\)-values.
+s: \(\frac{-3+11}2=4\).
+q: What is the distance from \((1,2)\) to \((7,10)\)?
+a: 10
+h: Use a right triangle with legs 6 and 8.
+s: \(\sqrt{6^2+8^2}=\sqrt{100}=10\).
+q: Which line is parallel to \(3x+y=4\)?
+c: *\(6x+2y=1\) || \(3x-y=4\) || \(x-3y=4\) || \(x+3y=4\)
+h: Compare the slopes.
+s: \(3x+y=4\) has slope \(-3\). So does \(6x+2y=1\), since \(y=-3x+\frac12\).
+q: A vertical line passes through \((6,-2)\). At what value of \(x\) does it cross the \(x\)-axis?
+a: 6
+h: \(x\) is the same everywhere on a vertical line.
+s: The line is \(x=6\), so it crosses at 6.
+set: Mixed
+q: A candle is 20 cm tall and loses 1.5 cm every hour. How many centimeters tall is it after 6 hours?
+a: 11
+h: The height is \(20-1.5t\).
+s: \(20-1.5\cdot6=20-9=11\).
+q: A line passes through \((2,5)\) and \((6,13)\). What is its \(y\)-intercept?
+a: 1
+h: Find the slope, then move back to \(x=0\).
+s: The slope is 2, so at \(x=0\), \(y=5-2\cdot2=1\).
+q: A plumber's bill is $95 for 1 hour and $215 for 3 hours. The bill grows in a straight line. How many dollars is it for 5 hours?
+a: 335
+h: How much do 2 more hours cost?
+s: 2 hours add $120, so 5 hours cost \(215+120=335\).
+q: What is the area of the triangle formed by the \(x\)-axis, the \(y\)-axis and the line \(3x+4y=24\)?
+a: 24
+h: Find both intercepts.
+s: The intercepts are 8 and 6, so the area is \(\frac12\cdot8\cdot6=24\).
+q: For what value of \(k\) does the line \(y=kx+4\) pass through \((3,-5)\)?
+a: -3
+h: Put in \(x=3\) and \(y=-5\).
+s: \(-5=3k+4\), so \(3k=-9\) and \(k=-3\).
+set: Challenge
+q: The lines \(y=2x+3\) and \(ax+4y=7\) are perpendicular. What is \(a\)?
+a: 2
+h: Write the slope of the second line with \(a\).
+s: Its slope is \(-\frac a4\). \(-\frac a4\cdot2=-1\), so \(a=2\).
+q: \((1,1)\), \((5,3)\) and \((4,5)\) are three corners of a rectangle, in order around it. What is the \(y\)-coordinate of the fourth corner?
+a: 3
+h: Opposite corners share the same midpoint.
+s: The fourth corner is \((1+4-5,\ 1+5-3)=(0,3)\), so \(y=3\).
+q: The three lines \(y=x\), \(y=4-x\) and \(y=kx-6\) all pass through one point. What is \(k\)?
+a: 4
+h: Find where the first two cross.
+s: They cross at \((2,2)\). Then \(2=2k-6\), so \(k=4\).
+q: How many points with integer coordinates are on the segment from \((0,0)\) to \((24,18)\)? Count both ends.
+a: 7
+h: Write the slope in lowest terms.
+s: The slope is \(\frac34\), so there is a point every 4 steps across: \(x=0,4,8,\ldots,24\). That is 7 points.
+q: A line through \((2,3)\) has equal, positive \(x\)- and \(y\)-intercepts. What is the \(x\)-intercept?
+a: 5
+h: Write the line as \(x+y=c\).
+s: \(2+3=5\), so the line is \(x+y=5\) and both intercepts are 5.
 
 @ch 9
 title: Introduction to Inequalities
 pages: 233–266
-rev: 261
+rev: 263
 sec: The Basics; Which Is Greater?; Linear Inequalities; Graphing Inequalities; Optimization
+bk: 9.1|1|5|240–241; 9.2|1|4|245; 9.3|1|6|249; 9.4|1|3|252–253; 9.5|1|5|260–261; RE|23|36|263–265; CH|37|51|265–266
 hook: Not every answer is one number. Sometimes the answer is a whole range, like every speed under the limit.
 idea: Solve like an equation :: Add, subtract, multiply, and divide both sides, just like with equations…
 eg: Solve \(x+4>10\). >> Subtract 4: \(x>6\).
@@ -518,6 +1253,7 @@ step: Subtract 5: \(-3x>9\).
 step: Divide by \(-3\) and flip the sign: \(x<-3\).
 step: Check with \(x=-4\): \(5+12=17>14\) ✓.
 warn: Forgetting to flip the sign when dividing by a negative is the number-one inequality mistake.
+set: Quick check
 q: Solve \(-2x+7\le1\).
 c: *\(x\ge3\) || \(x\le3\) || \(x\ge-3\) || \(x\le-3\)
 h: You'll divide by \(-2\).
@@ -538,12 +1274,97 @@ q: A phone plan costs $20 per month plus $0.10 per text. With a $35 budget, what
 a: 150
 h: \(20+0.10t\le35\).
 s: \(0.10t\le15\), so \(t\le150\).
+set: Practice 1
+q: What is the smallest integer \(n\) with \(3n>20\)?
+a: 7
+h: Divide 20 by 3.
+s: \(n>6\frac23\), so the smallest integer is 7.
+q: Solve \(x+8<3\).
+c: *\(x<-5\) || \(x>-5\) || \(x<5\) || \(x<11\)
+h: Subtract 8 from both sides.
+s: \(x<3-8\), so \(x<-5\).
+q: Solve \(-4x\ge20\).
+c: *\(x\le-5\) || \(x\ge-5\) || \(x\le5\) || \(x\ge5\)
+h: Dividing by a negative number flips the sign.
+s: Dividing by \(-4\) gives \(x\le-5\).
+q: Which number is the greatest?
+c: *\(\dfrac57\) || \(\dfrac23\) || \(\dfrac7{10}\) || \(\dfrac9{13}\)
+h: Compare how far each is from \(\frac23\), or use decimals.
+s: They are about 0.714, 0.667, 0.7 and 0.692, so \(\frac57\) is the greatest.
+q: What is the largest integer \(x\) with \(5x+2\le40\)?
+a: 7
+h: Subtract 2, then divide by 5.
+s: \(x\le7.6\), so the largest integer is 7.
+set: Practice 2
+q: How many integers \(x\) satisfy \(2\le x<11\)?
+a: 9
+h: 2 counts, but 11 does not.
+s: They are 2 to 10, which is 9 integers.
+q: What is the largest integer \(x\) with \(7-2x>-6\)?
+a: 6
+h: Subtract 7, then divide by \(-2\).
+s: \(-2x>-13\), so \(x<6.5\) and the largest integer is 6.
+q: Which is greater, \(2^{30}\) or \(3^{20}\)?
+c: *\(3^{20}\) || \(2^{30}\) || They are equal || It can't be decided
+h: Write both as tenth powers.
+s: \(2^{30}=8^{10}\) and \(3^{20}=9^{10}\), so \(3^{20}\) is greater.
+q: Which point is in the solution of \(y>2x-3\)?
+c: *\((1,2)\) || \((3,1)\) || \((2,1)\) || \((4,0)\)
+h: Put each point in.
+s: \(2>2\cdot1-3=-1\) is true. \((2,1)\) is on the line itself, and the other two are below it.
+q: How many integers satisfy both \(3x-1>5\) and \(2x+3\le21\)?
+a: 7
+h: Solve each one on its own.
+s: \(x>2\) and \(x\le9\), so 3 to 9: that is 7 integers.
+set: Mixed
+q: Mia has $60. Games cost $13 each. What is the most games she can buy?
+a: 4
+h: Solve \(13g\le60\).
+s: \(13\cdot4=52\) fits and \(13\cdot5=65\) does not, so 4.
+q: Tom scored 82, 91 and 85 on three tests. What is the lowest score on the fourth test that gives him an average of at least 88?
+a: 94
+h: What total does he need?
+s: He needs \(4\cdot88=352\), and he has 258. \(352-258=94\).
+q: Gym A charges $50 to join and $20 a month. Gym B charges $30 a month with no joining fee. After how many whole months is gym A first cheaper in total?
+a: 6
+h: Solve \(50+20m<30m\).
+s: \(50<10m\), so \(m>5\). The first whole month is 6.
+q: If \(1\le x\le4\) and \(2\le y\le5\), what is the largest possible value of \(x-y\)?
+a: 2
+h: Make \(x\) large and \(y\) small.
+s: \(4-2=2\).
+q: If \(1\le x\le4\) and \(-3\le y\le2\), what is the smallest possible value of \(xy\)?
+a: -12
+h: Use a negative \(y\).
+s: \(4\cdot(-3)=-12\).
+set: Challenge
+q: What is the largest value of \(3x+2y\) if \(x\ge0\), \(y\ge0\), \(x+y\le10\) and \(x\le6\)?
+a: 26
+h: Check the corners of the region.
+s: The corners are \((0,0)\), \((6,0)\), \((6,4)\) and \((0,10)\). At \((6,4)\) the value is \(18+8=26\), and the others give less.
+q: How many pairs of positive integers \((x,y)\) satisfy \(2x+y<10\)?
+a: 16
+h: Go through \(x=1,2,3,4\).
+s: \(y\) can take 7, 5, 3 and 1 values: \(7+5+3+1=16\).
+q: If \(a>b>0\), which must be true?
+c: *\(\dfrac1a<\dfrac1b\) || \(\dfrac1a>\dfrac1b\) || \(a-b>1\) || \(ab>a\)
+h: Try \(a=\frac12\) and \(b=\frac13\).
+s: A larger positive number has a smaller reciprocal. The last two fail for small fractions.
+q: A farmer can plant at most 10 rows. Corn earns $40 a row and needs 3 hours. Beans earn $30 a row and need 2 hours. There are 24 hours. What is the most money, in dollars, the farmer can earn with whole rows?
+a: 340
+h: Look at where both limits are used up.
+s: \(c+b=10\) and \(3c+2b=24\) give \(c=4\) and \(b=6\): \(160+180=340\). The other corners give 300 and 320.
+q: What is the smallest positive integer \(n\) for which \(\dfrac{n}{n+5}>\dfrac{9}{10}\)?
+a: 46
+h: \(n+5\) is positive, so you can cross-multiply.
+s: \(10n>9n+45\), so \(n>45\) and the smallest is 46.
 
 @ch 10
 title: Quadratic Equations – Part 1
 pages: 267–304
-rev: 299
+rev: 301
 sec: Getting Started With Quadratics; Factoring Quadratics I; Factoring Quadratics II; Sums and Products of Roots of a Quadratic; Extensions and Applications
+bk: 10.1|1|6|273; 10.2|1|5|279; 10.3|1|6|288; 10.4|1|7|292; 10.5|1|6|298; RE|31|50|301–303; CH|51|65|303–304
 hook: Square the variable and everything changes: now an equation can have two answers.
 idea: Zero product property :: If \(ab=0\), then \(a=0\) or \(b=0\). That's why we factor and set each piece to zero.
 eg: Solve \((x-4)(x+9)=0\). >> One factor must be zero: \(x=4\) or \(x=-9\).
@@ -558,6 +1379,7 @@ step: We need two numbers that multiply to \(-14\) and add to \(-5\): \(-7\) and
 step: Factor: \((x-7)(x+2)=0\).
 step: So \(x=7\) or \(x=-2\).
 warn: Get zero on one side first! \(x(x-3)=4\) does not mean \(x=4\) or \(x-3=4\).
+set: Quick check
 q: Factor \(x^2+7x+12\).
 c: *\((x+3)(x+4)\) || \((x+2)(x+6)\) || \((x+1)(x+12)\) || \((x-3)(x-4)\)
 h: Multiply to 12, add to 7.
@@ -578,12 +1400,97 @@ q: What is the product of the roots of \(x^2+6x-16=0\)?
 a: -16
 h: Product \(=\frac{c}{a}\).
 s: \(\frac{-16}{1}=-16\). (The roots are 2 and \(-8\).)
+set: Practice 1
+q: What is the larger solution of \(x^2=49\)?
+a: 7
+h: There are two solutions, with opposite signs.
+s: \(x=7\) or \(x=-7\), so the larger is 7.
+q: Factor \(x^2+9x+20\).
+c: *\((x+4)(x+5)\) || \((x+2)(x+10)\) || \((x+1)(x+20)\) || \((x-4)(x-5)\)
+h: Find two numbers that multiply to 20 and add to 9.
+s: \(4\cdot5=20\) and \(4+5=9\).
+q: What is the larger solution of \(x^2-9x+14=0\)?
+a: 7
+h: Two numbers multiply to 14 and add to 9.
+s: \((x-2)(x-7)=0\), so \(x=2\) or 7. The larger is 7.
+q: What is the negative solution of \(x^2+4x-21=0\)?
+a: -7
+h: The two numbers have opposite signs.
+s: \((x+7)(x-3)=0\), so \(x=-7\) or 3.
+q: What is the non-zero solution of \(x^2=11x\)?
+a: 11
+h: Move everything to one side and factor out \(x\).
+s: \(x(x-11)=0\), so \(x=0\) or 11.
+set: Practice 2
+q: Factor \(3x^2-10x+8\).
+c: *\((3x-4)(x-2)\) || \((3x-2)(x-4)\) || \((3x-8)(x-1)\) || \((3x+4)(x+2)\)
+h: Check the middle term of each choice.
+s: \((3x-4)(x-2)=3x^2-6x-4x+8\), and the middle terms add to \(-10x\).
+q: What is the positive solution of \(2x^2+x-15=0\)?
+a: 5/2
+h: Try \((2x-5)(x+3)\).
+s: \((2x-5)(x+3)=2x^2+x-15\), so \(x=\frac52\) or \(-3\).
+q: What is the sum of the roots of \(5x^2-20x+7=0\)?
+a: 4
+h: Use \(-\frac ba\).
+s: \(\frac{20}5=4\).
+q: What is the product of the roots of \(3x^2+5x-18=0\)?
+a: -6
+h: Use \(\frac ca\).
+s: \(\frac{-18}3=-6\).
+q: What is the largest solution of \(x^3-5x^2+6x=0\)?
+a: 3
+h: Factor out \(x\) first.
+s: \(x(x-2)(x-3)=0\), so the solutions are 0, 2 and 3.
+set: Mixed
+q: A rectangle has an area of 84 square cm and is 5 cm longer than it is wide. What is its width in cm?
+a: 7
+h: Solve \(w(w+5)=84\).
+s: \(w^2+5w-84=(w+12)(w-7)=0\). The width is positive, so it is 7.
+q: Two consecutive positive odd numbers have a product of 143. What is their sum?
+a: 24
+h: Solve \(n(n+2)=143\).
+s: \((n-11)(n+13)=0\), so they are 11 and 13, with sum 24.
+q: One root of \(x^2-9x+k=0\) is 4. What is \(k\)?
+a: 20
+h: What is the other root?
+s: The roots add to 9, so the other is 5, and \(k=4\cdot5=20\).
+q: The quadratic \(x^2+bx+c\) has roots 6 and \(-2\). What is \(b+c\)?
+a: -16
+h: Expand \((x-6)(x+2)\).
+s: \(x^2-4x-12\), so \(b+c=-4-12=-16\).
+q: A ball's height in feet after \(t\) seconds is \(-16t^2+64t\). After how many seconds does it hit the ground?
+a: 4
+h: Set the height equal to 0 and factor.
+s: \(-16t(t-4)=0\), so it lands at \(t=4\).
+set: Challenge
+q: The roots of \(x^2-7x+3=0\) are \(r\) and \(s\). What is \(\dfrac1r+\dfrac1s\)?
+a: 7/3
+h: Combine the fractions.
+s: \(\frac{r+s}{rs}=\frac73\).
+q: The roots of \(x^2-7x+3=0\) are \(r\) and \(s\). What is \(r^2+s^2\)?
+a: 43
+h: Start from \((r+s)^2\).
+s: \((r+s)^2-2rs=49-6=43\).
+q: What is the largest solution of \(x^4-13x^2+36=0\)?
+a: 3
+h: Let \(u=x^2\).
+s: \((u-4)(u-9)=0\), so \(x=\pm2\) or \(\pm3\). The largest is 3.
+q: For how many integers \(b\) can \(x^2+bx+12\) be factored with integers?
+a: 6
+h: List the pairs of integers that multiply to 12.
+s: The sums are \(\pm13\), \(\pm8\) and \(\pm7\), so there are 6.
+q: One root of \(x^2-12x+c=0\) is twice the other. What is \(c\)?
+a: 32
+h: Call the roots \(r\) and \(2r\).
+s: \(3r=12\), so \(r=4\). The roots are 4 and 8, and \(c=32\).
 
 @ch 11
 title: Special Factorizations
 pages: 305–337
-rev: 333
+rev: 335
 sec: Squares of Binomials; Difference of Squares; Sum and Difference of Cubes; Rationalizing Denominators; Simon's Favorite Factoring Trick
+bk: 11.1|1|6|312–313; 11.2|1|6|319; 11.3|1|5|324–325; 11.4|1|5|329; 11.5|1|6|333; RE|26|42|335–336; CH|43|57|336–337
 hook: Some patterns show up so often that spotting them is like having a cheat code, except it's allowed.
 idea: Squares of binomials :: \((a+b)^2=a^2+2ab+b^2\) and \((a-b)^2=a^2-2ab+b^2\).
 eg: Expand \((x+5)^2\). >> \(x^2+2\cdot5x+25=x^2+10x+25\).
@@ -599,6 +1506,7 @@ step: Factor: \((x+3)(y+2)=30\).
 step: \(x+3\ge4\) and \(y+2\ge3\), so try factor pairs of 30: \(5\cdot6\), \(6\cdot5\), \(10\cdot3\).
 step: Solutions: \((x,y)=(2,4),(3,3),(7,1)\).
 warn: \((a+b)^2\ne a^2+b^2\). Don't forget the middle term \(2ab\).
+set: Quick check
 q: Compute \(51^2-49^2\) without a calculator.
 a: 200
 h: Difference of squares.
@@ -619,12 +1527,97 @@ q: Positive integers \(x\) and \(y\) satisfy \(xy-x-y=11\). What is the largest 
 a: 15
 h: Add 1 to both sides and factor.
 s: \((x-1)(y-1)=12\). Pairs \((1,12),(2,6),(3,4)\) give sums 15, 10, 9. The largest is 15.
+set: Practice 1
+q: Expand \((x+6)^2\). What is the coefficient of \(x\)?
+a: 12
+h: Don't forget the middle term.
+s: \(x^2+12x+36\), so it is 12.
+q: Compute \(98^2\).
+a: 9604
+h: Use \((100-2)^2\).
+s: \(10000-400+4=9604\).
+q: Factor \(9x^2-25\).
+c: *\((3x-5)(3x+5)\) || \((3x-5)^2\) || \((9x-5)(x+5)\) || \((3x-25)(3x+1)\)
+h: It is a difference of squares.
+s: \((3x)^2-5^2=(3x-5)(3x+5)\).
+q: Factor \(x^2-14x+49\).
+c: *\((x-7)^2\) || \((x+7)^2\) || \((x-7)(x+7)\) || \((x-1)(x-49)\)
+h: Is 14 twice the square root of 49?
+s: \(49=7^2\) and \(14=2\cdot7\), so it is \((x-7)^2\).
+q: Write \(\dfrac{6}{\sqrt3}\) as \(k\sqrt3\). What is \(k\)?
+a: 2
+h: Multiply the top and bottom by \(\sqrt3\).
+s: \(\frac{6\sqrt3}3=2\sqrt3\), so \(k=2\).
+set: Practice 2
+q: Factor \(x^3+8\).
+c: *\((x+2)(x^2-2x+4)\) || \((x+2)(x^2+2x+4)\) || \((x+2)^3\) || \((x-2)(x^2+2x+4)\)
+h: \(8=2^3\), so it is a sum of cubes.
+s: \(a^3+b^3=(a+b)(a^2-ab+b^2)\) with \(a=x\) and \(b=2\).
+q: \(x^3-27=(x-3)(x^2+kx+9)\). What is \(k\)?
+a: 3
+h: Use the difference of cubes.
+s: \(a^3-b^3=(a-b)(a^2+ab+b^2)\), so \(k=3\).
+q: Compute \(65^2-35^2\).
+a: 3000
+h: Factor first.
+s: \((65+35)(65-35)=100\cdot30=3000\).
+q: Write \(\dfrac{4}{3-\sqrt5}\) as \(a+\sqrt5\). What is \(a\)?
+a: 3
+h: Multiply the top and bottom by \(3+\sqrt5\).
+s: \(\frac{4(3+\sqrt5)}{9-5}=3+\sqrt5\), so \(a=3\).
+q: \(xy+3x+2y+6=(x+a)(y+b)\). What is \(ab\)?
+a: 6
+h: Group the terms in pairs.
+s: \(x(y+3)+2(y+3)=(x+2)(y+3)\), so \(ab=6\).
+set: Mixed
+q: If \(x-y=4\) and \(x^2-y^2=52\), what is \(x+y\)?
+a: 13
+h: Factor \(x^2-y^2\).
+s: \(4(x+y)=52\), so \(x+y=13\).
+q: A square's side is made 3 cm longer. Its area grows by 51 square cm. What was the original side in cm?
+a: 7
+h: Expand \((s+3)^2-s^2\).
+s: \(6s+9=51\), so \(s=7\).
+q: If \(a^2+b^2=34\) and \(ab=15\), and both numbers are positive, what is \(a+b\)?
+a: 8
+h: Find \((a+b)^2\).
+s: \(34+30=64\), so \(a+b=8\).
+q: How many pairs of positive integers \((x,y)\) satisfy \(xy+x+y=23\)?
+a: 6
+h: Add 1 to both sides and factor.
+s: \((x+1)(y+1)=24\), and both factors are at least 2. The 8 divisors of 24, without 1 and 24, give 6 pairs.
+q: Compute \(\dfrac{50^3-1}{50^2+50+1}\).
+a: 49
+h: Factor the top as a difference of cubes.
+s: \(\frac{(50-1)(50^2+50+1)}{50^2+50+1}=49\).
+set: Challenge
+q: Compute \((\sqrt7+\sqrt3)^2(\sqrt7-\sqrt3)^2\).
+a: 16
+h: Multiply before you square.
+s: \((7-3)^2=16\).
+q: What is the largest prime factor of \(3^8-1\)?
+a: 41
+h: Use the difference of squares again and again.
+s: \((3^4+1)(3^2+1)(3+1)(3-1)=82\cdot10\cdot4\cdot2\), and \(82=2\cdot41\). The largest is 41.
+q: If \(x+y=5\) and \(x^3+y^3=35\), what is \(xy\)?
+a: 6
+h: \((x+y)^3=x^3+y^3+3xy(x+y)\).
+s: \(125=35+15xy\), so \(xy=6\).
+q: Compute \(\dfrac{1}{1+\sqrt2}+\dfrac{1}{\sqrt2+\sqrt3}+\dfrac{1}{\sqrt3+2}\).
+a: 1
+h: Rationalize each denominator.
+s: They become \((\sqrt2-1)+(\sqrt3-\sqrt2)+(2-\sqrt3)=1\).
+q: How many pairs of integers \((x,y)\), positive or negative, satisfy \(xy-2x-3y=1\)?
+a: 4
+h: Add 6 to both sides.
+s: \((x-3)(y-2)=7\). The factor pairs are \((1,7)\), \((7,1)\), \((-1,-7)\) and \((-7,-1)\), so there are 4.
 
 @ch 12
 title: Complex Numbers
 pages: 338–352
-rev: 350
+rev: 351
 sec: Numbers, Numbers, and More Numbers!; Imaginary Numbers; Complex Numbers
+bk: 12.2|1|5|343; 12.3|1|5|349–350; RE|12|23|351; CH|24|30|352
 hook: What number squares to \(-1\)? None on the number line, so mathematicians invented a whole new direction.
 idea: The imaginary unit :: \(i^2=-1\), so \(\sqrt{-9}=3i\).
 eg: Simplify \(\sqrt{-25}\). >> \(\sqrt{25}\cdot\sqrt{-1}=5i\).
@@ -639,6 +1632,7 @@ step: Expand: \(3-12i+2i-8i^2\).
 step: Replace \(i^2\) with \(-1\): \(3-10i+8\).
 step: Result: \(11-10i\).
 warn: \(\sqrt{-4}\cdot\sqrt{-9}\ne\sqrt{36}\). It's \((2i)(3i)=6i^2=-6\).
+set: Quick check
 q: What is \(i^{2027}\)?
 c: *\(-i\) || \(i\) || \(-1\) || \(1\)
 h: What is the remainder when 2027 is divided by 4?
@@ -659,12 +1653,97 @@ q: What is the real part of \((4-3i)-(1-5i)+(2+i)\)?
 a: 5
 h: Combine just the real parts.
 s: \(4-1+2=5\). (The whole result is \(5+3i\).)
+set: Practice 1
+q: What is \(i^{50}\)?
+a: -1
+h: The powers of \(i\) repeat every 4.
+s: 50 leaves a remainder of 2 when divided by 4, so \(i^{50}=i^2=-1\).
+q: \(\sqrt{-64}=ki\) with \(k\) positive. What is \(k\)?
+a: 8
+h: Take out \(\sqrt{-1}=i\).
+s: \(\sqrt{64}\cdot i=8i\), so \(k=8\).
+q: What is the imaginary part of \((7-2i)+(3+6i)\)?
+a: 4
+h: Add the real parts and the imaginary parts separately.
+s: The sum is \(10+4i\), so the imaginary part is 4.
+q: Compute \(3i\cdot(-5i)\).
+a: 15
+h: Use \(i^2=-1\).
+s: \(-15i^2=15\).
+q: What is the conjugate of \(4-9i\)?
+c: *\(4+9i\) || \(-4+9i\) || \(-4-9i\) || \(9-4i\)
+h: Only the sign of the imaginary part changes.
+s: It is \(4+9i\).
+set: Practice 2
+q: What is the real part of \((2+3i)(4-i)\)?
+a: 11
+h: The real part comes from \(2\cdot4\) and \(3i\cdot(-i)\).
+s: \(8-3i^2=8+3=11\).
+q: Compute \((3+4i)(3-4i)\).
+a: 25
+h: It is a difference of squares.
+s: \(9-16i^2=9+16=25\).
+q: Compute \((1+i)^4\).
+a: -4
+h: Find \((1+i)^2\) first.
+s: \((1+i)^2=2i\), and \((2i)^2=-4\).
+q: \(\dfrac{10}{1+3i}=a+bi\). What is \(b\)?
+a: -3
+h: Multiply the top and bottom by \(1-3i\).
+s: \(\frac{10(1-3i)}{10}=1-3i\), so \(b=-3\).
+q: Which of these is a rational number?
+c: *\(\sqrt{49}\) || \(\sqrt{50}\) || \(\pi\) || \(\sqrt2+1\)
+h: A rational number can be written as a fraction of integers.
+s: \(\sqrt{49}=7=\frac71\). The others are irrational.
+set: Mixed
+q: Compute \(i+i^2+i^3+i^4\).
+a: 0
+h: Write out each power.
+s: \(i-1-i+1=0\).
+q: What is the positive value of \(b\) if \(bi\) is a solution of \(x^2+36=0\)?
+a: 6
+h: \(x^2=-36\).
+s: \(x=\pm6i\), so \(b=6\).
+q: \((x+2i)+(5-yi)=9+7i\), where \(x\) and \(y\) are real. What is \(y\)?
+a: -5
+h: Compare the imaginary parts.
+s: \(2-y=7\), so \(y=-5\).
+q: What is the sum of \(6+5i\) and its conjugate?
+a: 12
+h: The imaginary parts cancel.
+s: \(6+5i+6-5i=12\).
+q: If \(z=2-i\), what is the real part of \(z^2\)?
+a: 3
+h: Square it like a binomial.
+s: \(4-4i+i^2=3-4i\), so the real part is 3.
+set: Challenge
+q: Compute \(i+i^2+i^3+\cdots+i^{102}\). It equals \(a+i\). What is \(a\)?
+a: -1
+h: Every group of four powers adds to 0.
+s: 100 powers add to 0. The last two are \(i\) and \(-1\), so the sum is \(-1+i\) and \(a=-1\).
+q: \(z^2=5+12i\), and the real part of \(z\) is positive. What is the real part of \(z\)?
+a: 3
+h: Let \(z=a+bi\). Then \(a^2-b^2=5\) and \(2ab=12\).
+s: \(ab=6\), and \(a=3\), \(b=2\) gives \(9-4=5\). So the real part is 3.
+q: What is the smallest positive integer \(n\) for which \((1+i)^n\) is a positive real number?
+a: 8
+h: Use \((1+i)^2=2i\).
+s: \((1+i)^4=-4\) and \((1+i)^8=16\). The powers in between are not positive real numbers, so \(n=8\).
+q: \((a+i)(2-3i)\) is a real number, where \(a\) is real. What is \(a\)?
+a: 2/3
+h: The imaginary part must be 0.
+s: The imaginary part is \(2-3a\), so \(a=\frac23\).
+q: Compute \(\left(\dfrac{1+i}{1-i}\right)^{10}\).
+a: -1
+h: Simplify the fraction first.
+s: The fraction equals \(i\), and \(i^{10}=i^2=-1\).
 
 @ch 13
 title: Quadratic Equations – Part 2
 pages: 353–384
-rev: 378
+rev: 380
 sec: Squares of Binomials Revisited; Completing the Square; The Quadratic Formula; Applications and Extensions
+bk: 13.1|1|6|359; 13.2|1|2|365; 13.3|1|5|372–373; 13.4|1|6|378; RE|17|30|380–381; CH|31|46|381–382
 hook: Some quadratics refuse to factor nicely. These tools solve every single one.
 idea: Completing the square :: \(x^2+bx=\left(x+\frac b2\right)^2-\left(\frac b2\right)^2\). Turn any quadratic into "something squared = number".
 eg: Complete the square: \(x^2+8x\). >> Half of 8 is 4: \(x^2+8x=(x+4)^2-16\).
@@ -678,6 +1757,7 @@ step: Add \(\left(\frac62\right)^2=9\) to both sides: \(x^2+6x+9=7\).
 step: \((x+3)^2=7\), so \(x+3=\pm\sqrt7\).
 step: \(x=-3\pm\sqrt7\).
 warn: In the formula, the whole top \(-b\pm\sqrt{\cdots}\) is divided by \(2a\), not just the square root.
+set: Quick check
 q: Solve \(x^2-4x-1=0\).
 c: *\(2\pm\sqrt5\) || \(-2\pm\sqrt5\) || \(2\pm\sqrt3\) || \(4\pm\sqrt{20}\)
 h: Complete the square: add 4 to both sides of \(x^2-4x=1\).
@@ -698,13 +1778,98 @@ q: What value of \(c\) makes \(x^2+10x+c\) a perfect square?
 a: 25
 h: Half of 10, squared.
 s: \(\left(\frac{10}{2}\right)^2=25\), giving \((x+5)^2\).
+set: Practice 1
+q: What is the larger solution of \((x-3)^2=16\)?
+a: 7
+h: Take square roots of both sides.
+s: \(x-3=\pm4\), so \(x=7\) or \(-1\).
+q: What number makes \(x^2-18x+c\) a perfect square?
+a: 81
+h: Halve 18 and square it.
+s: \(9^2=81\), and \(x^2-18x+81=(x-9)^2\).
+q: What is the discriminant of \(x^2+5x-3\)?
+a: 37
+h: Use \(b^2-4ac\).
+s: \(25-4(1)(-3)=25+12=37\).
+q: How many different real solutions does \(x^2-6x+9=0\) have?
+a: 1
+h: Find the discriminant.
+s: \(36-36=0\), so there is 1 solution: \(x=3\).
+q: Solve \(x^2-2x-4=0\).
+c: *\(1\pm\sqrt5\) || \(2\pm\sqrt5\) || \(-1\pm\sqrt5\) || \(1\pm\sqrt3\)
+h: Use the quadratic formula or complete the square.
+s: \((x-1)^2=5\), so \(x=1\pm\sqrt5\).
+set: Practice 2
+q: \(x^2+8x+3=(x+4)^2+k\). What is \(k\)?
+a: -13
+h: \((x+4)^2\) adds 16.
+s: \(3-16=-13\).
+q: What is the larger solution of \(2x^2-7x+3=0\)?
+a: 3
+h: The discriminant is a perfect square.
+s: \(x=\frac{7\pm\sqrt{25}}4\), so \(x=3\) or \(\frac12\).
+q: The solutions of \(x^2+4x+13=0\) are \(-2\pm bi\) with \(b\) positive. What is \(b\)?
+a: 3
+h: Complete the square.
+s: \((x+2)^2=-9\), so \(x=-2\pm3i\) and \(b=3\).
+q: For what value of \(c\) does \(3x^2-12x+c=0\) have exactly one solution?
+a: 12
+h: The discriminant must be 0.
+s: \(144-12c=0\), so \(c=12\).
+q: The solutions of \(x^2-10x+7=0\) are \(5\pm\sqrt n\). What is \(n\)?
+a: 18
+h: Complete the square.
+s: \((x-5)^2=25-7=18\).
+set: Mixed
+q: A right triangle has legs \(x\) and \(x+7\) and a hypotenuse of 13. What is \(x\)?
+a: 5
+h: Use the Pythagorean Theorem.
+s: \(2x^2+14x-120=0\), so \((x-5)(x+12)=0\) and \(x=5\).
+q: A number plus its reciprocal is \(\frac{10}3\). What is the larger such number?
+a: 3
+h: Multiply by \(3x\).
+s: \(3x^2-10x+3=0\), so \((3x-1)(x-3)=0\). The larger is 3.
+q: How many integer values of \(k\) make \(x^2+kx+4=0\) have no real solutions?
+a: 7
+h: The discriminant must be negative.
+s: \(k^2<16\), so \(k\) runs from \(-3\) to 3: 7 values.
+q: A garden is 10 m by 6 m. A path of equal width goes all the way around it. The garden and path together cover 140 square m. How many meters wide is the path?
+a: 2
+h: The outside is \(10+2w\) by \(6+2w\).
+s: \(4w^2+32w-80=0\), so \((w-2)(w+10)=0\) and \(w=2\).
+q: The difference between the two solutions of \(x^2-6x+c=0\) is 4. What is \(c\)?
+a: 5
+h: The solutions add to 6.
+s: They are 5 and 1, so \(c=5\).
+set: Challenge
+q: Which quadratic with integer coefficients has \(2+\sqrt3\) as a root?
+c: *\(x^2-4x+1\) || \(x^2-4x-1\) || \(x^2+4x+1\) || \(x^2-2x-3\)
+h: The other root is \(2-\sqrt3\).
+s: The sum of the roots is 4 and the product is \(4-3=1\), so it is \(x^2-4x+1\).
+q: What is the larger solution of \(x-\sqrt x=6\)?
+a: 9
+h: Let \(u=\sqrt x\), which can't be negative.
+s: \(u^2-u-6=0\) gives \(u=3\) or \(-2\). Only \(u=3\) works, so \(x=9\), the only solution.
+q: For how many integers \(c\) from 1 to 20 does \(x^2-8x+c=0\) have integer solutions?
+a: 4
+h: Two integers add to 8 and multiply to \(c\).
+s: \(1\cdot7=7\), \(2\cdot6=12\), \(3\cdot5=15\) and \(4\cdot4=16\), so there are 4.
+q: \(x^2+y^2+6x-10y+34=0\), where \(x\) and \(y\) are real. What is \(x+y\)?
+a: 2
+h: Complete the square twice.
+s: \((x+3)^2+(y-5)^2=0\), so \(x=-3\) and \(y=5\).
+q: \(x^2=x+1\) and \(x\) is positive. \(x^5=ax+b\) for integers \(a\) and \(b\). What is \(a\)?
+a: 5
+h: Find \(x^3\), \(x^4\) and \(x^5\) one at a time.
+s: \(x^3=2x+1\), \(x^4=3x+2\) and \(x^5=5x+3\), so \(a=5\).
 
 @ch 14
 title: Graphing Quadratics
 pages: 385–405
-rev: 402
+rev: 404
 widget: parabola
 sec: Parabolas; Circles
+bk: 14.1|1|6|395–396; 14.2|1|5|401–402; RE|15|24|404; CH|25|33|405
 hook: Throw a ball and it traces a parabola. Today you'll learn to read that curve straight from its equation.
 idea: Vertex form :: \(y=a(x-h)^2+k\) has its vertex at \((h,k)\).
 eg: Find the vertex of \(y=-(x+1)^2+4\). >> \(h=-1\) and \(k=4\): vertex \((-1,4)\). Since \(a=-1<0\), it opens down.
@@ -719,6 +1884,7 @@ step: Group: \((x^2-6x)+(y^2+4y)=3\).
 step: Complete both squares: add 9 and 4 to both sides: \((x-3)^2+(y+2)^2=16\).
 step: Center \((3,-2)\), radius 4.
 warn: \((x+2)^2\) means \(h=-2\). The sign inside the parentheses is the opposite of the coordinate.
+set: Quick check
 q: What is the vertex of \(y=2(x-3)^2+5\)?
 c: *\((3,5)\) || \((-3,5)\) || \((3,-5)\) || \((2,5)\)
 h: Compare with \(a(x-h)^2+k\).
@@ -739,12 +1905,97 @@ q: Which parabola is the narrowest?
 c: *\(y=5x^2\) || \(y=x^2\) || \(y=-2x^2\) || \(y=\frac12x^2\)
 h: Compare \(|a|\).
 s: The largest \(|a|\) is 5, so \(y=5x^2\) is the narrowest.
+set: Practice 1
+q: What is the \(y\)-coordinate of the vertex of \(y=-(x+4)^2+9\)?
+a: 9
+h: Read it from the form \(a(x-h)^2+k\).
+s: The vertex is \((-4,9)\).
+q: What is the \(y\)-intercept of \(y=2x^2-5x+7\)?
+a: 7
+h: Put \(x=0\).
+s: \(y=7\) when \(x=0\).
+q: Which parabola opens downward?
+c: *\(y=3-x^2\) || \(y=x^2-3\) || \(y=(x-3)^2\) || \(y=\frac13x^2\)
+h: Look at the sign of the \(x^2\) term.
+s: Only \(3-x^2\) has a negative \(x^2\) term.
+q: What is the radius of the circle \((x-2)^2+(y+5)^2=81\)?
+a: 9
+h: The right side is \(r^2\).
+s: \(r=\sqrt{81}=9\).
+q: The axis of symmetry of \(y=x^2+10x+3\) is \(x=c\). What is \(c\)?
+a: -5
+h: Use \(-\frac b{2a}\).
+s: \(-\frac{10}2=-5\).
+set: Practice 2
+q: What is the minimum value of \(y=2x^2-12x+25\)?
+a: 7
+h: The vertex is at \(x=3\).
+s: \(2\cdot9-36+25=7\).
+q: A parabola crosses the \(x\)-axis at \(-1\) and 7. What is the \(x\)-coordinate of its vertex?
+a: 3
+h: The vertex is halfway between them.
+s: \(\frac{-1+7}2=3\).
+q: What is the \(x\)-coordinate of the center of the circle \(x^2+y^2-14x+6y=0\)?
+a: 7
+h: Complete the square for \(x\).
+s: \(x^2-14x=(x-7)^2-49\), so it is 7.
+q: The parabola \(y=a(x-1)^2+2\) passes through \((3,14)\). What is \(a\)?
+a: 3
+h: Put the point in.
+s: \(14=4a+2\), so \(a=3\).
+q: At how many points does \(y=x^2+2x+5\) cross the \(x\)-axis?
+a: 0
+h: Find the discriminant.
+s: \(4-20=-16\) is negative, so there are 0 points.
+set: Mixed
+q: Which equation is the circle with center \((3,-1)\) that passes through \((6,3)\)?
+c: *\((x-3)^2+(y+1)^2=25\) || \((x+3)^2+(y-1)^2=25\) || \((x-3)^2+(y+1)^2=5\) || \((x-3)^2+(y-1)^2=25\)
+h: The radius is the distance between the two points.
+s: The distance is \(\sqrt{3^2+4^2}=5\), so \(r^2=25\).
+q: A ball's height in meters is \(h=-5t^2+30t+2\) after \(t\) seconds. What is its greatest height in meters?
+a: 47
+h: The vertex is at \(t=3\).
+s: \(-45+90+2=47\).
+q: The parabola \(y=x^2+bx+11\) has its vertex at \(x=4\). What is \(b\)?
+a: -8
+h: Use \(-\frac b2=4\).
+s: \(b=-8\).
+q: At what positive value of \(x\) does \(y=x^2\) cross \(y=2x+15\)?
+a: 5
+h: Set them equal.
+s: \(x^2-2x-15=(x-5)(x+3)=0\), so \(x=5\).
+q: What is the area of the circle \(x^2+y^2=12y-20\), divided by \(\pi\)?
+a: 16
+h: Complete the square for \(y\).
+s: \(x^2+(y-6)^2=16\), so the area is \(16\pi\).
+set: Challenge
+q: The parabola \(y=x^2-6x+k\) just touches the \(x\)-axis. What is \(k\)?
+a: 9
+h: The vertex must be on the \(x\)-axis.
+s: \(y=(x-3)^2+k-9\), so \(k=9\).
+q: What is the largest \(y\)-value on the circle \(x^2+y^2-4x-8y+11=0\)?
+a: 7
+h: Find the center and the radius.
+s: \((x-2)^2+(y-4)^2=9\). The top point is \(4+3=7\).
+q: A parabola with vertex \((2,-3)\) passes through \((0,5)\). What is \(y\) when \(x=5\)?
+a: 15
+h: Use \(y=a(x-2)^2-3\) and find \(a\).
+s: \(5=4a-3\), so \(a=2\). Then \(y=2\cdot9-3=15\).
+q: How many points with integer coordinates are on the circle \(x^2+y^2=25\)?
+a: 12
+h: Use \(3^2+4^2=5^2\) and the points on the axes.
+s: There are 4 points on the axes. \((\pm3,\pm4)\) and \((\pm4,\pm3)\) give 8 more, so 12.
+q: The line \(y=2x+c\) touches the parabola \(y=x^2\) at exactly one point. What is \(c\)?
+a: -1
+h: Set them equal. The discriminant must be 0.
+s: \(x^2-2x-c=0\) has discriminant \(4+4c=0\), so \(c=-1\).
 
 @ch 15
 title: More Inequalities
 pages: 406–431
-rev: 427
+rev: 429
 sec: Quadratic Inequalities; Beyond Quadratics; The Trivial Inequality; Quadratic Optimization
+bk: 15.1|1|5|411; 15.2|1|4|415; 15.3|1|3|419; 15.4|1|4|427; RE|18|33|429–430; CH|34|46|430–431
 hook: Squares can never be negative. That tiny fact is a surprisingly powerful weapon.
 idea: Quadratic inequalities :: Factor, mark the roots on a number line, and test one point in each interval.
 eg: Solve \(x^2-4x\le0\). >> \(x(x-4)\le0\). Test between the roots: \(x=1\) gives \(-3\le0\) ✓. Solution: \(0\le x\le4\).
@@ -760,6 +2011,7 @@ step: The roots \(-2\) and \(3\) split the line into three intervals.
 step: Test \(x=0\): \((-3)(2)=-6<0\) ✓. The outer intervals give positive values.
 step: Solution: \(-2<x<3\).
 warn: Don't multiply both sides of \(\frac1x<2\) by \(x\) unless you know \(x\) is positive. If \(x\) is negative, the sign flips.
+set: Quick check
 q: Solve \(x^2-9>0\).
 c: *\(x<-3\) or \(x>3\) || \(-3<x<3\) || \(x>3\) || \(x>9\)
 h: \((x-3)(x+3)>0\). Test a point in each interval.
@@ -780,12 +2032,97 @@ q: Solve \(\dfrac{x-1}{x+2}\ge0\).
 c: *\(x<-2\) or \(x\ge1\) || \(x\le-2\) or \(x\ge1\) || \(-2<x\le1\) || \(x\ge1\)
 h: Mark \(x=1\) and \(x=-2\). Can \(x\) equal \(-2\)?
 s: The fraction is positive outside \(-2\) and \(1\), zero at \(x=1\), and undefined at \(x=-2\).
+set: Practice 1
+q: How many integers satisfy \(x^2<20\)?
+a: 9
+h: Don't forget the negative ones.
+s: They run from \(-4\) to 4, which is 9 integers.
+q: Solve \(x^2-3x-10<0\).
+c: *\(-2<x<5\) || \(x<-2\) or \(x>5\) || \(-5<x<2\) || \(x<5\)
+h: Factor, then test a number between the roots.
+s: \((x-5)(x+2)<0\) is true between the roots, so \(-2<x<5\).
+q: How many integers satisfy \((x-2)(x-9)\le0\)?
+a: 8
+h: The endpoints count.
+s: \(2\le x\le9\) has 8 integers.
+q: What is the smallest value of \((x-5)^2+3\)?
+a: 3
+h: A square is never negative.
+s: The square is 0 when \(x=5\), so the smallest value is 3.
+q: What is the largest value of \(12-(x+1)^2\)?
+a: 12
+h: When is the square as small as possible?
+s: The square is 0 when \(x=-1\), so the largest value is 12.
+set: Practice 2
+q: What is the smallest positive integer with \(x^2-7x>0\)?
+a: 8
+h: Factor out \(x\).
+s: \(x(x-7)>0\) for \(x<0\) or \(x>7\), so it is 8.
+q: How many integers satisfy \(\dfrac{x-6}{x+1}<0\)?
+a: 6
+h: The top and bottom have opposite signs.
+s: \(-1<x<6\) gives 0 to 5, which is 6 integers.
+q: Solve \(x(x-1)(x-4)>0\).
+c: *\(0<x<1\) or \(x>4\) || \(x<0\) or \(1<x<4\) || \(x>4\) only || \(0<x<4\)
+h: Test one number in each interval.
+s: For \(x>4\) all three factors are positive. The sign changes at each root, so \(0<x<1\) works too.
+q: How many real numbers satisfy \(x^2+4x+4\le0\)?
+a: 1
+h: Write it as a square.
+s: \((x+2)^2\le0\) only when \(x=-2\), so 1.
+q: What is the maximum value of \(-2x^2+16x-20\)?
+a: 12
+h: The vertex is at \(x=4\).
+s: \(-32+64-20=12\).
+set: Mixed
+q: A farmer has 80 m of fence for a rectangular pen. What is the largest area possible, in square meters?
+a: 400
+h: The length and width add to 40.
+s: The best shape is a square with side 20, and the area is 400.
+q: A fence of 60 m makes three sides of a rectangle. A long wall is the fourth side. What is the largest area possible, in square meters?
+a: 450
+h: The area is \(w(60-2w)\).
+s: The vertex is at \(w=15\), and \(15\cdot30=450\).
+q: A shop sells 100 mugs at $10 each. For every $1 the price goes up, it sells 5 fewer. What price in dollars brings in the most money?
+a: 15
+h: Write the income as \((10+x)(100-5x)\).
+s: The roots are \(-10\) and 20, so the best \(x\) is 5, and the price is $15.
+q: A rocket's height in feet is \(-16t^2+96t\). For how many seconds is it above 80 feet?
+a: 4
+h: Solve \(-16t^2+96t>80\).
+s: \(t^2-6t+5<0\), so \(1<t<5\). That is 4 seconds.
+q: \(x\) is positive. What is the smallest possible value of \(x+\dfrac9x\)?
+a: 6
+h: Write \(x+\frac9x-6\) as a square.
+s: \(\left(\sqrt x-\frac3{\sqrt x}\right)^2\ge0\) gives \(x+\frac9x\ge6\), and \(x=3\) reaches it.
+set: Challenge
+q: What is the smallest value of \(x^2+y^2-8x+2y+30\) for real \(x\) and \(y\)?
+a: 13
+h: Complete the square twice.
+s: \((x-4)^2+(y+1)^2+13\), so the smallest value is 13.
+q: How many integers satisfy \(x^2(x-3)(x-8)<0\)?
+a: 4
+h: \(x^2\) is never negative.
+s: You need \((x-3)(x-8)<0\), so \(x\) is 4, 5, 6 or 7: 4 integers.
+q: \(x+2y=12\). What is the largest possible value of \(xy\)?
+a: 18
+h: Replace \(x\) with \(12-2y\).
+s: \(12y-2y^2\) has its vertex at \(y=3\), so the value is \(6\cdot3=18\).
+q: What is the largest integer \(k\) for which \(x^2-10x+k<0\) has a solution?
+a: 24
+h: The lowest point must be below 0.
+s: The minimum is \(k-25\), which is negative when \(k<25\). So \(k=24\).
+q: How many integers satisfy \(\dfrac{12}{x}>x+1\) and \(x>0\)?
+a: 2
+h: \(x\) is positive, so you can multiply by it.
+s: \(x^2+x-12<0\) means \(-4<x<3\). The positive integers are 1 and 2, so 2.
 
 @ch 16
 title: Functions
 pages: 432–464
-rev: 460
+rev: 461
 sec: The Machine; Combining Functions; Composition; Inverse Functions; Problem Solving with Functions; Operations
+bk: 16.1|1|8|440–441; 16.2|1|2|445; 16.3|1|4|448; 16.4|1|4|453; 16.5|1|5|458; 16.6|1|5|459–460; RE|25|43|461–462; CH|44|57|463–464
 hook: A function is a machine: drop a number in, and exactly one number comes out.
 idea: The machine :: \(f(x)=x^2+1\) means "square the input, add 1". So \(f(3)=10\).
 eg: If \(g(x)=3x-2\), what is \(g(4)\)? >> \(3\cdot4-2=10\).
@@ -801,6 +2138,7 @@ step: Swap: \(x=2y+3\).
 step: Solve: \(y=\frac{x-3}{2}\), so \(f^{-1}(x)=\frac{x-3}{2}\).
 step: Check: \(f^{-1}(f(5))=f^{-1}(13)=5\) ✓.
 warn: \(f^{-1}(x)\) is not \(\frac{1}{f(x)}\). The \(-1\) means "inverse function", not "reciprocal".
+set: Quick check
 q: If \(f(x)=x^2-3x\), what is \(f(5)\)?
 a: 10
 h: Replace every \(x\) with 5.
@@ -821,12 +2159,118 @@ q: Define \(a\star b=a^2-ab+b\). What is \(3\star2\)?
 a: 5
 h: Use \(a=3\) and \(b=2\).
 s: \(9-6+2=5\).
+set: Practice 1
+q: If \(f(x)=4x-9\), what is \(f(-2)\)?
+a: -17
+h: Put \(-2\) in place of \(x\).
+s: \(4(-2)-9=-17\).
+q: If \(f(x)=3x+5\), for what \(x\) is \(f(x)=26\)?
+a: 7
+h: Set \(3x+5\) equal to 26.
+s: \(3x=21\), so \(x=7\).
+q: If \(f(x)=x^2\) and \(g(x)=x-4\), what is \(f(3)\cdot g(3)\)?
+a: -9
+h: Find each value first.
+s: \(9\cdot(-1)=-9\).
+q: If \(f(x)=2x-1\) and \(g(x)=x^2+1\), what is \(g(f(2))\)?
+a: 10
+h: Work from the inside out.
+s: \(f(2)=3\) and \(g(3)=10\).
+q: If \(f(x)=5x-8\), what is \(f^{-1}(12)\)?
+a: 4
+h: Which input gives 12?
+s: \(5x-8=12\), so \(x=4\).
+set: Practice 2
+q: What is the smallest real number in the domain of \(f(x)=\sqrt{x-6}\)?
+a: 6
+h: You can't take the square root of a negative number here.
+s: \(x-6\ge0\), so \(x\ge6\).
+q: What is the smallest value in the range of \(f(x)=x^2+7\)?
+a: 7
+h: How small can \(x^2\) be?
+s: \(x^2\ge0\), so the smallest value is 7.
+q: Which function is the inverse of \(f(x)=4x-3\)?
+c: *\(\dfrac{x+3}{4}\) || \(\dfrac{x-3}{4}\) || \(\dfrac x4+3\) || \(\dfrac{1}{4x-3}\)
+h: Undo the steps in reverse order.
+s: Add 3, then divide by 4: \(\frac{x+3}4\).
+q: If \(f(x)=x+2\) and \(g(x)=3x\), what is \(f(g(5))-g(f(5))\)?
+a: -4
+h: The order matters.
+s: \(f(15)=17\) and \(g(7)=21\), so the difference is \(-4\).
+q: Define \(a\diamond b=2a+ab\). What is \(3\diamond4\)?
+a: 18
+h: Put \(a=3\) and \(b=4\).
+s: \(2\cdot3+3\cdot4=18\).
+set: Practice 3
+q: How many real numbers are not in the domain of \(f(x)=\dfrac{x}{x^2-9}\)?
+a: 2
+h: Where is the denominator 0?
+s: \(x^2=9\) at \(x=3\) and \(x=-3\), so 2 numbers.
+q: If \(f(x)=x^2-1\), which expression is \(f(x+1)\)?
+c: *\(x^2+2x\) || \(x^2\) || \(x^2+1\) || \(x^2+2x-1\)
+h: Put \(x+1\) in place of \(x\).
+s: \((x+1)^2-1=x^2+2x\).
+q: Which function does not have an inverse, if any real number can be an input?
+c: *\(f(x)=x^2\) || \(f(x)=x^3\) || \(f(x)=2x\) || \(f(x)=5-x\)
+h: Do two inputs give the same output?
+s: \(f(2)=f(-2)=4\) for \(x^2\), so you can't undo it.
+q: \(f(x)=\dfrac{2x+1}{x-3}\). What is \(f^{-1}(5)\)?
+a: 16/3
+h: Solve \(\frac{2x+1}{x-3}=5\).
+s: \(2x+1=5x-15\), so \(x=\frac{16}3\).
+q: \(f(x)=3x+k\) and \(f(f(1))=17\). What is \(k\)?
+a: 2
+h: Find \(f(1)\) first.
+s: \(f(1)=3+k\), and \(3(3+k)+k=9+4k=17\), so \(k=2\).
+set: Mixed
+q: A taxi trip of \(x\) miles costs \(f(x)=3x+4\) dollars. How many miles can you ride for $25?
+a: 7
+h: Use the inverse: undo \(+4\), then undo \(\times3\).
+s: \(\frac{25-4}3=7\).
+q: \(f(x)=ax+b\), \(f(1)=5\) and \(f(4)=14\). What is \(f(10)\)?
+a: 32
+h: Find \(a\) from the change.
+s: \(a=\frac{14-5}3=3\) and \(b=2\), so \(f(10)=32\).
+q: \(f(2x+1)=x^2+3\) for all \(x\). What is \(f(7)\)?
+a: 12
+h: Which \(x\) makes \(2x+1=7\)?
+s: \(x=3\), so \(f(7)=9+3=12\).
+q: Define \(x\oplus y=xy+x+y\). For what \(x\) is \(x\oplus3=27\)?
+a: 6
+h: Write the equation without the symbol.
+s: \(3x+x+3=27\), so \(x=6\).
+q: \(f(x)=x^2+c\) and \(f(3)=2f(1)\). What is \(c\)?
+a: 7
+h: Write both sides with \(c\).
+s: \(9+c=2+2c\), so \(c=7\).
+set: Challenge
+q: \(f(x)=\dfrac{1}{1-x}\). What is \(f(f(f(5)))\)?
+a: 5
+h: Work it out one step at a time.
+s: \(f(5)=-\frac14\), \(f\left(-\frac14\right)=\frac45\), and \(f\left(\frac45\right)=5\).
+q: \(f(x+y)=f(x)+f(y)\) for all \(x\) and \(y\), and \(f(3)=12\). What is \(f(8)\)?
+a: 32
+h: \(f(3)=f(1)+f(1)+f(1)\).
+s: \(f(1)=4\), so \(f(8)=8\cdot4=32\).
+q: \(f(x)+2f(-x)=x+6\) for all \(x\). What is \(f(4)\)?
+a: -2
+h: Put in \(x=4\), then \(x=-4\).
+s: \(f(4)+2f(-4)=10\) and \(f(-4)+2f(4)=2\). Doubling the second and subtracting gives \(3f(4)=-6\), so \(f(4)=-2\).
+q: \(f(x)=ax+b\) with \(a>0\), and \(f(f(x))=9x+8\). What is \(b\)?
+a: 2
+h: Expand \(a(ax+b)+b\).
+s: \(a^2=9\), so \(a=3\). Then \(3b+b=8\) and \(b=2\).
+q: \(f(n+1)=f(n)+n\) for every positive integer \(n\), and \(f(1)=4\). What is \(f(10)\)?
+a: 49
+h: How much is added in total?
+s: \(4+(1+2+\cdots+9)=4+45=49\).
 
 @ch 17
 title: Graphing Functions
 pages: 465–492
-rev: 487
+rev: 489
 sec: Basics; Transformations; Inverse Functions Revisited
+bk: 17.1|1|5|470–472; 17.2|1|5|483; 17.3|1|4|487; RE|15|27|489–491; CH|28|36|491–492
 hook: Learn a handful of moves (slide, flip, stretch) and you can sketch hundreds of graphs.
 idea: Graphs and the vertical line test :: The graph of \(f\) is all points \((x,f(x))\). If a vertical line hits a curve twice, it isn't a function.
 eg: Is \(y\) a function of \(x\) in \(x=y^2\)? >> No. \(x=4\) gives both \(y=2\) and \(y=-2\), so a vertical line hits the graph twice.
@@ -841,6 +2285,7 @@ step: \(x+2=x-(-2)\), so shift left 2.
 step: The \(-3\) outside shifts the graph down 3.
 step: The vertex moves from \((0,0)\) to \((-2,-3)\).
 warn: \(f(x-3)\) moves the graph right, not left. Changes inside the parentheses do the opposite of what they look like.
+set: Quick check
 q: How is the graph of \(y=f(x-4)+1\) related to the graph of \(y=f(x)\)?
 c: *Right 4, up 1 || Left 4, up 1 || Right 4, down 1 || Left 4, down 1
 h: Inside the parentheses goes the opposite way.
@@ -861,12 +2306,97 @@ q: The point \((3,8)\) is on the graph of \(f\). The point \((8,\,?)\) is on the
 a: 3
 h: The inverse swaps coordinates.
 s: \((3,8)\) becomes \((8,3)\).
+set: Practice 1
+q: The point \((5,k)\) is on the graph of \(y=x^2-3x\). What is \(k\)?
+a: 10
+h: Put \(x=5\).
+s: \(25-15=10\).
+q: What is the \(y\)-intercept of the graph of \(f(x)=(x-2)^2+3\)?
+a: 7
+h: Find \(f(0)\).
+s: \((-2)^2+3=7\).
+q: What is the most times a vertical line can cross the graph of a function?
+a: 1
+h: How many outputs does each input have?
+s: Each input has only one output, so 1 at most.
+q: Which graph is \(y=x^2\) shifted 5 units to the left?
+c: *\(y=(x+5)^2\) || \(y=(x-5)^2\) || \(y=x^2+5\) || \(y=x^2-5\)
+h: Where should the vertex end up?
+s: The vertex moves to \((-5,0)\), which is \(y=(x+5)^2\).
+q: \((4,-6)\) is on the graph of \(y=f(x)\). What is \(y\) when \(x=4\) on the graph of \(y=-f(x)\)?
+a: 6
+h: The minus sign changes the output.
+s: \(-(-6)=6\).
+set: Practice 2
+q: \((3,10)\) is on the graph of \(y=f(x)\). For what \(x\) must \(y=f(x-6)\) equal 10?
+a: 9
+h: The input to \(f\) must be 3.
+s: \(x-6=3\), so \(x=9\).
+q: \((8,5)\) is on the graph of \(y=f(x)\). For what \(x\) must \(y=f(2x)\) equal 5?
+a: 4
+h: The input to \(f\) must be 8.
+s: \(2x=8\), so \(x=4\).
+q: \((2,9)\) is on the graph of \(f\). Which point must be on the graph of \(f^{-1}\)?
+c: *\((9,2)\) || \((2,-9)\) || \((-2,-9)\) || \(\left(2,\frac19\right)\)
+h: The inverse swaps inputs and outputs.
+s: \(f(2)=9\) means \(f^{-1}(9)=2\).
+q: The graphs of \(f\) and \(f^{-1}\) are reflections of each other over which line?
+c: *\(y=x\) || \(y=-x\) || The \(x\)-axis || The \(y\)-axis
+h: \((a,b)\) turns into \((b,a)\).
+s: Swapping the coordinates is a reflection over \(y=x\).
+q: The graph of \(y=f(x)\) has a highest point at \((1,4)\). What is the greatest value of \(3f(x)-2\)?
+a: 10
+h: Multiply the height by 3, then move down 2.
+s: \(3\cdot4-2=10\).
+set: Mixed
+q: The graph of \(y=f(x)\) crosses the \(x\)-axis at 2 and 6. What is the sum of the \(x\)-intercepts of \(y=f(x+3)\)?
+a: 2
+h: Which way does the graph move?
+s: It moves left 3, so the intercepts are \(-1\) and 3, with sum 2.
+q: At what positive \(x\) do the graphs of \(f(x)=x^2-4\) and \(g(x)=3x\) meet?
+a: 4
+h: Set them equal.
+s: \(x^2-3x-4=(x-4)(x+1)=0\), so \(x=4\).
+q: \(f(x)=x^2\) is moved right 2 and up 5 to make \(g(x)\). What is \(g(6)\)?
+a: 21
+h: Write \(g(x)=(x-2)^2+5\).
+s: \(4^2+5=21\).
+q: \(f(x)=2x-10\). At what \(x\) do the graphs of \(f\) and \(f^{-1}\) meet?
+a: 10
+h: They meet on the line \(y=x\).
+s: \(2x-10=x\), so \(x=10\).
+q: The triangle with corners \((0,0)\), \((4,0)\) and \((2,3)\) is under the graph of \(y=f(x)\). What is the area of the matching triangle for \(y=2f(x)\)?
+a: 12
+h: The heights double, and the widths stay the same.
+s: The area was 6. Doubling the height makes it 12.
+set: Challenge
+q: \(f(-x)=f(x)\) for every \(x\), and \(f(3)=8\). What is \(f(-3)+f(3)\)?
+a: 16
+h: The graph is symmetric over the \(y\)-axis.
+s: \(f(-3)=8\) too, so the sum is 16.
+q: \(f(-x)=-f(x)\) for every \(x\). What is \(f(0)\)?
+a: 0
+h: Put in \(x=0\).
+s: \(f(0)=-f(0)\), so \(2f(0)=0\) and \(f(0)=0\).
+q: The graph of \(y=(x-1)^2\) is reflected over the \(y\)-axis, then moved up 4. What is \(y\) when \(x=2\)?
+a: 13
+h: Replace \(x\) with \(-x\) first.
+s: \((-x-1)^2+4\) at \(x=2\) is \(9+4=13\).
+q: \(f(4+x)=f(4-x)\) for every \(x\), and \(f\) has exactly two zeros. What is the sum of the zeros?
+a: 8
+h: The graph is symmetric over a vertical line.
+s: The zeros are \(4+a\) and \(4-a\), so the sum is 8.
+q: \(f(x)=x^3+x+1\) has an inverse. What is \(f^{-1}(31)\)?
+a: 3
+h: Try small whole numbers in \(f\).
+s: \(f(3)=27+3+1=31\), so \(f^{-1}(31)=3\).
 
 @ch 18
 title: Polynomials
 pages: 493–505
-rev: 503
+rev: 504
 sec: Addition and Subtraction; Multiplication
+bk: 18.1|1|5|497; 18.2|1|5|502; RE|8|16|504; CH|17|19|505
 hook: Polynomials are the Lego bricks of algebra. Snap them together, and keep track of every piece.
 idea: Vocabulary :: In \(4x^3-x+7\), the degree is 3, the leading coefficient is 4, and the constant term is 7.
 eg: Find the degree and leading coefficient of \(7-2x^4+x\). >> The highest power is \(x^4\), so the degree is 4 and the leading coefficient is \(-2\).
@@ -882,6 +2412,7 @@ step: \(2x\cdot(x-3)=2x^2-6x\).
 step: \(-1\cdot(x-3)=-x+3\).
 step: Add: \(x^3-x^2-7x+3\).
 warn: In \((3x^2-2x+5)-(x^2+4x-1)\), the minus sign changes all three terms: \(-x^2-4x+1\).
+set: Quick check
 q: What is the degree of \((x^3+1)(x^4-2x)\)?
 a: 7
 h: Multiply the leading terms.
@@ -902,12 +2433,97 @@ q: What is the constant term of \((x-2)^3(x+3)\)?
 a: -24
 h: Plug in \(x=0\).
 s: \((-2)^3\cdot3=-24\).
+set: Practice 1
+q: What is the degree of \(4x^3-7x^5+2x-9\)?
+a: 5
+h: Look for the highest power.
+s: The highest power is \(x^5\).
+q: What is the coefficient of \(x^2\) in \((5x^2-3x+1)+(2x^2+7x-4)\)?
+a: 7
+h: Add the like terms.
+s: \(5x^2+2x^2=7x^2\).
+q: What is the constant term of \((x^2+3x-6)-(2x^2-x+5)\)?
+a: -11
+h: Subtract the constants.
+s: \(-6-5=-11\).
+q: What is the coefficient of \(x\) in \((x+7)(x-4)\)?
+a: 3
+h: Add the two \(x\) terms.
+s: \(-4x+7x=3x\), so it is 3.
+q: What is the degree of \((x^2+1)^4\)?
+a: 8
+h: Multiply the degree by the exponent.
+s: \(2\cdot4=8\).
+set: Practice 2
+q: What is the coefficient of \(x^2\) in \((x^2-3x+2)(x+5)\)?
+a: 2
+h: Find every pair of terms that makes \(x^2\).
+s: \(5x^2-3x^2=2x^2\), so it is 2.
+q: Expand \((2x-1)(x^2+x+3)\).
+c: *\(2x^3+x^2+5x-3\) || \(2x^3+3x^2+5x-3\) || \(2x^3+x^2+7x-3\) || \(2x^3-x^2+5x-3\)
+h: Multiply each term by \(2x\), then by \(-1\).
+s: \(2x^3+2x^2+6x-x^2-x-3=2x^3+x^2+5x-3\).
+q: \(P(x)=x^3-2x^2+4\). What is \(P(3)\)?
+a: 13
+h: Put \(x=3\).
+s: \(27-18+4=13\).
+q: What is the sum of the coefficients of \((3x-1)^4\) when it is expanded?
+a: 16
+h: Put \(x=1\).
+s: \((3-1)^4=16\).
+q: What is the coefficient of \(x^3\) in \((x+2)^3\)?
+a: 1
+h: Only \(x\cdot x\cdot x\) gives \(x^3\).
+s: The \(x^3\) term is \(1x^3\), so it is 1.
+set: Mixed
+q: A box is \(x\) by \(x+2\) by \(x+3\). What is the coefficient of \(x^2\) in its volume?
+a: 5
+h: Multiply the last two first.
+s: \(x(x^2+5x+6)=x^3+5x^2+6x\), so it is 5.
+q: \((x+a)(x^2-x+2)\) has no \(x^2\) term. What is \(a\)?
+a: 1
+h: Collect the \(x^2\) terms.
+s: \(-x^2+ax^2=0\), so \(a=1\).
+q: \(P(x)\) has degree 3 and \(Q(x)\) has degree 5. What is the degree of \(P(x)\cdot Q(x)+P(x)\)?
+a: 8
+h: Which part has the higher degree?
+s: The product has degree \(3+5=8\), and adding a degree 3 polynomial doesn't change that.
+q: \(P(x)=2x^2+kx-6\) and \(P(2)=12\). What is \(k\)?
+a: 5
+h: Put \(x=2\).
+s: \(8+2k-6=12\), so \(k=5\).
+q: \(A\) and \(B\) have degree 4. Which can be the degree of \(A+B\)?
+c: *3 || 5 || 8 || 16
+h: Can the \(x^4\) terms cancel?
+s: If the \(x^4\) terms cancel, the degree drops, so 3 is possible. It can never go above 4.
+set: Challenge
+q: What is the coefficient of \(x^2\) in \((1+x+x^2+x^3)^2\)?
+a: 3
+h: Count the ways to make \(x^2\).
+s: \(1\cdot x^2\), \(x\cdot x\) and \(x^2\cdot1\) make 3.
+q: What is the sum of the coefficients of the even powers of \(x\) in \((x+2)^4\), counting the constant term?
+a: 41
+h: Use \(x=1\) and \(x=-1\).
+s: \(P(1)=81\) and \(P(-1)=1\). The even part is \(\frac{81+1}2=41\).
+q: \((x^2+ax+3)(x^2+bx+5)\) has \(x^3\) coefficient 7 and \(x\) coefficient 27. What is \(a\)?
+a: 3
+h: Write both coefficients with \(a\) and \(b\).
+s: \(a+b=7\) and \(5a+3b=27\). Then \(2a=6\), so \(a=3\).
+q: What is the constant term of \(\left(x+\dfrac1x\right)^4\)?
+a: 6
+h: Each factor gives \(x\) or \(\frac1x\).
+s: You need two of each, and there are 6 ways to choose them.
+q: \(P(x)=x^4+x^3+x^2+x+1\). What is \((x-1)P(x)\) when \(x=3\)?
+a: 242
+h: Expand it: most terms cancel.
+s: It equals \(x^5-1\), so \(243-1=242\).
 
 @ch 19
 title: Exponents and Logarithms
 pages: 506–539
-rev: 534
+rev: 536
 sec: Exponential Functions; Show Me the Money; Interest-ing Problems; What is a Logarithm?
+bk: 19.1|1|7|513; 19.2|1|6|520–521; 19.3|1|5|526; 19.4|1|10|533–534; RE|19|35|536–538; CH|36|45|538
 hook: Fold a sheet of paper 42 times and it would reach the Moon. That's exponential growth.
 idea: Exponent rules :: \(a^m a^n=a^{m+n}\), \((a^m)^n=a^{mn}\), \(a^0=1\), \(a^{-n}=\frac{1}{a^n}\), and \(a^{1/n}=\sqrt[n]{a}\).
 eg: Simplify \(\frac{x^7}{x^3}\cdot x^{-2}\). >> \(x^{7-3-2}=x^2\).
@@ -922,6 +2538,7 @@ step: Write both as powers of 2: \(2^{2(x+1)}=2^{3x}\).
 step: Set the exponents equal: \(2x+2=3x\).
 step: \(x=2\). Check: \(4^3=64=8^2\) ✓.
 warn: \(2^3\cdot2^4=2^7\), not \(4^7\). Keep the base and add the exponents.
+set: Quick check
 q: What is \(\log_2 32\)?
 a: 5
 h: 2 to what power is 32?
@@ -942,12 +2559,97 @@ q: What is \(\log_3 81+\log_2\frac18\)?
 a: 1
 h: \(\frac18=2^{-3}\).
 s: \(4+(-3)=1\).
+set: Practice 1
+q: What is \(2^{-3}\)?
+a: 1/8
+h: A negative exponent means a reciprocal.
+s: \(\frac1{2^3}=\frac18\).
+q: What is \(64^{1/3}\)?
+a: 4
+h: Which number cubed is 64?
+s: \(4^3=64\).
+q: What is \(\log_5125\)?
+a: 3
+h: 5 to what power is 125?
+s: \(5^3=125\).
+q: Solve \(2^{x+1}=32\).
+a: 4
+h: Write 32 as a power of 2.
+s: \(32=2^5\), so \(x+1=5\) and \(x=4\).
+q: $500 earns 4% simple interest each year. How many dollars of interest does it earn in 3 years?
+a: 60
+h: Simple interest is the same every year.
+s: 4% of 500 is 20, and \(3\cdot20=60\).
+set: Practice 2
+q: What is \(16^{3/4}\)?
+a: 8
+h: Take the fourth root first.
+s: \(\sqrt[4]{16}=2\) and \(2^3=8\).
+q: What is \(\log_4 8\)?
+a: 3/2
+h: Write 4 and 8 as powers of 2.
+s: \(4^x=8\) means \(2^{2x}=2^3\), so \(x=\frac32\).
+q: Solve \(\log_3x=4\).
+a: 81
+h: Write it with an exponent.
+s: \(x=3^4=81\).
+q: Solve \(25^x=5^{x+6}\).
+a: 6
+h: Use 5 as the base on both sides.
+s: \(5^{2x}=5^{x+6}\), so \(x=6\).
+q: A town of 2000 people doubles every 10 years. How many people will there be in 40 years?
+a: 32000
+h: How many times does it double?
+s: It doubles 4 times: \(2000\cdot16=32{,}000\).
+set: Mixed
+q: $800 earns 50% interest a year, compounded yearly. After how many years is it first more than $4000?
+a: 4
+h: Multiply by 1.5 each year.
+s: 1200, 1800, 2700, 4050, so 4 years.
+q: A sample loses half of its mass every 3 hours. It starts at 96 grams. How many grams are left after 12 hours?
+a: 6
+h: How many halvings are there?
+s: 4 halvings: 48, 24, 12, 6.
+q: What is \(\log_26+\log_2\frac{16}{3}\)?
+a: 5
+h: Adding logs with the same base multiplies the numbers.
+s: \(\log_2\left(6\cdot\frac{16}3\right)=\log_232=5\).
+q: You want $121 in 2 years, and the bank pays 10% interest compounded yearly. How many dollars should you put in now?
+a: 100
+h: Divide by \(1.1^2\).
+s: \(121\div1.21=100\).
+q: Which is the greatest?
+c: *\(\log_250\) || \(\log_3100\) || \(\log_{10}5000\) || \(5\)
+h: Compare each one with 5.
+s: \(2^5=32<50\), so \(\log_250>5\). But \(3^5=243>100\) and \(10^5>5000\), so those are less than 5.
+set: Challenge
+q: If \(2^x=5\), what is \(8^x\)?
+a: 125
+h: Write 8 as a power of 2.
+s: \(8^x=(2^x)^3=125\).
+q: Solve \(4^x-6\cdot2^x+8=0\). What is the larger solution?
+a: 2
+h: Let \(u=2^x\).
+s: \(u^2-6u+8=(u-2)(u-4)=0\), so \(2^x=2\) or 4. The larger solution is 2.
+q: What is \(\log_23\cdot\log_34\)?
+a: 2
+h: Let \(a=\log_23\), so \(3=2^a\).
+s: If \(b=\log_34\), then \(4=3^b=2^{ab}\), so \(ab=2\).
+q: What is \(\log_2(\log_2 256)\)?
+a: 3
+h: Work from the inside out.
+s: \(\log_2256=8\) and \(\log_28=3\).
+q: What is the largest integer \(n\) with \(2^n<1{,}000{,}000\)?
+a: 19
+h: \(2^{10}=1024\).
+s: \(2^{20}=1024^2\) is just over a million, and \(2^{19}\) is about half of that. So \(n=19\).
 
 @ch 20
 title: Special Functions
 pages: 540–570
-rev: 566
+rev: 567
 sec: Radicals; Absolute Value; Floor and Ceiling; Rational Functions; Piecewise Defined Functions
+bk: 20.1|1|6|544; 20.2|1|7|550–551; 20.3|1|4|555; 20.4|1|4|560; 20.5|1|5|565; RE|23|39|567–568; CH|40|56|569–570
 hook: Meet the oddballs: functions with corners, steps, jumps, and invisible walls.
 idea: Absolute value :: \(|x|\) is distance from 0. \(|x-a|=b\) (with \(b>0\)) splits into two cases: \(x-a=b\) or \(x-a=-b\).
 eg: Solve \(|x+2|=5\). >> \(x+2=5\) gives \(x=3\), and \(x+2=-5\) gives \(x=-7\).
@@ -962,6 +2664,7 @@ step: Case 1: \(2x-3=7\), so \(x=5\).
 step: Case 2: \(2x-3=-7\), so \(x=-2\).
 step: Both check: \(|7|=7\) and \(|-7|=7\).
 warn: \(\sqrt{x^2}=|x|\), not \(x\). Try \(x=-3\): \(\sqrt{9}=3\).
+set: Quick check
 q: What is the sum of the solutions of \(|x-4|=6\)?
 a: 8
 h: Two cases: \(x-4=6\) or \(x-4=-6\).
@@ -982,12 +2685,97 @@ q: The graph of \(y=\dfrac{x+1}{x-5}\) has a vertical asymptote \(x=c\). What is
 a: 5
 h: Where is the denominator 0?
 s: At \(x=5\), the bottom is 0 and the top is 6.
+set: Practice 1
+q: What is the larger solution of \(|x+2|=9\)?
+a: 7
+h: There are two cases.
+s: \(x+2=9\) or \(x+2=-9\), so \(x=7\) or \(-11\).
+q: What is \(\lfloor-2.4\rfloor\)?
+a: -3
+h: Round down, which means to the left.
+s: The greatest integer that is not above \(-2.4\) is \(-3\).
+q: What is \(\lceil6.1\rceil\)?
+a: 7
+h: Round up.
+s: The smallest integer that is not below 6.1 is 7.
+q: \(f(x)=2x\) when \(x<5\), and \(f(x)=x+10\) when \(x\ge5\). What is \(f(5)\)?
+a: 15
+h: Which rule covers \(x=5\)?
+s: Since \(5\ge5\), use \(x+10=15\).
+q: Write \(\sqrt{75}\) as \(k\sqrt3\). What is \(k\)?
+a: 5
+h: Find a perfect square inside 75.
+s: \(75=25\cdot3\), so \(\sqrt{75}=5\sqrt3\).
+set: Practice 2
+q: Solve \(\sqrt{2x+3}=5\).
+a: 11
+h: Square both sides.
+s: \(2x+3=25\), so \(x=11\).
+q: How many integers satisfy \(|2x-5|\le7\)?
+a: 8
+h: Write it as \(-7\le2x-5\le7\).
+s: \(-1\le x\le6\), which is 8 integers.
+q: The graph of \(y=\dfrac{6x-1}{2x+5}\) has a horizontal asymptote \(y=c\). What is \(c\)?
+a: 3
+h: What happens when \(x\) is huge?
+s: The \(-1\) and 5 hardly matter, so \(y\) gets close to \(\frac{6x}{2x}=3\).
+q: How many solutions does \(|x-3|=-2\) have?
+a: 0
+h: Can an absolute value be negative?
+s: An absolute value is never negative, so there are 0 solutions.
+q: What is \(\sqrt[3]{54}\div\sqrt[3]{2}\)?
+a: 3
+h: Put everything under one cube root.
+s: \(\sqrt[3]{27}=3\).
+set: Mixed
+q: A parking lot charges $4 for each hour or part of an hour. How many dollars do 3 hours and 20 minutes cost?
+a: 16
+h: Which function rounds part of an hour up?
+s: \(\left\lceil3\frac13\right\rceil=4\) hours, and \(4\cdot4=16\).
+q: What is the smallest value of \(|x-2|+|x-9|\)?
+a: 7
+h: Think about distances to 2 and to 9.
+s: For any \(x\) from 2 to 9, the two distances add to \(9-2=7\).
+q: For what value of \(k\) do the two pieces \(f(x)=3x+k\) for \(x<2\) and \(f(x)=x^2\) for \(x\ge2\) join at \(x=2\)?
+a: -2
+h: Both rules must give the same value at \(x=2\).
+s: \(6+k=4\), so \(k=-2\).
+q: How many positive integers \(n\) have \(\lfloor\sqrt n\rfloor=6\)?
+a: 13
+h: \(6\le\sqrt n<7\).
+s: \(36\le n\le48\), which is 13 integers.
+q: What is the sum of the \(x\)-values that are not in the domain of \(\dfrac{x+1}{x^2-8x+15}\)?
+a: 8
+h: Factor the denominator.
+s: \((x-3)(x-5)=0\), so 3 and 5, with sum 8.
+set: Challenge
+q: How many solutions does \(\big||x|-4\big|=2\) have?
+a: 4
+h: Find \(|x|\) first.
+s: \(|x|\) is 6 or 2, so \(x=\pm6\) or \(\pm2\): 4 solutions.
+q: \(\sqrt{7+4\sqrt3}=a+\sqrt3\). What is \(a\)?
+a: 2
+h: Square \(a+\sqrt3\).
+s: \(a^2+3+2a\sqrt3=7+4\sqrt3\), so \(a=2\).
+q: What is \(\lfloor\sqrt1\rfloor+\lfloor\sqrt2\rfloor+\lfloor\sqrt3\rfloor+\cdots+\lfloor\sqrt{15}\rfloor\)?
+a: 34
+h: Group the terms that are equal.
+s: There are 3 ones, 5 twos and 7 threes: \(3+10+21=34\).
+q: For what \(x\) is \(\lfloor x\rfloor+x=\dfrac{17}{2}\)?
+a: 9/2
+h: Split \(x\) into its whole part and its fraction part.
+s: The whole part counts twice. \(2\cdot4+\frac12=\frac{17}2\), so \(x=4\frac12=\frac92\).
+q: The area inside the graph of \(|x|+|y|=6\) is \(A\). What is \(A\)?
+a: 72
+h: Find where the graph crosses the axes.
+s: It is a square with corners at \((\pm6,0)\) and \((0,\pm6)\). Both diagonals are 12, so the area is \(\frac12\cdot12\cdot12=72\).
 
 @ch 21
 title: Sequences & Series
 pages: 571–609
-rev: 603
+rev: 605
 sec: Arithmetic Sequences; Arithmetic Series; Geometric Sequences; Geometric Series; Telescoping
+bk: 21.1|1|5|576; 21.2|1|8|583–584; 21.3|1|6|586–587; 21.4|1|5|598–599; 21.5|1|4|602; RE|25|41|605–606; CH|42|57|606–608
 hook: Legend says young Gauss added 1 through 100 in seconds. You're about to learn his trick.
 idea: Arithmetic sequences :: Add the same difference \(d\) each time: \(a_n=a_1+(n-1)d\).
 eg: Find the 15th term of \(10, 7, 4, \ldots\). >> \(d=-3\): \(10+14(-3)=-32\).
@@ -1002,6 +2790,7 @@ step: There are 100 terms.
 step: The average of the first and last terms is \(\frac{1+100}{2}=50.5\).
 step: Sum: \(100\cdot50.5=5050\).
 warn: Count terms carefully. From 5 to 50 counting by 5s there are 10 terms, not 9: use \(\frac{50-5}{5}+1\).
+set: Quick check
 q: What is the 20th term of \(3, 7, 11, 15, \ldots\)?
 a: 79
 h: \(a_1=3\), \(d=4\).
@@ -1022,12 +2811,97 @@ q: Find \(\dfrac{1}{1\cdot2}+\dfrac{1}{2\cdot3}+\cdots+\dfrac{1}{9\cdot10}\). (A
 a: 9/10
 h: \(\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}\).
 s: The sum telescopes to \(1-\frac{1}{10}=\frac{9}{10}\).
+set: Practice 1
+q: What is the 15th term of \(5,\ 8,\ 11,\ 14,\ldots\)?
+a: 47
+h: How many times is 3 added?
+s: \(5+14\cdot3=47\).
+q: What is the 5th term of \(3,\ 12,\ 48,\ldots\)?
+a: 768
+h: Multiply by 4 each time.
+s: \(3\cdot4^4=768\).
+q: What is the common ratio of \(54,\ 18,\ 6,\ldots\)?
+a: 1/3
+h: Divide a term by the one before it.
+s: \(\frac{18}{54}=\frac13\).
+q: Find \(1+3+5+\cdots+29\).
+a: 225
+h: How many odd numbers are there?
+s: There are 15, and their average is 15: \(15\cdot15=225\).
+q: Find \(1+2+4+8+\cdots+512\).
+a: 1023
+h: Double the sum and subtract.
+s: The next power of 2 is 1024, so the sum is \(1024-1=1023\).
+set: Practice 2
+q: An arithmetic sequence has 3rd term 11 and 7th term 27. What is the 1st term?
+a: 3
+h: 4 steps make a change of 16.
+s: The common difference is 4, so the first term is \(11-8=3\).
+q: Find \(7+12+17+\cdots+102\).
+a: 1090
+h: Count the terms, then multiply by the average.
+s: There are \(\frac{95}5+1=20\) terms with average 54.5: \(20\cdot54.5=1090\).
+q: Find the infinite sum \(9+3+1+\frac13+\cdots\).
+a: 27/2
+h: Use \(\frac a{1-r}\).
+s: \(\frac9{2/3}=\frac{27}2\).
+q: A geometric sequence of positive numbers has 2nd term 6 and 4th term 54. What is the 1st term?
+a: 2
+h: Two steps multiply by \(r^2\).
+s: \(r^2=9\), so \(r=3\) and the first term is 2.
+q: How many terms are in \(4,\ 10,\ 16,\ldots,\ 100\)?
+a: 17
+h: Divide the total change by the step, then add 1.
+s: \(\frac{96}6+1=17\).
+set: Mixed
+q: A theater has 20 rows. The first row has 14 seats, and each row has 2 more than the one in front. How many seats are there?
+a: 660
+h: Find the last row first.
+s: The last row has 52 seats. \(20\cdot\frac{14+52}2=660\).
+q: A ball is dropped from 16 feet. Each bounce reaches half of the height before. How many feet has it traveled when it hits the ground for the 4th time?
+a: 44
+h: After the first drop, each bounce goes up and down.
+s: \(16+2(8+4+2)=44\).
+q: The numbers \(x\), \(2x+1\) and \(4x-3\) are in arithmetic sequence. What is \(x\)?
+a: 5
+h: The middle one is the average of the others.
+s: \(2(2x+1)=5x-3\), so \(x=5\).
+q: Leah saves 1 cent on day 1, 2 cents on day 2, 4 cents on day 3, and keeps doubling. On which day does her total first go over $10?
+a: 10
+h: The total after \(n\) days is \(2^n-1\) cents.
+s: \(2^{10}-1=1023\) is over 1000 and \(2^9-1=511\) is not, so day 10.
+q: Find \(3-6+12-24+48-96\).
+a: -63
+h: Group the terms in pairs.
+s: \(-3-12-48=-63\).
+set: Challenge
+q: Find \(\dfrac1{1\cdot3}+\dfrac1{3\cdot5}+\dfrac1{5\cdot7}+\cdots+\dfrac1{19\cdot21}\).
+a: 10/21
+h: Write \(\frac1{k(k+2)}\) as \(\frac12\left(\frac1k-\frac1{k+2}\right)\).
+s: It telescopes to \(\frac12\left(1-\frac1{21}\right)=\frac{10}{21}\).
+q: The sum of the first \(n\) terms of a sequence is \(n^2+3n\). What is the 10th term?
+a: 22
+h: Subtract two sums.
+s: \(130-108=22\).
+q: Find the infinite sum \(\dfrac12+\dfrac24+\dfrac38+\dfrac4{16}+\cdots\).
+a: 2
+h: Halve the sum, move it over one place, and subtract.
+s: \(S-\frac S2=\frac12+\frac14+\frac18+\cdots=1\), so \(S=2\).
+q: Three numbers in geometric sequence multiply to 216 and add to 26. What is the largest one?
+a: 18
+h: The middle number is the cube root of 216.
+s: The middle is 6. The others add to 20 and multiply to 36, so they are 2 and 18.
+q: How many of the integers from 1 to 200 are in both \(2,5,8,11,\ldots\) and \(3,7,11,15,\ldots\)?
+a: 16
+h: Find the first shared number, then how often it repeats.
+s: The first is 11, and they repeat every 12. \(11+12k\le200\) gives \(k\) from 0 to 15: 16 numbers.
 
 @ch 22
 title: Special Manipulations
 pages: 610–624
-rev: 620
+rev: 621
 sec: Raising Equations to Powers; Self-similarity; Symmetry
+bk: 22.1|1|4|613; 22.2|1|4|616–617; 22.3|1|4|620; RE|8|17|621; CH|18|36|622–624
 hook: The grand finale: clever tricks that turn monster problems into one-liners.
 idea: Raising to powers :: To remove a square root, square both sides. But squaring can create fake (extraneous) solutions, so always check.
 eg: Solve \(\sqrt{2x+1}=3\). >> Square: \(2x+1=9\), so \(x=4\). Check: \(\sqrt9=3\) ✓.
@@ -1040,6 +2914,7 @@ step: Square both sides: \(x^2+2+\frac{1}{x^2}=25\).
 step: Subtract 2: \(x^2+\frac{1}{x^2}=23\).
 step: No need to find \(x\) at all!
 warn: After squaring both sides, plug every answer back into the original equation. Some won't work.
+set: Quick check
 q: Solve \(\sqrt{x+3}=x-3\).
 a: 6
 h: Square both sides, solve, then check both answers.
@@ -1060,6 +2935,90 @@ q: If \(x-\frac1x=3\), what is \(x^2+\frac{1}{x^2}\)?
 a: 11
 h: Square both sides. What happens to the middle term?
 s: \(x^2-2+\frac{1}{x^2}=9\), so \(x^2+\frac{1}{x^2}=11\).
+set: Practice 1
+q: Solve \(\sqrt{x-1}=4\).
+a: 17
+h: Square both sides.
+s: \(x-1=16\), so \(x=17\).
+q: Solve \(\sqrt[3]{x+5}=2\).
+a: 3
+h: Cube both sides.
+s: \(x+5=8\), so \(x=3\).
+q: If \(x+\dfrac1x=6\), what is \(x^2+\dfrac1{x^2}\)?
+a: 34
+h: Square both sides.
+s: \(x^2+2+\frac1{x^2}=36\), so it is 34.
+q: If \(a+b=9\) and \(ab=14\), what is \(a^2+b^2\)?
+a: 53
+h: Start from \((a+b)^2\).
+s: \(81-28=53\).
+q: \(a+b=8\), \(b+c=11\) and \(c+a=13\). What is \(a+b+c\)?
+a: 16
+h: Add all three equations.
+s: \(2(a+b+c)=32\), so the sum is 16.
+set: Practice 2
+q: How many real solutions does \(\sqrt{x+7}=x+1\) have?
+a: 1
+h: Square both sides, then check each answer.
+s: \(x^2+x-6=0\) gives \(x=2\) or \(-3\). Only \(x=2\) works, so 1.
+q: Find \(\sqrt{20+\sqrt{20+\sqrt{20+\cdots}}}\).
+a: 5
+h: Call it \(x\). The same thing appears inside.
+s: \(x^2=20+x\), so \((x-5)(x+4)=0\). It is positive, so it is 5.
+q: If \(x-\dfrac1x=5\), what is \(x^2+\dfrac1{x^2}\)?
+a: 27
+h: Square both sides.
+s: \(x^2-2+\frac1{x^2}=25\), so it is 27.
+q: If \(x=1+\dfrac{12}{1+\dfrac{12}{1+\cdots}}\), what is \(x\)?
+a: 4
+h: The denominator is the same as \(x\).
+s: \(x=1+\frac{12}x\), so \(x^2-x-12=0\) and \(x=4\).
+q: If \(x^2+y^2=29\) and \(xy=10\), what is \((x-y)^2\)?
+a: 9
+h: Expand \((x-y)^2\).
+s: \(29-2\cdot10=9\).
+set: Mixed
+q: Solve \(\sqrt{x+9}-\sqrt x=1\).
+a: 16
+h: Move \(\sqrt x\) to the other side and square.
+s: \(x+9=x+2\sqrt x+1\), so \(\sqrt x=4\) and \(x=16\).
+q: If \(x+y=7\) and \(x^2+y^2=29\), what is \(x^3+y^3\)?
+a: 133
+h: Find \(xy\) first.
+s: \(xy=10\), and \(x^3+y^3=7(29-10)=133\).
+q: If \(a-b=3\) and \(ab=10\), what is \(a^2+b^2\)?
+a: 29
+h: Square \(a-b\).
+s: \(9+20=29\).
+q: \(xy=6\), \(yz=10\) and \(zx=15\), and all three are positive. What is \(x+y+z\)?
+a: 10
+h: Multiply all three to find \(xyz\).
+s: \(xyz=30\), so \(z=5\), \(x=3\) and \(y=2\). The sum is 10.
+q: If \(\sqrt{2x}+\sqrt{8x}=12\), what is \(x\)?
+a: 8
+h: \(\sqrt{8x}=2\sqrt{2x}\).
+s: \(3\sqrt{2x}=12\), so \(2x=16\) and \(x=8\).
+set: Challenge
+q: If \(x+\dfrac1x=3\), what is \(x^3+\dfrac1{x^3}\)?
+a: 18
+h: Cube both sides.
+s: \(27=x^3+\frac1{x^3}+3\cdot3\), so it is 18.
+q: If \(x+\dfrac1x=3\), what is \(x^4+\dfrac1{x^4}\)?
+a: 47
+h: Square twice.
+s: \(x^2+\frac1{x^2}=7\), and \(7^2-2=47\).
+q: If \(a+b+c=9\) and \(ab+bc+ca=26\), what is \(a^2+b^2+c^2\)?
+a: 29
+h: Expand \((a+b+c)^2\).
+s: \(81-2\cdot26=29\).
+q: Find \(\sqrt{3\sqrt{3\sqrt{3\cdots}}}\).
+a: 3
+h: Call it \(x\), so \(x^2=3x\).
+s: \(x\) is positive, so \(x=3\).
+q: \(x\), \(y\) and \(z\) are positive with \(x(y+z)=20\), \(y(z+x)=18\) and \(z(x+y)=14\). What is \(xyz\)?
+a: 24
+h: Add all three to find \(xy+yz+zx\).
+s: \(xy+yz+zx=26\), so \(yz=6\), \(zx=8\) and \(xy=12\). \((xyz)^2=576\), so \(xyz=24\).
 </script>
 
 <script>
@@ -1069,12 +3028,13 @@ const CH=[];
 {let cur,q;
 for(const line of document.getElementById('book').textContent.split('\n')){
   const t=line.trim();if(!t)continue;
-  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  if(t.startsWith('@ch')){cur={n:+t.slice(3),ideas:[],steps:[],sets:[],qs:[]};CH.push(cur);continue}
   const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
   if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push({t:a.trim(),d:b.trim()})}
   else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
   else if(k==='step')cur.steps.push(v);
-  else if(k==='q'){q={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='set')cur.sets.push(v);
+  else if(k==='q'){q={q:v,ch:cur.n,set:cur.sets.length-1};cur.qs.push(q)}
   else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
   else if(k==='a'||k==='h'||k==='s')q[k]=v;
   else cur[k]=v;
@@ -1086,11 +3046,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const KEY='algebra-quest-v1';
 let P={done:{},xp:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+if(!P.sets)P.sets={};if(!P.book)P.book={};
+/* set 0 lives in P.done (older saves), later sets in P.sets['chapter-set'] */
+const setRes=(n,k)=>k?P.sets[n+'-'+k]:P.done[n];
+const chStars=c=>c.sets.reduce((a,_,k)=>a+((setRes(c.n,k)||{}).stars||0),0),chMax=c=>c.sets.length*3;
+const bookOf=c=>c.bk.split(';').map(g=>{const[t,a,b,p]=g.trim().split('|'),ex=t.includes('.');return{t:ex?'Exercises '+t+': '+c.sec.split(';')[t.split('.')[1]-1].trim():t==='RE'?'Review Problems':'Challenge Problems',p,ids:Array.from({length:b-a+1},(_,i)=>(ex?t:c.n)+'.'+(+a+i))}});
+const ticked=ids=>ids.filter(i=>P.book[i]).length,pps=p=>(p.includes('–')?'pages ':'page ')+p;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
 const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
-const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
-const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+const totalStars=()=>CH.reduce((a,c)=>a+chStars(c),0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>chStars(c)<chMax(c))||CH[0]);
 function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
 function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
 function val(s){s=String(s).trim().replace(/[\s,$%]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
@@ -1109,15 +3075,15 @@ function mapSVG(){
     if(a.y===b.y)d+=` L${b.x} ${b.y}`;else{const dir=a.x>W/2?1:-1;d+=` C${a.x+dir*70} ${a.y},${b.x+dir*70} ${b.y},${b.x} ${b.y}`}}
   const nx=nextCh().n;
   const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
-    const fill=dn?'#ffd43b':cur?'#ffffff':'rgba(255,255,255,.16)',tc=dn||cur?'#141a3a':'#ffffff';
-    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    const fill=dn?'#ffd43b':cur?'#ffffff':'#5a6fe3',tc=dn||cur?'#141a3a':'#ffffff';
+    const sn=chStars(p.c),st=dn?`<text x="${p.x}" y="${p.y+39}" font-size="13" font-weight="600" text-anchor="middle" fill="#ffd43b">★ ${sn}/${chMax(p.c)}</text>`:'';
     return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
       ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
       <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
       <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${tc}">${p.c.n}</text>${st}
       <title>Chapter ${p.c.n}: ${esc(p.c.title)}</title></g>`}).join('');
   const flag=pts[pts.length-1];
-  return `<svg id="map" viewBox="0 0 ${W} ${H+10}" role="group" aria-label="Quest map of 22 chapters">
+  return `<svg id="map" viewBox="-22 0 ${W+44} ${H+10}" role="group" aria-label="Quest map of 22 chapters">
     <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
     <g transform="translate(${flag.x-64} ${flag.y-40})"><path d="M0 0 V40" stroke="#fff" stroke-width="3"/><path d="M0 0 L26 8 L0 16Z" fill="#ffd43b"/></g>
@@ -1129,7 +3095,7 @@ function home(){
   <section class="band blue"><div class="wrap hero">
     <div>
       <h1>Algebra Quest</h1>
-      <p class="lead">A guided path through <em>Introduction to Algebra</em>: 22 chapters, each with a short lesson, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <p class="lead">A guided path through <em>Introduction to Algebra</em>: 22 chapters, each with a short lesson, a worked example and 25 to 30 quiz questions in sets of five. Earn up to 3 stars per set.</p>
       <div style="margin-top:18px;font-weight:600">${done} of 22 chapters complete</div>
       <div class="bar"><i style="width:${done/22*100}%"></i></div>
       <div class="cta">
@@ -1142,19 +3108,19 @@ function home(){
   </div></section>
   <section class="band"><div class="wrap">
     ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
-      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1];return `<button class="card" data-ch="${k}">
         <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
-        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span><span><span class="st1">★</span> ${chStars(c)}/${chMax(c)}</span></div></button>`}).join('')}</div></div>`).join('')}
   </div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap">
     <h2>How to study with the book</h2>
     <div class="tips">
       <div><h3>Try before you read</h3><p>The book teaches by posing problems first. Try each one before you read its solution. Struggling a little is how the ideas stick.</p></div>
       <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
-      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
-      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that quiz set a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>Each chapter's Book problems tab lists every exercise, review and challenge problem by number and page. Solve them in the book and tick them off.</p></div>
     </div>
-    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use a quiz set as an exit ticket.</p>
   </div></section>`;
   $('goNext').onclick=()=>go('ch-'+n.n);
   $('goMix').onclick=()=>go('review');
@@ -1170,12 +3136,13 @@ function chTop(c,tab){
     <p class="hook">${esc(c.hook)}</p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
-      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quizzes${chStars(c)?` · ★ ${chStars(c)}/${chMax(c)}`:''}</button>
+      <button role="tab" aria-selected="${tab==='book'}" id="tBook">Book problems</button>
       <button class="sec" id="tHome" style="color:#fff">Quest map</button>
     </div>
   </div></section>`;
 }
-function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tBook').onclick=()=>go('ch-'+c.n+'-book');$('tHome').onclick=()=>go('home')}
 function learn(c){
   app.innerHTML=chTop(c,'learn')+`
   <section class="band"><div class="wrap">
@@ -1191,11 +3158,11 @@ function learn(c){
         <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
         <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
           <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
-          <p class="small">After the quiz, try the Review Problems after the summary on page ${esc(c.rev)}.</p></div>
+          <p class="small">${c.after?esc(c.after):`After the quizzes, try the Review Problems, starting on page ${esc(c.rev)}.`}</p><button class="ghost" id="toBook">Book problem checklist</button></div>
       </div>
     </div>
-    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
-      ${c.n<22?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
+    <div class="go"><button class="pri" id="startQ">Go to the quizzes: ${c.qs.length} questions</button>
+      ${c.n<CH.length?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
   </div></section>`;
   bindTop(c);
   const lis=[...$('steps').children];
@@ -1205,6 +3172,7 @@ function learn(c){
   const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
   egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
   $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('toBook').onclick=()=>go('ch-'+c.n+'-book');
   $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
   if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
   if(c.widget)initPlot(c.widget);
@@ -1222,7 +3190,7 @@ function plotBox(w){const d=PL[w];return `<div class="plot"><h2>${d.title}</h2><
   <div class="sliders">${d.p.map(([k,l,mn,mx,st,v])=>`<label for="s_${k}">${l}: <span id="v_${k}">${v}</span><input type="range" id="s_${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"></label>`).join('')}</div></div>`}
 function initPlot(w){
   const d=PL[w],svg=$('psvg');
-  const draw=()=>{
+  const draw=()=>{if(!svg.isConnected)return;
     const v={};d.p.forEach(([k])=>{v[k]=+$('s_'+k).value;$('v_'+k).textContent=fmt(v[k])});
     $('peq').textContent=d.eq(v);$('pnote').textContent=d.note(v);
     const W=svg.clientWidth||320,H=Math.round(Math.min(W*.62,360)),u=W/20,ym=H/2/u;
@@ -1247,10 +3215,27 @@ function initPlot(w){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
 const qOf=s=>CH[s.ch-1].qs[s.i];
-function quiz(c){
-  const mode=c?'ch-'+c.n:'review';
+const SETD={'Quick check':'The main ideas of the chapter','Practice 1':'One skill at a time','Practice 2':'More skills from the chapter','Practice 3':'A bit further','Mixed':'Word problems and combined skills','Challenge':'Harder problems that take some thought'};
+function pickSet(c){
+  app.innerHTML=chTop(c,'quiz')+`<section class="band"><div class="wrap"><div class="unit-h"><h2>Pick a set</h2><span>Five questions each. Start with the Quick check.</span></div>
+    <div class="grid">${c.sets.map((n,k)=>{const r=setRes(c.n,k);return `<button class="card" data-set="${k}"><div class="n">Set ${k+1}</div><h3>${esc(n)}</h3><p class="sd">${SETD[n]}</p>
+      <div class="meta"><span>${r?`Best ${r.best}/5`:'Not tried yet'}</span>${starHTML(r?r.stars:0)}</div></button>`}).join('')}</div></div></section>`;
+  bindTop(c);math(app);
+  app.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>go('ch-'+c.n+'-quiz-'+(+b.dataset.set+1)));
+}
+function book(c){
+  const gs=bookOf(c),all=gs.flatMap(g=>g.ids);
+  app.innerHTML=chTop(c,'book')+`<section class="band"><div class="wrap"><div class="unit-h"><h2>Problems in the book</h2><span id="bkT"></span></div>
+    <p style="max-width:44em">Solve these in your copy of the book. Tap a number when you have finished it. Tap again to undo.</p>
+    ${gs.map((g,i)=>`<div class="bk"><h3>${esc(g.t)}</h3><p class="small">Book ${pps(g.p)} · <span id="bk${i}"></span></p><div class="bkn">${g.ids.map(d=>`<button data-b="${d}" aria-pressed="${!!P.book[d]}">${d}</button>`).join('')}</div></div>`).join('')}</div></section>`;
+  bindTop(c);math(app);
+  const upd=()=>{$('bkT').textContent=`${ticked(all)} of ${all.length} done`;gs.forEach((g,i)=>$('bk'+i).textContent=`${ticked(g.ids)} of ${g.ids.length} done`)};upd();
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const d=b.dataset.b;if(P.book[d])delete P.book[d];else P.book[d]=1;b.setAttribute('aria-pressed',!!P.book[d]);save();upd()});
+}
+function quiz(c,k){
+  const mode=c?'ch-'+c.n+'-'+k:'review';
   if(!S||S.mode!==mode){
-    if(c)S=newSession(mode,c.qs);
+    if(c){S=newSession(mode,c.qs.filter(q=>q.set===k));S.k=k}
     else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
   }
   const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
@@ -1281,7 +3266,7 @@ function question(c){
       <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
   else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
   a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
-    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):' · '+esc(c.sets[S.k])}</div>
       <div class="qtext">${esc(q.q)}</div>${body}
       ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
       <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
@@ -1295,7 +3280,7 @@ function question(c){
   if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
   else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
       if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
-      grade(Math.abs(x-val(q.a))<1e-9,v)};
+      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=Math.min(.005,Math.abs(t)*.03)),v)};
     $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
     if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
   if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
@@ -1305,27 +3290,30 @@ function question(c){
 function question2(c){S.done?results(c):question(c);snap()}
 function finish(c){
   S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
-  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+  if(c){const r={best:n,stars:starsFor(n,5)},old=setRes(c.n,S.k);if(!old||n>old.best){if(S.k)P.sets[c.n+'-'+S.k]=r;else P.done[c.n]=r}save();stats()}
 }
 function results(c){
   const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const nx=!c?null:S.k<c.sets.length-1?[c.sets[S.k+1],'ch-'+c.n+'-quiz-'+(S.k+2)]:c.n<CH.length?['Chapter '+(c.n+1),'ch-'+(c.n+1)]:null;
   const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
   const msg=st===3?'Perfect score! You\'re an algebra champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
   a.innerHTML=`<div class="res">
     <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
     <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
-    ${c?`<p class="small">Next in the book: the Review Problems after page ${esc(c.rev)}.</p>`:''}
+    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems, starting on page ${esc(c.rev)}. Tick them off in the Book problems tab.`}</p>`:''}
     <div class="qact">
       <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
       ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
-      ${c&&c.n<22?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+      ${c?'<button class="ghost" id="setsB">All sets</button>':''}
+      ${nx?`<button class="pri" id="nxt">Next: ${nx[0]}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
     </div>
     <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
       ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
   </div>`;
-  $('again').onclick=()=>{S=null;quiz(c)};
+  $('again').onclick=()=>{const k=S.k;S=null;quiz(c,k)};
+  if($('setsB'))$('setsB').onclick=()=>go('ch-'+c.n+'-quiz');
   if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
-  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('nxt'))$('nxt').onclick=()=>go(nx[1]);
   if($('mapB'))$('mapB').onclick=()=>go('home');
   if(st===3&&!S.boom){S.boom=1;confetti()}
   math(a);
@@ -1338,10 +3326,10 @@ function confetti(){const d=document.createElement('div');d.className='confetti'
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function route(){
   const h=location.hash.slice(1);let m;
-  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  if((m=h.match(/^ch-(\d+)(-quiz|-book)?(?:-(\d+))?$/))&&CH[m[1]-1]){const c=CH[m[1]-1],k=m[3]-1;if(m[2]==='-book')book(c);else if(!m[2])learn(c);else if(k>=0&&k<c.sets.length)quiz(c,k);else pickSet(c)}
   else if(h==='review')quiz(null);
   else home();
-  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  if(!(m&&m[3])&&h!=='review')S=S&&S.done?null:S;
   stats();snap();
   window.scrollTo({top:0});
 }
