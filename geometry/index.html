@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometry Quest</title>
-<meta name="claude:search" content="An interactive geometry course that follows the 19 chapters of an Introduction to Geometry textbook. Students walk a quest map, read short lessons with to-scale diagrams and examples, drag a triangle, an inscribed angle, a power of a point line and a unit circle, then take 5-question quizzes with hints, cheers, second tries, stars and XP. A geometry study companion and practice quiz app for middle and high school math.">
+<meta name="claude:search" content="An interactive geometry course that follows the 19 chapters of an Introduction to Geometry textbook. Students walk a quest map, read short lessons with to-scale diagrams and examples, drag a triangle, an inscribed angle, a power of a point line and a unit circle, then take quizzes in sets of five with hints, cheers, second tries, stars and XP. A geometry study companion and practice quiz app for middle and high school math.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -61,6 +61,7 @@ header button{min-height:40px;padding:6px 14px;font-size:14px}
 .unit-h span{color:var(--mute);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{display:block;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;min-height:0}
+.card{display:flex;flex-direction:column}.card .meta{margin-top:auto}.card>*{width:100%}
 .card:hover{border-color:var(--co)}
 .card .n{font-weight:800;color:var(--co);font-size:14px}
 :root[data-theme=dark] .card .n{color:var(--hi)}
@@ -72,6 +73,8 @@ header button{min-height:40px;padding:6px 14px;font-size:14px}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:16px}
 .tips h3{margin-bottom:4px}
 .tips p{color:var(--mute);margin:0}
+.st1{color:#f5b400}.sd{color:var(--mute);font-size:14px;margin:0 0 10px}
+.bk{margin-top:26px}.bkn{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bkn button{background:var(--soft);color:var(--ink);border-color:var(--line);padding:6px 12px;min-width:72px}.bkn button[aria-pressed=true]{background:var(--good);border-color:var(--good);color:light-dark(#fff,#0c2019)}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
 /* chapter */
 .ch-top .kick{font-weight:600;opacity:.9;font-size:15px}
@@ -195,7 +198,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <header><div class="wrap">
   <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#6a35b5"/><path d="M6 23 L24 23 L12 7Z" fill="#ffd43b"/><circle cx="14" cy="18" r="4" fill="#6a35b5"/></svg>Geometry Quest</a>
   <span class="chip">XP <b id="xp">0</b></span>
-  <span class="chip">★ <b id="st">0</b>/57</span>
+  <span class="chip">★ <b id="st">0</b>/285</span>
   <button class="ghost" id="mixBtn">Mixed review</button>
 </div></header>
 
@@ -209,6 +212,7 @@ title: What's in a Name?
 pages: 1–12
 after: This opening chapter has no Review Problems in the book, so try the exercises inside its sections, then move on to Chapter 2.
 sec: Why Names and Symbols?; Points, Lines, and Planes; Round and Round; Construction: Copy a Segment; The Burden of Proof
+bk: 1.2|1|4|4; 1.3|1|4|6; 1.4|1|1|9
 hook: Geometry tells stories with pictures. Before the story starts, every character needs a name.
 idea: Points, segments, rays, lines :: Segment \(\overline{AB}\) stops at \(A\) and \(B\). Ray \(\overrightarrow{AB}\) starts at \(A\) and goes through \(B\) forever. Line \(\overleftrightarrow{AB}\) goes on forever both ways. The length of the segment is written \(AB\).
 eg: Points \(A\), \(B\), \(C\) lie on a line in that order, with \(AB=5\) and \(BC=3\). What is \(AC\)? >> \(AC=AB+BC=5+3=8\).
@@ -226,6 +230,7 @@ step: Add the two overlapping pieces: \(AC+BD=10+12=22\).
 step: Together they cover all of \(AD\), but they cover \(BC\) twice. So \(AC+BD=AD+BC\).
 step: \(22=17+BC\), so \(BC=5\).
 warn: Don't trust how a diagram looks. Two segments that look equal might not be. Use only what you are told or can prove.
+set: Quick check
 q: \(M\) is the midpoint of \(\overline{AB}\) and \(N\) is the midpoint of \(\overline{AM}\). If \(AB=18\), what is \(NB\)?
 fig: A 0,0; N 4.5,0; M 9,0; B 18,0; seg AB; dot ANMB
 a: 13.5
@@ -248,6 +253,98 @@ fig: P 0,0; Q 6,0; circ P 6; circ Q 6; seg PQ; dot PQ
 a: 6
 h: One center is a point on the other circle.
 s: \(Q\) lies on the circle centered at \(P\), so \(PQ\) is a radius: 6.
+set: Practice 1
+q: \(B\) is between \(A\) and \(C\). \(AB=7.5\) and \(AC=20\). What is \(BC\)?
+fig: A 0,0; B 7.5,0; C 20,0; seg AC; dot ABC; t AB 7.5; t BC ?
+a: 12.5
+h: The two pieces add up to the whole.
+s: \(BC=20-7.5=12.5\).
+q: \(M\) is the midpoint of \(\overline{AB}\). \(AM=3x-2\) and \(MB=x+8\). What is \(AB\)?
+a: 26
+h: The two halves are equal.
+s: \(3x-2=x+8\) gives \(x=5\). Each half is 13, so \(AB=26\).
+q: A circle has radius 9. How far apart can two points on the circle be, at most?
+a: 18
+h: Which chord is the longest?
+s: The longest chord is a diameter: \(2\cdot9=18\).
+q: 4 points lie on a circle. How many segments join two of them?
+fig: .O 0,0; A O+5@70; B O+5@160; C O+5@235; D O+5@335; circ O 5; seg AB; seg BC; seg CD; seg DA; seg AC; seg BD; dot ABCD
+a: 6
+h: Each point joins to 3 others.
+s: \(\frac{4\cdot3}2=6\).
+q: What do we call the figure that starts at \(A\), goes through \(B\), and never ends?
+c: *Ray \(\overrightarrow{AB}\) || Ray \(\overrightarrow{BA}\) || Segment \(\overline{AB}\) || Line \(\overleftrightarrow{AB}\)
+h: It has just one end.
+s: It has one endpoint, \(A\), so it is ray \(\overrightarrow{AB}\).
+set: Practice 2
+q: \(A\), \(B\), \(C\) and \(D\) are on a line in that order. \(AB=4\), \(CD=5\) and \(AD=17\). What is \(BC\)?
+fig: A 0,0; B 4,0; C 12,0; D 17,0; seg AD; dot ABCD; t AB 4; t BC ?; t CD 5
+a: 8
+h: Take the two end pieces away.
+s: \(17-4-5=8\).
+q: \(B\) is on \(\overline{AC}\), and \(AB\) is twice \(BC\). \(AC=24\). What is \(AB\)?
+a: 16
+h: Split \(\overline{AC}\) into 3 equal parts.
+s: Each part is 8, and \(AB\) is two parts: 16.
+q: What is the largest number of points where a line and a circle can meet?
+a: 2
+h: Draw a line through a circle.
+s: A line can cross a circle at 0, 1 or 2 points, so the most is 2.
+q: What is the largest number of points where two different circles can meet?
+a: 2
+h: Draw two circles that overlap.
+s: Two overlapping circles cross at 2 points, and they can't share a third.
+q: A circle with center \(O\) has radius 8. \(P\) is on segment \(\overline{OA}\), where \(A\) is on the circle, and \(PA=3\). What is \(OP\)?
+fig: O 0,0; A O+8@20; P O+5@20; circ O 8; seg OA; dot OPA; t- PA 3
+a: 5
+h: \(\overline{OA}\) is a radius.
+s: \(OP=8-3=5\).
+set: Mixed
+q: A straight road has towns \(A\), \(B\), \(C\) and \(D\) on it in that order. \(AC=30\) km, \(BD=42\) km and \(BC=12\) km. How many km is it from \(A\) to \(D\)?
+a: 60
+h: \(BC\) is part of both distances.
+s: \(30+42-12=60\).
+q: \(M\) is the midpoint of \(\overline{AB}\), and \(C\) is on \(\overline{MB}\) with \(MC=4\) and \(CB=7\). What is \(AC\)?
+fig: A 0,0; M 11,0; C 15,0; B 22,0; seg AB; dot AMCB; t MC 4; t CB 7
+a: 15
+h: Find \(MB\) first.
+s: \(MB=11\), so \(AM=11\) and \(AC=11+4=15\).
+q: \(\overline{AB}\) has length 12. How many points \(P\) on the line through \(A\) and \(B\) make \(PA=2\cdot PB\)?
+a: 2
+h: \(P\) doesn't have to be between \(A\) and \(B\).
+s: One point is 8 from \(A\), between the two. The other is 24 from \(A\), past \(B\). That makes 2.
+q: Two circles have radii 3 and 5 and the same center. A point is on the small circle, and another is on the big circle. What is the smallest distance between them?
+fig: O 0,0; .A O+3@30; .B O+5@30; circ O 3; circ O 5; seg OB; dot OAB
+a: 2
+h: Put both points on the same radius.
+s: \(5-3=2\).
+q: How many different lines go through at least two of these 4 points: \(A\), \(B\) and \(C\) on one line, and \(D\) not on it?
+fig: A 0,0; B 3,0; C 7,0; D 4,4; seg AC; dot ABCD
+a: 4
+h: \(A\), \(B\) and \(C\) give just one line.
+s: One line through \(A,B,C\), plus lines \(DA\), \(DB\) and \(DC\): 4.
+set: Challenge
+q: What is the largest number of points where 4 circles can cross?
+a: 12
+h: Each pair of circles crosses at 2 points at most.
+s: There are 6 pairs, so \(6\cdot2=12\).
+q: What is the largest number of parts that 4 lines can cut a plane into?
+a: 11
+h: Count the new parts each line makes.
+s: The lines add 1, 2, 3 and 4 parts to the 1 you start with: \(1+1+2+3+4=11\).
+q: Points \(P_1,P_2,\ldots,P_{10}\) are on a line, each 3 apart from the next. What is \(P_2P_9\)?
+a: 21
+h: Count the gaps, not the points.
+s: There are \(9-2=7\) gaps: \(7\cdot3=21\).
+q: \(M\) is the midpoint of \(\overline{AB}\). \(N\) is the midpoint of \(\overline{MB}\), and \(P\) is the midpoint of \(\overline{AN}\). \(MP=3\). What is \(AB\)?
+fig: A 0,0; P 9,0; M 12,0; N 18,0; B 24,0; seg AB; dot APMNB
+a: 24
+h: Put \(A\) at 0 and \(B\) at \(8x\).
+s: Then \(M\) is at \(4x\), \(N\) at \(6x\) and \(P\) at \(3x\). So \(MP=x=3\), and \(AB=8\cdot3=24\).
+q: \(A\), \(B\) and \(C\) are on a line. \(AB=10\) and \(AC+BC=16\). How far is \(C\) from the closer of \(A\) and \(B\)?
+a: 3
+h: Can \(C\) be between \(A\) and \(B\)?
+s: If \(C\) were between them, the sum would be 10. So \(C\) is outside, at distance \(d\), and \(d+(d+10)=16\). That gives \(d=3\).
 
 @ch 2
 title: Angles
@@ -255,6 +352,7 @@ pages: 13–48
 rev: 46
 widget: tri
 sec: What is an Angle?; Measuring Angles; Straight and Vertical Angles; Parallel Lines; Angles in a Triangle; Exterior Angles; Parallel Lines Revisited
+bk: 2.2|1|2|20; 2.3|1|3|24; 2.4|1|5|30; 2.5|1|5|35; 2.6|1|4|39; 2.7|1|4|42; RE|26|46|46–47; CH|47|57|48
 hook: Know one angle in a picture and you can often chase down all the others.
 idea: Kinds of angles :: Acute angles are less than 90°, right angles are exactly 90°, and obtuse angles are between 90° and 180°. Two angles that add to 90° are complementary. Two that add to 180° are supplementary.
 eg: What is the complement of a 35° angle? >> \(90^\circ-35^\circ=55^\circ\).
@@ -271,6 +369,7 @@ step: Call the angles \(2x\), \(3x\) and \(4x\).
 step: They add to 180°: \(9x=180^\circ\), so \(x=20^\circ\).
 step: The angles are 40°, 60° and 80°.
 warn: The parallel line rules work only if the lines really are parallel. It also works backwards: if the corresponding angles are equal, the lines must be parallel.
+set: Quick check
 q: Two angles are supplementary, and one is 3 times the other. How many degrees is the smaller angle?
 a: 45
 h: Call them \(x\) and \(3x\).
@@ -294,12 +393,109 @@ fig: A 0,0; C 6,0; .D 9,0; B 5.1394@52; poly ABC; seg CD; ang BAC 52°; ang DCB 
 a: 73
 h: The exterior angle equals the sum of the two far interior angles.
 s: \(125-52=73\).
+set: Practice 1
+q: How many degrees is the supplement of a 73° angle?
+a: 107
+h: The two add to 180°.
+s: \(180-73=107\).
+q: Two angles of a triangle are 90° and 34°. How many degrees is the third?
+fig: C 0,0; B 6,0; A 0,4.0471; poly ABC; right ACB; ang ABC 34°; ang BAC ?
+a: 56
+h: All three add to 180°.
+s: \(180-90-34=56\).
+q: Two lines cross. One angle is 112°. How many degrees is the angle next to it?
+fig: .X 0,0; .A X+4@0; .B X+4@112; .C X+4@180; .D X+4@292; seg AC; seg BD; ang AXB 112°; ang BXC ?
+a: 68
+h: Side-by-side angles make a straight line.
+s: \(180-112=68\).
+q: A line crosses two parallel lines. One of the angles is 58°. How many degrees is an alternate interior angle to it?
+fig: .A 0,0; .B 9,0; .C 0,3; .D 9,3; .P 3.5,0; .Q 5.3746,3; .E 2.6564,-1.35; .F 6.2182,4.35; seg AB; seg CD; seg EF; ang BPQ 58°; ang CQP ?
+a: 58
+h: Alternate interior angles are equal.
+s: They are equal, so 58.
+q: How many degrees is the angle between the hands of a clock at 4:00?
+fig: .O 0,0; .A O+3.6@90; .B O+2.4@-30; circ O 4; seg OA; seg OB; ang AOB ?; dot O
+a: 120
+h: Each hour mark is \(360\div12\) degrees from the next.
+s: \(4\cdot30=120\).
+set: Practice 2
+q: Two angles are complementary. One is 24° more than the other. How many degrees is the larger one?
+a: 57
+h: Call the smaller one \(x\).
+s: \(x+(x+24)=90\) gives \(x=33\). The larger is \(33+24=57\).
+q: An exterior angle of a triangle is 118°. One of the two far interior angles is 45°. How many degrees is the other?
+fig: A 0,0; C 6,0; .D 9,0; B 3.9172,3.9172; poly ABC; seg CD; ang BAC 45°; ang DCB 118°; ang ABC ?
+a: 73
+h: The exterior angle is the sum of the two far angles.
+s: \(118-45=73\).
+q: The angles of a triangle are \(x^\circ\), \((x+10)^\circ\) and \((x+20)^\circ\). What is \(x\)?
+a: 50
+h: Add all three.
+s: \(3x+30=180\), so \(x=50\).
+q: Angles \(AOB\) and \(BOC\) make up angle \(AOC\). \(\angle AOC=100^\circ\), and \(\angle AOB\) is 4 times \(\angle BOC\). How many degrees is \(\angle BOC\)?
+fig: O 0,0; C O+5@0; B O+5@20; A O+5@100; seg OA; seg OB; seg OC
+a: 20
+h: Split the angle into 5 equal parts.
+s: \(100\div5=20\).
+q: \(\overline{AB}\parallel\overline{CD}\). A third line makes angles of \((4x+5)^\circ\) and \((6x-25)^\circ\) that are corresponding angles. What is \(x\)?
+a: 15
+h: Corresponding angles are equal.
+s: \(4x+5=6x-25\) gives \(2x=30\), so \(x=15\).
+set: Mixed
+q: Three lines meet at one point. Two angles that share a side are 40° and 75°, and the third angle next to them finishes a straight line. How many degrees is the third angle?
+fig: .O 0,0; .A O+4@0; .B O+4@40; .C O+4@115; .D O+4@180; .E O+4@220; .F O+4@295; seg AD; seg BE; seg CF; ang AOB 40°; ang BOC 75°; ang COD ?
+a: 65
+h: The three angles make a straight line.
+s: \(180-40-75=65\).
+q: In triangle \(ABC\), \(\angle A=80^\circ\), and \(\angle B\) is three times \(\angle C\). How many degrees is \(\angle C\)?
+a: 25
+h: How many degrees are left for \(B\) and \(C\)?
+s: \(\angle B+\angle C=100^\circ\), which is \(4\cdot\angle C\). So \(\angle C=25^\circ\).
+q: How many degrees is the smaller angle between the hands of a clock at 2:30?
+fig: .O 0,0; .A O+3.6@-90; .B O+2.4@15; circ O 4; seg OA; seg OB; ang AOB ?; dot O
+a: 105
+h: The hour hand is halfway between 2 and 3.
+s: The hour hand is at \(75^\circ\) past 12, and the minute hand is at \(180^\circ\). \(180-75=105\).
+q: An angle is 5 times its supplement. How many degrees is the angle?
+a: 150
+h: Split 180° into 6 equal parts.
+s: \(180\div6=30\), and \(5\cdot30=150\).
+q: In the figure, the two horizontal lines are parallel. How many degrees is the angle marked ? at the bend?
+fig: .A 7,4; .B 0,4; .C 7,0; .D 0,0; .E 2.5986,2.1805; seg BA; seg DC; seg BE; seg DE; ang ABE 35°; ang CDE 40°; ang BED ?
+a: 75
+h: Draw a third parallel line through the bend.
+s: The new line splits the angle into 35° and 40°. \(35+40=75\).
+set: Challenge
+q: In triangle \(ABC\), the bisectors of \(\angle B\) and \(\angle C\) meet at \(I\). \(\angle B=50^\circ\) and \(\angle C=70^\circ\). How many degrees is \(\angle BIC\)?
+fig: B 0,0; C 6,0; A 4.1848,4.9872; I 3.6015,1.6794; poly ABC; seg BI; seg CI; ang BIC ?
+a: 120
+h: Look at triangle \(BIC\).
+s: \(180-25-35=120\).
+q: What is the sum, in degrees, of the five angles at the tips of a five-pointed star?
+fig: .A 5@90; .B 5@162; .C 5@234; .D 5@306; .E 5@18; seg AC; seg CE; seg EB; seg BD; seg DA
+a: 180
+h: Use exterior angles to move all five into one triangle.
+s: The five tip angles can be moved into a single triangle, so they add to 180°.
+q: At how many minutes after 3:00 do the clock hands first point the same way? (Give a fraction.)
+a: 180/11
+h: The minute hand moves 6° a minute, and the hour hand moves 0.5°.
+s: The minute hand must gain 90° at 5.5° a minute: \(\frac{90}{5.5}=\frac{180}{11}\).
+q: In triangle \(ABC\), the exterior angles at \(A\) and \(B\) are 110° and 130°. How many degrees is \(\angle C\)?
+fig: A 0,0; B 6,0; C 1.8152,4.9872; .D -2.5,0; .E 8.5,0; poly ABC; seg DA; seg BE; ang CAD 110°; ang EBC 130°; ang ACB ?
+a: 60
+h: Find the interior angles at \(A\) and \(B\).
+s: They are 70° and 50°, so \(180-70-50=60\).
+q: The angles of a triangle are whole numbers of degrees, and one of them is the average of the other two. How many degrees is that angle?
+a: 60
+h: Call the other two \(x-d\) and \(x+d\).
+s: The sum is \(3x=180\), so \(x=60\).
 
 @ch 3
 title: Congruent Triangles
 pages: 49–80
 rev: 75
 sec: Introduction; SSS Congruence; SAS Congruence; ASA and AAS Congruence; SSA Not-Necessarily Congruence; Isosceles and Equilateral Triangles; Construction: Equilateral Triangle and Perpendicular Bisector
+bk: 3.2|1|3|54–55; 3.3|1|4|58–59; 3.4|1|4|63; 3.6|1|7|71; 3.7|1|4|73; RE|24|40|75–78; CH|41|51|79–80
 hook: How little do you need to know about two triangles to be sure they are exact copies?
 idea: What congruent means :: Congruent figures have the same size and shape. If \(\triangle ABC\cong\triangle DEF\), then matching sides are equal and matching angles are equal.
 eg: \(\triangle ABC\cong\triangle DEF\), \(AB=5\) and \(\angle C=40^\circ\). What do you know about \(\triangle DEF\)? >> Match the letters in order: \(DE=AB=5\) and \(\angle F=\angle C=40^\circ\).
@@ -318,6 +514,7 @@ step: So \(\triangle ABD\cong\triangle ACD\) by SSS.
 step: Matching angles are equal: \(\angle ADB=\angle ADC\).
 step: Those two angles also add to 180°, so each is 90°. That means \(\overline{AD}\perp\overline{BC}\).
 warn: The order of the letters matters. \(\triangle ABC\cong\triangle DEF\) says \(A\) matches \(D\), \(B\) matches \(E\) and \(C\) matches \(F\).
+set: Quick check
 q: Each base angle of an isosceles triangle is 35°. How many degrees is the third angle?
 a: 110
 h: There are two base angles.
@@ -340,12 +537,109 @@ fig: A 0,6.155; B -2,0; C 2,0; D 0.7639,3.804; poly ABC; seg BD; ang BAC 36°; a
 a: 72
 h: Find \(\angle B\) first. Then use triangle \(BDC\).
 s: \(\angle B=\angle C=72^\circ\), so \(\angle DBC=36^\circ\). In triangle \(BDC\): \(180-36-72=72\).
+set: Practice 1
+q: In \(\triangle ABC\), \(AB=AC\) and \(\angle A=50^\circ\). How many degrees is \(\angle B\)?
+fig: B 0,0; C 5,0; A 2.5,5.3613; poly ABC; tick AB 1; tick AC 1; ang BAC 50°; ang ABC ?
+a: 65
+h: The base angles are equal.
+s: \((180-50)\div2=65\).
+q: \(\triangle ABC\cong\triangle DEF\). \(\angle A=40^\circ\) and \(\angle E=85^\circ\). How many degrees is \(\angle C\)?
+a: 55
+h: Which angle matches \(E\)?
+s: \(\angle B=\angle E=85^\circ\), so \(\angle C=180^\circ-40^\circ-85^\circ=55^\circ\).
+q: \(\triangle ABC\cong\triangle XYZ\). Which side has the same length as \(\overline{BC}\)?
+c: *\(\overline{YZ}\) || \(\overline{XY}\) || \(\overline{XZ}\) || It can't be known
+h: Match the letters by their order.
+s: \(B\) matches \(Y\) and \(C\) matches \(Z\), so it is \(\overline{YZ}\).
+q: \(\overline{AC}\) and \(\overline{BD}\) cut each other in half at \(M\). Which rule proves \(\triangle AMB\cong\triangle CMD\) right away?
+fig: A 0,0; B 5,0; C 7,4; D 2,4; M 3.5,2; seg AC; seg BD; seg AB; seg CD; tick AM 1; tick MC 1; tick BM 2; tick MD 2
+c: *SAS || SSS || AAS || They might not be congruent
+h: What do you know about the angles at \(M\)?
+s: \(AM=CM\), \(BM=DM\), and the vertical angles at \(M\) between them are equal. That is SAS.
+q: An equilateral triangle has perimeter 42. How long is each side?
+a: 14
+h: All three sides are equal.
+s: \(42\div3=14\).
+set: Practice 2
+q: In \(\triangle PQR\), \(\angle P=\angle Q\). \(PR=4x-3\) and \(QR=2x+9\). What is \(PR\)?
+a: 21
+h: Equal angles are across from equal sides.
+s: \(4x-3=2x+9\) gives \(x=6\), so \(PR=21\).
+q: An isosceles triangle has one angle of 100°. How many degrees is each of the other two?
+a: 40
+h: Could the 100° angle be a base angle?
+s: Two 100° angles would be too many, so the others are equal: \(80\div2=40\).
+q: In the figure, \(AB=AD\) and \(CB=CD\). \(\angle BAC=28^\circ\) and \(\angle ABC=112^\circ\). How many degrees is \(\angle ACD\)?
+fig: A 0,0; C 9,0; B 5.5091,2.9292; D 5.5091,-2.9292; poly ABCD; seg AC; tick AB 1; tick AD 1; tick CB 2; tick CD 2; ang CAB 28°; ang ABC 112°
+a: 40
+h: The two triangles are congruent by SSS.
+s: \(\angle ACB=180^\circ-28^\circ-112^\circ=40^\circ\), and \(\angle ACD\) matches it. The answer is 40.
+q: \(D\) is on \(\overline{BC}\), and \(\overline{AD}\) is perpendicular to \(\overline{BC}\). \(AB=AC\) and \(BD=6\). What is \(BC\)?
+fig: A 6,8; B 0,0; C 12,0; D 6,0; poly ABC; dash AD; right ADC; tick AB 1; tick AC 1; t BD 6
+a: 12
+h: Compare triangles \(ABD\) and \(ACD\).
+s: The two right triangles are congruent, so \(DC=6\) and \(BC=12\).
+q: Two sides and an angle of one triangle equal two sides and an angle of another. The angle is not between the two sides. What can you say?
+c: *They might not be congruent || They are congruent by SAS || They are congruent by ASA || They can't be congruent
+h: This is the SSA case.
+s: SSA doesn't always work, so they might not be congruent.
+set: Mixed
+q: \(\triangle ABC\) is equilateral, and \(D\) is on ray \(\overrightarrow{BC}\) past \(C\), with \(CD=CA\). How many degrees is \(\angle D\)?
+fig: B 0,0; C 4,0; D 8,0; A 4@60; poly ABC; seg CD; seg AD; tick AC 1; tick CD 1; ang CDA ?
+a: 30
+h: Triangle \(ACD\) is isosceles.
+s: \(\angle ACD=120^\circ\), so the other two angles are \(60\div2=30\).
+q: In \(\triangle ABC\), \(AB=AC\). \(\angle A\) is 30° more than \(\angle B\). How many degrees is \(\angle A\)?
+a: 80
+h: Call \(\angle B\) \(x\).
+s: \(x+x+(x+30)=180\) gives \(x=50\), so \(\angle A=80^\circ\).
+q: \(ABCD\) is a square, and \(\triangle CDE\) is equilateral, with \(E\) outside the square. How many degrees is \(\angle AED\)?
+fig: A 0,0; B 4,0; C 4,4; D 0,4; E 2,7.4641; poly ABCD; seg DE; seg CE; seg AE; ang AED ?
+a: 15
+h: Triangle \(ADE\) is isosceles.
+s: \(AD=DE\) and \(\angle ADE=90^\circ+60^\circ=150^\circ\). So \(\angle AED=30^\circ\div2=15^\circ\).
+q: Two sides of an isosceles triangle are \(2x+1\) and \(3x-5\), and these two are the equal ones. The third side is \(x+4\). What is the perimeter?
+a: 36
+h: Solve for \(x\) first.
+s: \(2x+1=3x-5\) gives \(x=6\). The sides are 13, 13 and 10: the perimeter is 36.
+q: Kira wants the width of a pond, \(AB\). She picks \(C\), walks from \(A\) through \(C\) the same distance again to \(D\), and from \(B\) through \(C\) the same distance again to \(E\). She measures \(DE=85\) feet. How many feet is \(AB\)?
+fig: A 0,5; B 7,5; C 4,2.5; D 8,0; E 1,0; seg AB; seg AD; seg BE; seg DE; tick AC 1; tick CD 1; tick BC 2; tick CE 2; t AB ?
+a: 85
+h: Which triangles are congruent?
+s: \(\triangle ABC\cong\triangle DEC\) by SAS, so \(AB=DE=85\).
+set: Challenge
+q: In \(\triangle ABC\), \(D\) is on \(\overline{AC}\), and \(AD=BD=BC\). \(AB=AC\). How many degrees is \(\angle A\)?
+fig: A 0,6.155; B -2,0; C 2,0; D 0.7639,3.804; poly ABC; seg BD; tick AD 1; tick BD 1; tick BC 1; ang BAC ?
+a: 36
+h: Call \(\angle A\) \(x\) and mark the equal angles.
+s: \(\angle ABD=x\), so \(\angle BDC=2x=\angle C=\angle ABC\). Then \(x+2x+2x=180\) and \(x=36\).
+q: \(\triangle ABC\) has \(AB=AC\). \(D\) is on \(\overline{BC}\) and \(E\) is on \(\overline{AC}\), with \(AD=AE\). \(\angle BAD=30^\circ\). How many degrees is \(\angle EDC\)?
+fig: B 0,0; C 8,0; A 4,4.767; D 3.1594,0; E 7.1114,1.0589; poly ABC; seg AD; seg DE; ang BAD 30°; ang EDC ?
+a: 15
+h: Write the angles of triangle \(ADE\) using \(\angle C\).
+s: Let \(\angle EDC=y\). Then \(\angle AED=C+y\), and \(\angle ADC=C+2y\) also equals \(B+30^\circ\). So \(2y=30\) and \(y=15\).
+q: \(ABCD\) is a square, and \(E\) is a point inside it so that \(\triangle ABE\) is equilateral. How many degrees is \(\angle DEC\)?
+fig: A 0,0; B 4,0; C 4,4; D 0,4; E 4@60; poly ABCD; seg AE; seg BE; seg CE; seg DE
+a: 150
+h: Find the four angles around \(E\).
+s: \(\angle AED=\angle BEC=75^\circ\) and \(\angle AEB=60^\circ\). \(360-75-75-60=150\).
+q: In \(\triangle ABC\), \(AB=AC\) and \(\angle A=108^\circ\). \(D\) is on \(\overline{BC}\) with \(BD=BA\). How many degrees is \(\angle DAC\)?
+fig: B 0,0; C 8,0; A 4,2.9062; D 4.9443,0; poly ABC; seg AD; tick AB 1; tick AC 1; tick BD 1; ang CAD ?
+a: 36
+h: Find \(\angle B\), then look at triangle \(ABD\).
+s: \(\angle B=36^\circ\), so \(\angle BAD=(180^\circ-36^\circ)\div2=72^\circ\). Then \(\angle DAC=108^\circ-72^\circ=36^\circ\).
+q: Equilateral triangles \(ABD\) and \(ACE\) are drawn on the outside of \(\triangle ABC\). \(BE=11\). What is \(CD\)?
+fig: A 0,0; B 4@20; C 3@75; D 3.0642,-2.5712; E -2.1213,2.1213; poly ABC; seg AD; seg BD; seg AE; seg CE; dash BE; dash CD
+a: 11
+h: Compare triangles \(ABE\) and \(ADC\).
+s: \(AB=AD\), \(AE=AC\), and both angles at \(A\) are \(\angle BAC+60^\circ\). So they are congruent, and \(CD=BE=11\).
 
 @ch 4
 title: Perimeter and Area
 pages: 81–98
 rev: 93
 sec: Perimeter; Area; Same Base/Same Altitude; Summary
+bk: 4.1|1|5|83; 4.2|1|6|88; 4.3|1|5|91; RE|13|24|93–94; CH|25|40|95–97
 hook: Fence a yard and you need its perimeter. Plant grass in it and you need its area.
 idea: Perimeter :: The perimeter is the total distance around a figure. A rectangle with length \(l\) and width \(w\) has perimeter \(2l+2w\).
 eg: A rectangle has perimeter 30 and length 9. What is its width? >> Length plus width is half of 30, which is 15. So the width is 6.
@@ -364,6 +658,7 @@ step: Use the legs as base and height: the area is \(\frac12\cdot6\cdot8=24\).
 step: Now use the hypotenuse as the base: the area is \(\frac12\cdot10\cdot h=5h\).
 step: The area is the same both ways: \(5h=24\), so \(h=4.8\).
 warn: The height must be perpendicular to the base. A slanted side is not the height, and in an obtuse triangle the height can fall outside the triangle.
+set: Quick check
 q: A rectangle has perimeter 34, and its length is 3 more than its width. What is its area?
 a: 70
 h: Length plus width is 17.
@@ -386,12 +681,107 @@ fig: .A 0,0; .B 10,0; .C 10,5; .D 6,5; .E 6,8; .F 0,8; poly ABCDEF; t AB 10; t A
 a: 36
 h: Compare the two new edges with the two missing pieces.
 s: The new edges have the same lengths as the pieces removed, so the perimeter doesn't change: \(2(10+8)=36\).
+set: Practice 1
+q: A square has area 49. What is its perimeter?
+a: 28
+h: Find the side first.
+s: The side is 7, so \(4\cdot7=28\).
+q: A rectangle has area 60 and one side 5. What is its perimeter?
+a: 34
+h: Find the other side.
+s: The other side is 12, and \(2(5+12)=34\).
+q: A triangle has base 14 and height 9. What is its area?
+fig: .A 5,9; .B 0,0; .C 14,0; .D 5,0; poly ABC; dash AD; right ADC; t BC 14; t- AD 9
+a: 63
+h: Use half of base times height.
+s: \(\frac12\cdot14\cdot9=63\).
+q: A right triangle has legs 7 and 10. What is its area?
+a: 35
+h: The legs are the base and height.
+s: \(\frac12\cdot7\cdot10=35\).
+q: \(D\) is the midpoint of side \(\overline{BC}\). \(\triangle ABC\) has area 30. What is the area of \(\triangle ABD\)?
+fig: A 3,5; B 0,0; C 9,0; D 4.5,0; poly ABC; shade ABD; tick BD 1; tick DC 1
+a: 15
+h: The two small triangles have the same height.
+s: Equal bases and the same height give equal areas: \(30\div2=15\).
+set: Practice 2
+q: A rectangle's length is 3 times its width. Its perimeter is 56. What is its area?
+a: 147
+h: The perimeter is 8 widths.
+s: The width is \(56\div8=7\) and the length is 21. The area is \(7\cdot21=147\).
+q: A 12-by-9 picture has a frame 2 wide all the way around it. What is the area of the frame?
+fig: .A 0,0; .B 16,0; .C 16,13; .D 0,13; .E 2,2; .F 14,2; .G 14,11; .H 2,11; shade ABCD; plain EFGH; t- EF 12; t- FG 9
+a: 100
+h: Find the outside size, then subtract.
+s: The outside is 16 by 13: \(208-108=100\).
+q: \(D\) is on \(\overline{BC}\) with \(BD=5\) and \(DC=3\). \(\triangle ADC\) has area 12. What is the area of \(\triangle ABD\)?
+fig: A 2,6; B 0,0; C 8,0; D 5,0; poly ABC; shade ADC; t BD 5; t DC 3
+a: 20
+h: Same height, so areas go with the bases.
+s: \(12\cdot\frac53=20\).
+q: Triangle \(ABC\) has \(AB=10\), and the altitude to \(\overline{AB}\) is 6. The altitude to \(\overline{AC}\) is 5. What is \(AC\)?
+a: 12
+h: Write the area in two ways.
+s: \(\frac12\cdot10\cdot6=30=\frac12\cdot AC\cdot5\), so \(AC=12\).
+q: The sides of a square are made 3 times as long. The new area is how many times the old area?
+a: 9
+h: Try a square with side 1.
+s: Side 1 has area 1, and side 3 has area 9. So it is 9 times.
+set: Mixed
+q: A 10-by-10 square has a 3-by-3 square cut from each corner. What is the perimeter of the shape that is left?
+fig: .A 3,0; .B 7,0; .C 7,3; .D 10,3; .E 10,7; .F 7,7; .G 7,10; .H 3,10; .I 3,7; .J 0,7; .K 0,3; .L 3,3; poly ABCDEFGHIJKL
+a: 40
+h: Does cutting a corner change the perimeter?
+s: Each cut replaces two sides of length 3 with two others of length 3. The perimeter stays \(4\cdot10=40\).
+q: A wall is 12 feet long and 8 feet high, with a door that is 3 feet by 7 feet. A can of paint covers 25 square feet. How many cans do you need to buy?
+a: 3
+h: Leave out the door.
+s: \(96-21=75\) square feet, and \(75\div25=3\).
+q: In rectangle \(ABCD\), \(AB=12\) and \(BC=8\). \(E\) is a point on \(\overline{CD}\). What is the area of \(\triangle ABE\)?
+fig: A 0,0; B 12,0; C 12,8; D 0,8; E 5,8; poly ABCD; shade ABE; t AB 12; t BC 8
+a: 48
+h: Does it matter where \(E\) is?
+s: The base is 12 and the height is 8 wherever \(E\) is: \(\frac12\cdot12\cdot8=48\).
+q: A wire is bent into a 9-by-16 rectangle, then straightened and bent into a square. How much more area does the square have?
+a: 12.25
+h: Find the side of the square.
+s: The wire is 50 long, so the side is 12.5. \(156.25-144=12.25\).
+q: \(M\) and \(N\) are the midpoints of \(\overline{AB}\) and \(\overline{AC}\) in \(\triangle ABC\), which has area 40. What is the area of \(\triangle BMN\)?
+fig: A 3,6; B 0,0; C 9,0; M 1.5,3; N 6,3; poly ABC; shade BMN; seg BN; tick AM 1; tick MB 1; tick AN 2; tick NC 2
+a: 10
+h: First find the area of \(\triangle ABN\).
+s: \(\triangle ABN\) is half of 40, and \(M\) cuts it in half again: 10.
+set: Challenge
+q: In \(\triangle ABC\), \(D\) is on \(\overline{BC}\) with \(BD=2\cdot DC\), and \(E\) is the midpoint of \(\overline{AD}\). \(\triangle ABC\) has area 36. What is the area of \(\triangle BDE\)?
+fig: A 3,6; B 0,0; C 9,0; D 6,0; E 4.5,3; poly ABC; seg AD; shade BDE
+a: 12
+h: Find the area of \(\triangle ABD\) first.
+s: \(\triangle ABD=\frac23\cdot36=24\), and \(\triangle BDE\) is half of it: 12.
+q: A point \(P\) is inside an equilateral triangle with side 10 and height \(h\). The distances from \(P\) to the three sides add up to what?
+fig: .A 5,8.6603; .B 0,0; .C 10,0; P 4,3; .D 2.299,3.9821; .E 4,0; .F 7.201,4.8481; poly ABC; dash PD; dash PE; dash PF; dot P
+c: *\(h\) || \(\frac h2\) || \(\frac{3h}2\) || It depends on \(P\)
+h: Join \(P\) to the corners and add three areas.
+s: \(\frac12\cdot10(d_1+d_2+d_3)=\frac12\cdot10\cdot h\), so the sum is always \(h\).
+q: How many rectangles with whole-number sides have an area that equals the perimeter? (A 3-by-6 is the same as a 6-by-3.)
+a: 2
+h: \(ab=2a+2b\) can be written as \((a-2)(b-2)=4\).
+s: \((a-2)(b-2)=4\) gives 3 by 6 and 4 by 4, so there are 2.
+q: The diagonals of quadrilateral \(ABCD\) meet at \(X\). Triangles \(ABX\), \(BCX\) and \(CDX\) have areas 6, 9 and 12. What is the area of \(\triangle DAX\)?
+fig: X 0,0; C 3,0; A -2,0; B -1.0419,-5.9088; D 1.3892,7.8785; poly ABCD; seg AC; seg BD
+a: 8
+h: Compare areas along each diagonal.
+s: \(\frac{AX}{XC}=\frac69=\frac{DAX}{12}\), so the area is 8.
+q: A triangle has altitudes of length 12, 15 and 20. The side that goes with the altitude of 12 is 25. What is the perimeter?
+a: 60
+h: Find twice the area.
+s: Twice the area is \(12\cdot25=300\). The other sides are \(300\div15=20\) and \(300\div20=15\). The perimeter is 60.
 
 @ch 5
 title: Similar Triangles
 pages: 99–132
 rev: 126
 sec: What is Similarity?; AA Similarity; SAS Similarity; SSS Similarity; Using Similarity in Problems; Construction: Angles and Parallels
+bk: 5.1|1|2|101; 5.2|1|5|107–108; 5.3|1|4|112; 5.4|1|1|114; 5.5|1|5|120–121; 5.6|1|2|124; RE|22|36|126–128; CH|37|51|129–131
 hook: Same shape, different size. That one idea lets you measure a tree without climbing it.
 idea: What similar means :: Similar figures have equal matching angles, and their matching sides are all in the same ratio. We write \(\triangle ABC\sim\triangle DEF\).
 eg: A triangle with sides 3, 4, 5 is similar to one whose shortest side is 9. What are the other sides? >> The scale factor is \(\frac93=3\), so the sides are 12 and 15.
@@ -407,6 +797,7 @@ step: The sun's rays are parallel, so each object and its shadow make a right tr
 step: Set up matching ratios: \(\frac{\text{height}}{30}=\frac64\).
 step: The height is \(30\cdot\frac64=45\) feet.
 warn: When a line is parallel to a side, compare \(AD\) with the whole side \(AB\), not with the leftover piece \(DB\).
+set: Quick check
 q: A triangle has sides 5, 7 and 10. A similar triangle has longest side 25. What is the perimeter of the larger triangle?
 a: 55
 h: Perimeters scale just like sides do.
@@ -430,12 +821,107 @@ fig: A 0,0; B 9,0; D 4,0; C 6@58; poly ABC; seg CD; ang ACD ; ang ABC ; t AD 4
 a: 6
 h: Triangles \(ACD\) and \(ABC\) share angle \(A\).
 s: By AA, \(\triangle ACD\sim\triangle ABC\), so \(\frac{AC}{AB}=\frac{AD}{AC}\). Then \(AC^2=4\cdot9=36\) and \(AC=6\).
+set: Practice 1
+q: Two similar triangles have matching sides 6 and 15. Another side of the small one is 8. How long is the matching side of the large one?
+a: 20
+h: Find the scale factor.
+s: The scale factor is \(15\div6=2.5\), and \(8\cdot2.5=20\).
+q: Two angles of one triangle are 40° and 75°. Two angles of another are 65° and 75°. Are the triangles similar?
+c: *Yes, by AA || Yes, by SAS || No, the angles don't match || You need to know a side
+h: Find the third angle of each.
+s: Both have angles 40°, 65° and 75°, so yes, by AA.
+q: \(\triangle ABC\sim\triangle DEF\). \(AB=4\), \(DE=10\) and \(EF=15\). What is \(BC\)?
+a: 6
+h: \(\overline{AB}\) matches \(\overline{DE}\), and \(\overline{BC}\) matches \(\overline{EF}\).
+s: \(\frac{BC}{15}=\frac4{10}\), so \(BC=6\).
+q: Two similar triangles have a scale factor of 5. The area of the large one is how many times the area of the small one?
+a: 25
+h: Areas use the square of the scale factor.
+s: \(5^2=25\).
+q: In \(\triangle ABC\), \(\overline{DE}\parallel\overline{BC}\). \(AD=5\), \(DB=10\) and \(AE=4\). What is \(EC\)?
+fig: B 0,0; C 13,0; A 9.6154,11.5128; D 6.4103,7.6752; E 10.7436,7.6752; poly ABC; seg DE; t AD 5; t DB 10; t AE 4; t EC ?
+a: 8
+h: A parallel line cuts both sides in the same ratio.
+s: \(\frac{EC}4=\frac{10}5\), so \(EC=8\).
+set: Practice 2
+q: A 5-foot-tall child stands 12 feet from a lamp post. The child's shadow is 4 feet long. How many feet tall is the lamp?
+fig: .A 0,0; .B 0,20; .C 16,0; .D 12,0; .E 12,5; seg AC; seg AB; seg BC; hiseg DE; t DC 4; t AD 12; t- DE 5; t AB ?
+a: 20
+h: The tip of the shadow is 16 feet from the post.
+s: \(\frac h{16}=\frac54\), so \(h=20\).
+q: Two similar triangles have areas 9 and 64. The shortest side of the small one is 6. How long is the shortest side of the large one?
+a: 16
+h: Take the square root of the ratio of the areas.
+s: The scale factor is \(\frac83\), and \(6\cdot\frac83=16\).
+q: \(D\) is on \(\overline{AB}\) and \(E\) is on \(\overline{AC}\). \(AD=3\), \(AB=12\), \(AE=4\) and \(AC=16\). \(DE=5\). What is \(BC\)?
+a: 20
+h: Compare \(\frac{AD}{AB}\) and \(\frac{AE}{AC}\).
+s: Both ratios are \(\frac14\), so the triangles are similar by SAS, and \(BC=4\cdot5=20\).
+q: A triangle has sides 6, 9 and 12. Which of these triangles is similar to it?
+c: *8, 12, 16 || 7, 10, 13 || 3, 4, 6 || 12, 18, 22
+h: Check that all three ratios are the same.
+s: \(\frac86=\frac{12}9=\frac{16}{12}=\frac43\), so 8, 12, 16 is similar.
+q: \(\overline{AB}\parallel\overline{CD}\). \(\overline{AD}\) and \(\overline{BC}\) cross at \(X\). \(AB=8\), \(CD=12\) and \(BX=6\). What is \(BC\)?
+fig: A 1,7; .Z 0,0; C 0,0; D 12,0; B 9,7; X 5.4,4.2; seg AB; seg CD; seg AD; seg BC; t AB 8; t CD 12
+a: 15
+h: Find \(XC\) first.
+s: \(\frac{XC}6=\frac{12}8\), so \(XC=9\) and \(BC=6+9=15\).
+set: Mixed
+q: On a map, 2 cm stands for 5 km. A lake covers 12 square cm on the map. How many square km is the real lake?
+a: 75
+h: How many square km is one square cm?
+s: 1 cm is 2.5 km, so 1 square cm is 6.25 square km. \(12\cdot6.25=75\).
+q: In right triangle \(ABC\), the altitude from the right angle \(C\) meets \(\overline{AB}\) at \(H\). \(AH=4\) and \(HB=9\). What is \(CH\)?
+fig: A 0,0; B 13,0; C 4,6; H 4,0; poly ABC; dash CH; right ACB; right CHB; t AH 4; t HB 9; t- CH ?
+a: 6
+h: Triangles \(ACH\) and \(CBH\) are similar.
+s: \(\frac{CH}{4}=\frac9{CH}\), so \(CH^2=36\) and \(CH=6\).
+q: \(D\) is on \(\overline{AB}\) and \(E\) is on \(\overline{AC}\), with \(\overline{DE}\parallel\overline{BC}\). \(DE=6\) and \(BC=10\). \(\triangle ADE\) has area 18. What is the area of trapezoid \(DBCE\)?
+fig: A 3,6; B 0,0; C 10,0; D 1.2,2.4; E 7.2,2.4; poly ABC; shade ADE; t- DE 6; t BC 10
+a: 32
+h: Find the area of \(\triangle ABC\) first.
+s: \(\triangle ABC=18\cdot\frac{100}{36}=50\), and \(50-18=32\).
+q: A 4-by-6 photo is enlarged so that its longer side is 15. What is the perimeter of the new photo?
+a: 50
+h: Perimeters grow by the scale factor.
+s: The scale factor is 2.5, and the old perimeter is 20: \(20\cdot2.5=50\).
+q: Which two triangles are always similar?
+c: *Two equilateral triangles || Two isosceles triangles || Two right triangles || Two obtuse triangles
+h: When are all the angles sure to match?
+s: Every equilateral triangle has three 60° angles, so any two equilateral triangles are similar.
+set: Challenge
+q: In \(\triangle ABC\), a square has two corners on \(\overline{BC}\) and one corner on each of the other sides. \(BC=12\), and the altitude to \(\overline{BC}\) is 6. How long is the side of the square?
+fig: .A 4,6; .B 0,0; .C 12,0; .D 2.6667,4; .E 6.6667,4; .F 2.6667,0; .G 6.6667,0; poly ABC; shade FGED; t BC 12
+a: 4
+h: The small triangle on top is similar to the whole one.
+s: \(\frac s{12}=\frac{6-s}6\), so \(s=12-2s\) and \(s=4\).
+q: Two poles are 10 and 15 feet tall. A wire goes from the top of each pole to the bottom of the other. How many feet above the ground do the wires cross?
+fig: .A 0,0; .B 0,10; .C 14,0; .D 14,15; .X 5.6,6; .H 5.6,0; seg AC; seg AB; seg CD; seg AD; seg BC; dash XH; t AB 10; t CD 15; t- XH ?
+a: 6
+h: Use two pairs of similar triangles.
+s: \(\frac h{10}+\frac h{15}=1\), so \(h=\frac{150}{25}=6\).
+q: In \(\triangle ABC\), \(D\) is on \(\overline{BC}\) and \(\angle BAD=\angle C\). \(BD=4\) and \(DC=5\). What is \(AB\)?
+fig: B 0,0; C 9,0; A 6@50; D 4,0; poly ABC; seg AD; t BD 4; t DC 5; t AB ?; ang BAD; ang ACB
+a: 6
+h: Triangles \(ABD\) and \(CBA\) are similar.
+s: \(\frac{AB}{BC}=\frac{BD}{AB}\), so \(AB^2=4\cdot9=36\) and \(AB=6\).
+q: Lines parallel to \(\overline{BC}\) cut side \(\overline{AB}\) of \(\triangle ABC\) into 3 equal parts. \(\triangle ABC\) has area 45. What is the area of the middle strip?
+fig: A 3,6; B 0,0; C 9,0; .D 2,4; .E 5,4; .F 1,2; .G 7,2; poly ABC; shade DEGF
+a: 15
+h: The small triangles have areas \(\frac19\) and \(\frac49\) of the whole.
+s: \(45\left(\frac49-\frac19\right)=15\).
+q: Trapezoid \(ABCD\) has \(\overline{AB}\parallel\overline{CD}\), \(AB=6\) and \(CD=9\). Its diagonals meet at \(X\). \(\triangle ABX\) has area 12. What is the area of the whole trapezoid?
+fig: D 0,0; C 9,0; B 7.5,5; A 1.5,5; X 4.5,3; poly ABCD; seg AC; seg BD; shade ABX; t AB 6; t- CD 9
+a: 75
+h: Find the areas of the other three triangles.
+s: \(\triangle CDX=12\cdot\frac94=27\). Each side triangle is \(12\cdot\frac32=18\). The total is \(12+27+18+18=75\).
 
 @ch 6
 title: Right Triangles
 pages: 133–169
 rev: 165
 sec: Pythagorean Theorem; Two Special Right Triangles; Pythagorean Triples; Congruence and Similarity Revisited; Heron's Formula; Construction: Perpendicular Lines
+bk: 6.1|1|10|139–140; 6.2|1|5|146; 6.3|1|6|151–152; 6.4|1|5|155–156; 6.5|1|2|160; 6.6|1|2|162; RE|26|37|165–166; CH|38|59|167–169
 hook: One equation about right triangles unlocks half of geometry: \(a^2+b^2=c^2\).
 idea: The Pythagorean Theorem :: In a right triangle with legs \(a\) and \(b\) and hypotenuse \(c\), \(a^2+b^2=c^2\).
 eg: The legs are 6 and 8. How long is the hypotenuse? >> \(36+64=100\), so it is 10.
@@ -453,6 +939,7 @@ step: Draw a height. It cuts the triangle into two 30-60-90 triangles, each with
 step: The short leg is 3, so the height is \(3\sqrt3\).
 step: The area is \(\frac12\cdot6\cdot3\sqrt3=9\sqrt3\).
 warn: The hypotenuse is always the side across from the right angle. If you know the hypotenuse and a leg, subtract the squares instead of adding.
+set: Quick check
 q: A right triangle has hypotenuse 15 and one leg 9. How long is the other leg?
 fig: .C 0,0; .A 12,0; .B 0,9; poly ABC; right ACB; t BC 9; t AB 15; t AC ?
 a: 12
@@ -475,12 +962,105 @@ q: A 25-foot ladder leans on a wall with its foot 7 feet from the wall. The foot
 a: 4
 h: Find the height before and after.
 s: Before: \(\sqrt{625-49}=24\). After: \(\sqrt{625-225}=20\). It drops 4 feet.
+set: Practice 1
+q: A right triangle has legs 9 and 12. How long is the hypotenuse?
+fig: .C 0,0; .A 12,0; .B 0,9; poly ABC; right ACB; t AC 12; t BC 9; t AB ?
+a: 15
+h: Use \(a^2+b^2=c^2\).
+s: \(81+144=225=15^2\), so it is 15.
+q: Which set of lengths makes a right triangle?
+c: *8, 15, 17 || 5, 6, 8 || 7, 10, 12 || 9, 11, 14
+h: Square the two short sides and add.
+s: \(64+225=289=17^2\), so 8, 15, 17 works.
+q: The hypotenuse of a 30-60-90 triangle is 18. How long is the shorter leg?
+fig: .A 0,0; .B 15.5885,0; .C 15.5885,9; poly ABC; right ABC; ang BAC 30°; t AC 18; t BC ?
+a: 9
+h: The short leg is half of the hypotenuse.
+s: \(18\div2=9\).
+q: Each leg of a 45-45-90 triangle is 7. How long is the hypotenuse?
+c: *\(7\sqrt2\) || \(7\sqrt3\) || \(14\) || \(\dfrac{7\sqrt2}2\)
+h: Multiply a leg by \(\sqrt2\).
+s: \(\sqrt{49+49}=7\sqrt2\).
+q: A triangle has sides 30, 40 and 50. What is its area?
+a: 600
+h: It is a multiple of a triangle you know.
+s: It is a 3-4-5 triangle times 10, so it is a right triangle: \(\frac12\cdot30\cdot40=600\).
+set: Practice 2
+q: A rectangle is 20 long and 15 wide. How long is its diagonal?
+a: 25
+h: The diagonal makes two right triangles.
+s: \(15\) and \(20\) are \(5\cdot3\) and \(5\cdot4\), so the diagonal is \(5\cdot5=25\).
+q: You walk 6 miles north, then 8 miles east. How many miles are you from where you started?
+fig: A 0,0; .B 0,6; C 8,6; seg AB; seg BC; dash AC; right ABC; t AB 6; t BC 8; t AC ?; dot AC
+a: 10
+h: Draw the two legs.
+s: \(\sqrt{36+64}=10\).
+q: An equilateral triangle has side 10. Its area is \(k\sqrt3\). What is \(k\)?
+a: 25
+h: Find the height with a 30-60-90 triangle.
+s: The height is \(5\sqrt3\), so the area is \(\frac12\cdot10\cdot5\sqrt3=25\sqrt3\). \(k=25\).
+q: A triangle has sides 13, 14 and 15. What is its area?
+fig: .B 0,0; .C 14,0; .A 5,12; poly ABC; t AB 13; t AC 15; t BC 14
+a: 84
+h: Use Heron's formula with \(s=21\).
+s: \(\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84\).
+q: In a right triangle, one leg is 7 and the hypotenuse is 25. What is the perimeter?
+a: 56
+h: Find the other leg.
+s: The other leg is \(\sqrt{625-49}=24\), so the perimeter is \(7+24+25=56\).
+set: Mixed
+q: A TV screen is 48 inches wide and 36 inches high. How many inches is its diagonal?
+a: 60
+h: Divide both by 12.
+s: They are \(12\cdot4\) and \(12\cdot3\), so the diagonal is \(12\cdot5=60\).
+q: An isosceles right triangle has area 32. How long is each leg?
+a: 8
+h: Both legs are the same length.
+s: \(\frac12x^2=32\), so \(x^2=64\) and \(x=8\).
+q: In the figure, both triangles have a right angle. \(AB=3\), \(BC=4\) and \(CD=12\). What is \(AD\)?
+fig: B 0,0; A 0,3; C 4,0; D 11.2,9.6; poly ABC; poly ACD; right ABC; right ACD; t AB 3; t- BC 4; t CD 12; t AD ?
+a: 13
+h: Find \(AC\) first.
+s: \(AC=5\), so \(AD=\sqrt{25+144}=13\).
+q: In right triangle \(ABC\), the altitude from the right angle \(C\) meets \(\overline{AB}\) at \(H\). \(AH=2\) and \(AB=18\). What is \(AC\)?
+fig: A 0,0; B 18,0; H 2,0; C 2,5.6569; poly ABC; dash CH; right ACB; t AC ?
+a: 6
+h: Triangles \(ACH\) and \(ABC\) are similar.
+s: \(\frac{AC}{AB}=\frac{AH}{AC}\), so \(AC^2=2\cdot18=36\) and \(AC=6\).
+q: A tree is 32 feet tall. It breaks, and the top falls so that it touches the ground 16 feet from the base, still attached at the break. How many feet above the ground is the break?
+fig: .A 0,0; .B 0,12; .C 16,0; seg AC; hiseg AB; hiseg BC; right BAC; t AC 16; t AB ?
+a: 12
+h: The standing part and the fallen part add to 32.
+s: \(x^2+16^2=(32-x)^2\) gives \(256=1024-64x\), so \(x=12\).
+set: Challenge
+q: How many right triangles with whole-number sides have a leg of length 15?
+a: 4
+h: \(c^2-b^2=(c-b)(c+b)=225\).
+s: The factor pairs are \(1\cdot225\), \(3\cdot75\), \(5\cdot45\) and \(9\cdot25\). That makes 4.
+q: A triangle has angles of 30°, 45° and 105°. The side across from the 30° angle is \(6\sqrt2\). How long is the side across from the 45° angle?
+fig: .A 0,0; .B 16.3923,0; .C 10.3923,6; .D 10.3923,0; poly ABC; dash CD; right CDB; ang BAC 30°; ang ABC 45°; t BC 6√2; t AC ?
+a: 12
+h: Draw the altitude from the 105° corner.
+s: The altitude is a leg of a 45-45-90 triangle with hypotenuse \(6\sqrt2\), so it is 6. It is also half of the side we want: 12.
+q: A 7-24-25 triangle has an altitude to its longest side. How long is that altitude?
+a: 6.72
+h: Write the area in two ways.
+s: \(\frac{7\cdot24}{25}=\frac{168}{25}=6.72\).
+q: In rectangle \(ABCD\), \(P\) is a point inside with \(PA=1\), \(PB=7\) and \(PC=8\). What is \(PD\)?
+a: 4
+h: Try to show that \(PA^2+PC^2=PB^2+PD^2\).
+s: \(1+64=49+PD^2\), so \(PD^2=16\) and \(PD=4\).
+q: A square and an equilateral triangle have the same perimeter, 36. The square's area is \(a\), and the triangle's area is \(b\sqrt3\). What is \(a-b\)?
+a: 45
+h: Find both side lengths.
+s: The sides are 9 and 12, so \(a=81\). \(b\sqrt3=\frac{\sqrt3}4\cdot144\) gives \(b=36\). \(81-36=45\).
 
 @ch 7
 title: Special Parts of a Triangle
 pages: 170–205
 rev: 202
 sec: Bisectors; Perpendicular Bisectors of a Triangle; Angle Bisectors of a Triangle; Medians; Altitudes; Challenging Problems; Construction: Bisectors
+bk: 7.1|1|3|173; 7.2|1|4|177; 7.3|1|7|182; 7.4|1|4|187; 7.5|1|5|192; 7.6|1|3|196; 7.7|1|6|198–199; RE|34|49|202–203; CH|50|64|204–205
 hook: Draw three medians in any triangle and they all meet at one point. So do the altitudes, and the bisectors. Every time.
 idea: Perpendicular bisectors :: They meet at the circumcenter, which is the same distance from all three corners. In a right triangle it is the midpoint of the hypotenuse.
 eg: A right triangle has legs 6 and 8. What is the radius of the circle through its corners? >> The hypotenuse, 10, is a diameter, so the radius is 5.
@@ -501,6 +1081,7 @@ step: Half the perimeter is \(s=\frac{13+14+15}{2}=21\).
 step: By Heron's formula, the area is \(\sqrt{21\cdot8\cdot7\cdot6}=84\).
 step: The area is \(rs\), so \(21r=84\) and \(r=4\).
 warn: Don't mix up the centers. Perpendicular bisectors give the circumcenter, angle bisectors the incenter, medians the centroid, and altitudes the orthocenter.
+set: Quick check
 q: Median \(\overline{AM}\) of a triangle has length 15, and \(G\) is the centroid. What is \(GM\)?
 a: 5
 h: \(G\) is \(\frac23\) of the way from \(A\) to \(M\).
@@ -523,12 +1104,109 @@ fig: B 0,0; C 6,0; A 4.8912@60; I 3.0955@30; poly ABC; seg BI; seg CI; ang BAC 7
 a: 125
 h: \(\overline{BI}\) and \(\overline{CI}\) cut angles \(B\) and \(C\) in half.
 s: \(\angle B+\angle C=110^\circ\), so half of each adds to 55°. Then \(\angle BIC=180-55=125\).
+set: Practice 1
+q: \(G\) is the centroid of a triangle, and \(\overline{AM}\) is a median with \(AG=10\). What is \(AM\)?
+fig: A 2,6; B 0,0; C 8,0; M 4,0; N 5,3; G 3.3333,2; poly ABC; seg AM; dash BN; dot G
+a: 15
+h: \(G\) is \(\frac23\) of the way from \(A\) to \(M\).
+s: \(10\div\frac23=15\).
+q: Which point is the same distance from all three corners of a triangle?
+c: *Circumcenter || Incenter || Centroid || Orthocenter
+h: It is the center of a circle through the corners.
+s: It is the center of the circle through all three corners: the circumcenter.
+q: Which point is where the three angle bisectors of a triangle meet?
+c: *Incenter || Circumcenter || Centroid || Orthocenter
+h: It is the center of a circle that touches all three sides.
+s: The angle bisectors meet at the incenter.
+q: A right triangle has sides 9, 12 and 15. What is the radius of the circle through its three corners?
+fig: .C 0,0; .A 12,0; .B 0,9; O 6,4.5; poly ABC; circ O 7.5; right ACB; dot O
+a: 7.5
+h: The hypotenuse is a diameter.
+s: \(15\div2=7.5\).
+q: A triangle has area 24 and perimeter 24. What is its inradius?
+a: 2
+h: Area is inradius times half of the perimeter.
+s: \(24=r\cdot12\), so \(r=2\).
+set: Practice 2
+q: \(P\) is on the perpendicular bisector of \(\overline{AB}\). \(PA=3x+1\) and \(PB=5x-9\). What is \(PA\)?
+a: 16
+h: \(P\) is the same distance from \(A\) and \(B\).
+s: \(3x+1=5x-9\) gives \(x=5\), so \(PA=16\).
+q: In \(\triangle ABC\), \(\overline{AD}\) bisects \(\angle A\), with \(D\) on \(\overline{BC}\). \(AB=9\), \(AC=6\) and \(BD=6\). What is \(DC\)?
+fig: B 0,0; C 10,0; A 7.25,5.3327; D 6,0; poly ABC; seg AD; t AB 9; t AC 6; t BD 6; t DC ?
+a: 4
+h: The bisector cuts \(\overline{BC}\) in the ratio \(AB:AC\).
+s: \(\frac{6}{DC}=\frac96\), so \(DC=4\).
+q: \(I\) is the incenter of \(\triangle ABC\). \(\angle ABI=25^\circ\) and \(\angle ACI=30^\circ\). How many degrees is \(\angle A\)?
+fig: B 0,0; C 7,0; A 4.1468,4.9419; I 3.8724,1.8057; poly ABC; seg BI; seg CI; ang ABI 25°; ang ICA 30°
+a: 70
+h: \(\overline{BI}\) and \(\overline{CI}\) are angle bisectors.
+s: \(\angle B=50^\circ\) and \(\angle C=60^\circ\), so \(\angle A=70^\circ\).
+q: The three medians of a triangle cut it into 6 small triangles. The big triangle has area 42. What is the area of each small one?
+fig: A 2,6; B 0,0; C 8,0; .M 4,0; .N 5,3; .P 1,3; .G 3.3333,2; poly ABC; shade BMG; seg AM; seg BN; seg CP
+a: 7
+h: All six have the same area.
+s: \(42\div6=7\).
+q: Where is the circumcenter of an obtuse triangle?
+c: *Outside the triangle || Inside the triangle || On the longest side || At the obtuse corner
+h: Try drawing a circle through the corners of a very flat triangle.
+s: The longest side cuts the circle so that the center is on the other side of it. The circumcenter is outside the triangle.
+set: Mixed
+q: Three houses are the corners of a triangle with sides 60, 80 and 100 meters. A well is dug the same distance from all three. How many meters is that distance?
+a: 50
+h: What kind of triangle is it?
+s: It is a right triangle, so the well is at the middle of the 100-meter side: 50.
+q: A right triangle has legs 8 and 15. What is the radius of the circle that touches all three sides?
+fig: .C 0,0; .A 15,0; .B 0,8; I 3,3; poly ABC; circ I 3; dot I; right ACB; t AC 15; t BC 8
+a: 3
+h: Use the area and the perimeter.
+s: The hypotenuse is 17. The area is 60 and half the perimeter is 20, so \(r=60\div20=3\).
+q: In a right triangle, the median to the hypotenuse is 13, and one leg is 10. How long is the other leg?
+fig: C 0,0; A 24,0; B 0,10; M 12,5; poly ABC; seg CM; right ACB; t BC 10; t- CM 13; t AC ?
+a: 24
+h: How long is the hypotenuse?
+s: The median is half of the hypotenuse, so the hypotenuse is 26. \(\sqrt{676-100}=24\).
+q: \(\triangle ABC\) has \(AB=AC=10\) and \(BC=12\). \(G\) is the centroid. What is \(AG\)?
+fig: B 0,0; C 12,0; A 6,8; .M 6,0; G 6,2.6667; poly ABC; seg AM; dot G; t AB 10; t AC 10; t BC 12
+a: 16/3
+h: Find the median from \(A\).
+s: The median from \(A\) is also the altitude: \(\sqrt{100-36}=8\). \(AG=\frac23\cdot8=\frac{16}3\).
+q: In \(\triangle ABC\), the altitudes from \(B\) and \(C\) meet at \(H\), and \(\angle A=65^\circ\). How many degrees is \(\angle BHC\)?
+fig: B 0,0; C 7,0; A 3.1634,5.4792; E 4.6971,3.2889; F 1.75,3.0311; H 3.1634,2.2151; poly ABC; seg BE; seg CF; right BEC; right CFB; ang BAC 65°; ang BHC ?
+a: 115
+h: Look at the four-sided shape with corners \(A\) and \(H\).
+s: Two of its angles are 90°, so \(\angle A\) and the angle at \(H\) add to 180°: \(180-65=115\).
+set: Challenge
+q: A triangle has sides 13, 14 and 15. What is its circumradius? (Give a decimal.)
+a: 8.125
+h: Use \(R=\frac{abc}{4K}\), where \(K\) is the area.
+s: The area is 84, so \(R=\frac{13\cdot14\cdot15}{336}=8.125\).
+q: In \(\triangle ABC\), \(AB=6\), \(BC=7\) and \(AC=8\). The angle bisector from \(A\) meets \(\overline{BC}\) at \(D\). \(I\) is the incenter. What is \(\frac{AI}{ID}\)?
+fig: B 0,0; C 7,0; A 1.5,5.8095; D 3,0; I 2.5,1.9365; poly ABC; seg AD; seg BI; dot I; t AB 6; t AC 8
+a: 2
+h: Find \(BD\), then use the bisector from \(B\) in triangle \(ABD\).
+s: \(BD=7\cdot\frac6{14}=3\). \(\overline{BI}\) bisects \(\angle B\) in triangle \(ABD\), so \(\frac{AI}{ID}=\frac{6}{3}=2\).
+q: The medians \(\overline{AM}\) and \(\overline{BN}\) of \(\triangle ABC\) are perpendicular. \(AM=9\) and \(BN=12\). What is the area of \(\triangle ABC\)?
+fig: .G 0,0; A 0,6; B -8,0; M 0,-3; N 4,0; C 8,-6; poly ABC; seg AM; seg BN; right AGB
+a: 72
+h: Let \(G\) be the centroid. Find the area of \(\triangle ABG\).
+s: \(AG=6\) and \(BG=8\), so \(\triangle ABG=24\). That is \(\frac13\) of the whole: 72.
+q: Two sides of a triangle are 6 and 8, and the medians to these two sides are perpendicular. What is the square of the length of the third side?
+a: 20
+h: Call the pieces of the medians near the centroid \(x\) and \(y\).
+s: The centroid cuts the medians into \(2x,x\) and \(2y,y\). Half of each side is a hypotenuse: \(x^2+4y^2=9\) and \(4x^2+y^2=16\). Adding gives \(x^2+y^2=5\). The third side squared is \((2x)^2+(2y)^2=20\).
+q: \(I\) is the incenter of a 5-12-13 right triangle with the right angle at \(C\). What is \(CI^2\)?
+fig: C 0,0; .A 12,0; .B 0,5; I 2,2; poly ABC; circ I 2; seg CI; right ACB; dot I; t AC 12; t BC 5; t AB 13
+a: 8
+h: Find the inradius first.
+s: The inradius is \(\frac{5+12-13}2=2\), so \(I\) is 2 from each leg, and \(CI^2=4+4=8\).
 
 @ch 8
 title: Quadrilaterals
 pages: 206–243
 rev: 239
 sec: Quadrilateral Basics; Trapezoids; Parallelograms; Rhombi; Rectangles; Squares; If and Only If; Quadrilateral Problems
+bk: 8.1|1|5|208; 8.2|1|7|214; 8.3|1|7|218–219; 8.4|1|4|221; 8.5|1|7|223–224; 8.6|1|6|226; 8.7|1|9|232; 8.8|1|5|236; RE|32|47|239–240; CH|48|70|241–243
 hook: Four sides, one big family. A square is a rectangle, a rhombus and a parallelogram all at once.
 idea: Angle sum :: A diagonal cuts a quadrilateral into two triangles, so its angles add to \(2\cdot180^\circ=360^\circ\).
 eg: Three angles of a quadrilateral are 80°, 95° and 110°. What is the fourth? >> \(360^\circ-285^\circ=75^\circ\).
@@ -546,6 +1224,7 @@ step: Drop heights from the ends of the short base. The extra \(18-8=10\) splits
 step: Each end piece is a right triangle with leg 5 and hypotenuse 13, so the height is 12.
 step: The area is \(\frac{8+18}{2}\cdot12=156\).
 warn: Every square is a rectangle, but not every rectangle is a square. Check which direction a statement goes.
+set: Quick check
 q: A trapezoid has area 54 and bases 7 and 11. What is its height?
 a: 6
 h: The average of the bases is 9.
@@ -568,12 +1247,109 @@ fig: A 0,0; B 12,0; C 12,9; D 0,9; X 6,4.5; poly ABCD; seg AC; seg BD; t AB 12; 
 a: 7.5
 h: Find the whole diagonal first.
 s: \(AC=\sqrt{81+144}=15\), and the diagonals cut each other in half: 7.5.
+set: Practice 1
+q: Three angles of a quadrilateral are 75°, 100° and 120°. How many degrees is the fourth?
+a: 65
+h: All four add to 360°.
+s: \(360-295=65\).
+q: A parallelogram has base 12 and height 7. What is its area?
+fig: .A 0,0; .B 12,0; .C 15,7; .D 3,7; .H 3,0; poly ABCD; dash DH; right DHB; t AB 12; t- DH 7
+a: 84
+h: Cut off a triangle and move it to make a rectangle.
+s: \(12\cdot7=84\).
+q: A rhombus has diagonals 8 and 15. What is its area?
+a: 60
+h: Take half of the product of the diagonals.
+s: \(\frac12\cdot8\cdot15=60\).
+q: A trapezoid has bases 9 and 15. How long is its median, the segment joining the midpoints of the legs?
+fig: .A 0,0; .B 15,0; .C 11,6; .D 2,6; .M 1,3; .N 13,3; poly ABCD; seg MN; t AB 15; t CD 9; t MN ?
+a: 12
+h: It is the average of the bases.
+s: \((9+15)\div2=12\).
+q: A square has side 6. Its diagonal has length \(k\sqrt2\). What is \(k\)?
+a: 6
+h: The diagonal makes two 45-45-90 triangles.
+s: The diagonal is \(6\sqrt2\), so \(k=6\).
+set: Practice 2
+q: In parallelogram \(ABCD\), \(\angle A=68^\circ\). How many degrees is \(\angle B\)?
+fig: A 0,0; B 8,0; D 4@68; C 9.4984,3.7087; poly ABCD; ang BAD 68°; ang CBA ?
+a: 112
+h: Neighboring angles add to 180°.
+s: \(180-68=112\).
+q: A trapezoid has bases 5 and 11 and area 72. What is its height?
+a: 9
+h: Area is the average of the bases times the height.
+s: The average of the bases is 8, and \(72\div8=9\).
+q: In parallelogram \(ABCD\), the diagonals meet at \(X\). \(AX=2x+3\) and \(XC=5x-9\). What is \(AC\)?
+a: 22
+h: The diagonals cut each other in half.
+s: \(2x+3=5x-9\) gives \(x=4\). \(AX=11\), so \(AC=22\).
+q: Which quadrilateral always has perpendicular diagonals?
+c: *Rhombus || Rectangle || Parallelogram || Isosceles trapezoid
+h: Which one has four equal sides?
+s: In a rhombus, the diagonals always cross at right angles.
+q: A rhombus has side 13 and one diagonal 10. How long is the other diagonal?
+fig: .A -12,0; .B 0,-5; .C 12,0; .D 0,5; .X 0,0; poly ABCD; seg AC; seg BD; right CXD; t- XD 5; t CD 13
+a: 24
+h: The diagonals make four right triangles.
+s: Half of the diagonal we know is 5. \(\sqrt{169-25}=12\), so the other is 24.
+set: Mixed
+q: A kite has \(AB=AD=10\) and \(CB=CD=17\). \(BD=16\). What is its area?
+fig: A -6,0; B 0,-8; C 15,0; D 0,8; poly ABCD; seg AC; seg BD; t AB 10; t BC 17; tick AD 1; tick AB 1
+a: 168
+h: Find the two pieces of \(\overline{AC}\).
+s: \(\overline{AC}\) is cut into \(\sqrt{100-64}=6\) and \(\sqrt{289-64}=15\). The area is \(\frac12\cdot16\cdot21=168\).
+q: A rectangle has diagonal 17 and one side 8. What is its area?
+a: 120
+h: Find the other side.
+s: The other side is 15, and \(8\cdot15=120\).
+q: In isosceles trapezoid \(ABCD\), the bases are 10 and 22 and the height is 8. How long is each leg?
+fig: .A 0,0; .B 22,0; .C 16,8; .D 6,8; .H 6,0; .K 16,0; poly ABCD; dash DH; dash CK; right DHB; t CD 10; t AB 22; t- DH 8; t AD ?
+a: 10
+h: Drop two altitudes.
+s: Each end piece is \((22-10)\div2=6\), so the leg is \(\sqrt{36+64}=10\).
+q: Which of these must be true for every square but not for every rectangle?
+c: *The diagonals are perpendicular || The diagonals are equal || The angles are all 90° || Opposite sides are parallel
+h: Picture a long, thin rectangle.
+s: In a long rectangle, the diagonals don't cross at 90°. So it is that the diagonals are perpendicular.
+q: The midpoints of the sides of a rectangle that is 6 by 8 are joined in order. What is the perimeter of the shape they make?
+fig: .A 0,0; .B 8,0; .C 8,6; .D 0,6; .E 4,0; .F 8,3; .G 4,6; .H 0,3; poly ABCD; shade EFGH; t AB 8; t BC 6
+a: 20
+h: Find one side with a right triangle.
+s: Each side is \(\sqrt{3^2+4^2}=5\), so the perimeter is \(4\cdot5=20\).
+set: Challenge
+q: In parallelogram \(ABCD\), \(AB=10\) and \(BC=6\). The bisector of \(\angle A\) meets \(\overline{CD}\) at \(E\). What is \(EC\)?
+fig: A 0,0; B 10,0; D 6@70; C 12.0521,5.6382; E 8.0521,5.6382; poly ABCD; seg AE; t AB 10; t BC 6; t EC ?; tick AD 1; tick DE 1
+a: 4
+h: Find an isosceles triangle.
+s: \(\angle DEA=\angle EAB=\angle DAE\), so \(DE=DA=6\) and \(EC=10-6=4\).
+q: A trapezoid has parallel sides 4 and 14, and its other sides are 6 and 8. What is its area? (Give a decimal.)
+fig: .A 0,0; .B 14,0; .D 3.6,4.8; .C 7.6,4.8; .E 10,0; poly ABCD; dash DE; t CD 4; t AB 14; t AD 6; t BC 8
+a: 43.2
+h: Slide one leg over to make a triangle.
+s: The triangle has sides 6, 8 and \(14-4=10\), so it is a right triangle with height \(4.8\). The area is \(9\cdot4.8=43.2\).
+q: In square \(ABCD\) with side 10, \(M\) is the midpoint of \(\overline{AB}\) and \(N\) is the midpoint of \(\overline{BC}\). What is the area of \(\triangle DMN\)?
+fig: A 0,0; B 10,0; C 10,10; D 0,10; M 5,0; N 10,5; poly ABCD; shade DMN; t AD 10
+a: 37.5
+h: Subtract three right triangles from the square.
+s: \(100-25-25-12.5=37.5\).
+q: The midpoints of the sides of a quadrilateral with area 50 are joined in order. What is the area of the shape they make?
+fig: A 0,0; B 9,0; C 7,6; D 1.5,5; .E 4.5,0; .F 8,3; .G 4.25,5.5; .H 0.75,2.5; poly ABCD; shade EFGH
+a: 25
+h: Compare each cut-off corner with the triangle made by a diagonal.
+s: The four corners add up to half of the area, so half is left: 25.
+q: A rectangular sheet of paper is 8 by 16. It is folded so that two opposite corners meet. How long is the fold? Its length is \(k\sqrt5\). What is \(k\)?
+fig: A 0,0; B 16,0; C 16,8; D 0,8; .M 8,4; .E 10,0; .F 6,8; poly ABCD; dash AC; hiseg EF; right CME; t AB 16; t BC 8
+a: 4
+h: The fold is the perpendicular bisector of the diagonal.
+s: The diagonal is \(8\sqrt5\). By similar triangles, half of the fold is \(4\sqrt5\cdot\frac8{16}=2\sqrt5\). The fold is \(4\sqrt5\), so \(k=4\).
 
 @ch 9
 title: Polygons
 pages: 244–265
 rev: 261
 sec: Introduction to Polygons; Angles in a Polygon; Polygon Area; Polygon Problems; Construction: Regular Polygons
+bk: 9.2|1|5|249; 9.3|1|7|253; 9.4|1|8|257; 9.5|1|3|259; RE|18|33|261–262; CH|34|48|262–264
 hook: Cut any polygon into triangles and it gives up all its secrets.
 idea: Interior angles :: A polygon with \(n\) sides cuts into \(n-2\) triangles, so its interior angles add to \(180(n-2)\) degrees.
 eg: How big is each angle of a regular hexagon? >> The sum is \(180\cdot4=720^\circ\), so each angle is \(720^\circ\div6=120^\circ\).
@@ -590,6 +1366,7 @@ step: Call the exterior angle \(x\). The interior angle is \(5x\).
 step: Together they make a straight angle: \(6x=180^\circ\), so \(x=30^\circ\).
 step: The exterior angles add to 360°: \(360\div30=12\) sides.
 warn: Count only one exterior angle at each corner when you use the 360° rule.
+set: Quick check
 q: How many degrees is each interior angle of a regular octagon?
 a: 135
 h: Each exterior angle is \(360\div8\).
@@ -610,12 +1387,103 @@ q: A square, a regular pentagon and a regular hexagon meet at one point without 
 a: 42
 h: Find one interior angle of each shape. A full turn is 360°.
 s: \(360-90-108-120=42\).
+set: Practice 1
+q: What is the sum, in degrees, of the interior angles of a pentagon?
+a: 540
+h: Cut it into triangles from one corner.
+s: It makes 3 triangles: \(3\cdot180=540\).
+q: How many degrees is each exterior angle of a regular 12-sided polygon?
+a: 30
+h: The exterior angles add to 360°.
+s: \(360\div12=30\).
+q: How many diagonals does a 7-sided polygon have?
+a: 14
+h: Each corner has 4 diagonals.
+s: \(\frac{7\cdot4}2=14\).
+q: Each exterior angle of a regular polygon is 24°. How many sides does it have?
+a: 15
+h: Divide 360° by the exterior angle.
+s: \(360\div24=15\).
+q: A regular hexagon has perimeter 30. How far is its center from each corner?
+fig: O 0,0; .A O+5@0; .B O+5@60; .C O+5@120; .D O+5@180; .E O+5@240; .F O+5@300; poly ABCDEF; dash AD; dash BE; dash CF; dot O; t OA ?; t- AB 5
+a: 5
+h: Cut it into 6 equilateral triangles.
+s: Each side is 5, and the triangles are equilateral, so the distance is 5.
+set: Practice 2
+q: How many degrees is each interior angle of a regular 9-sided polygon?
+a: 140
+h: Find the exterior angle first.
+s: \(360\div9=40\), and \(180-40=140\).
+q: Each interior angle of a regular polygon is 156°. How many sides does it have?
+a: 15
+h: Find the exterior angle first.
+s: The exterior angle is \(180-156=24\), and \(360\div24=15\).
+q: Four angles of a pentagon are 100°, 110°, 120° and 95°. How many degrees is the fifth?
+a: 115
+h: The five angles add to 540°.
+s: \(540-425=115\).
+q: A polygon has 27 diagonals. How many sides does it have?
+a: 9
+h: Solve \(\frac{n(n-3)}2=27\).
+s: \(n(n-3)=54=9\cdot6\), so \(n=9\).
+q: A regular hexagon has side 2. Its area is \(k\sqrt3\). What is \(k\)?
+a: 6
+h: Use 6 equilateral triangles.
+s: Each triangle has area \(\sqrt3\), so the hexagon has area \(6\sqrt3\) and \(k=6\).
+set: Mixed
+q: In regular pentagon \(ABCDE\), how many degrees is \(\angle ACB\)?
+fig: A 5@90; B 5@162; C 5@234; D 5@306; E 5@18; poly ABCDE; seg AC; ang ACB ?
+a: 36
+h: Triangle \(ABC\) is isosceles.
+s: \(\angle B=108^\circ\), so the other two angles are \((180-108)\div2=36\).
+q: Which regular polygon can cover a floor with no gaps, using only copies of itself?
+c: *Hexagon || Pentagon || Octagon || Decagon
+h: Does its interior angle go into 360° evenly?
+s: \(360\div120=3\), so the hexagon works. The angles 108°, 135° and 144° don't go into 360°.
+q: A regular polygon has interior angles that are 8 times its exterior angles. How many sides does it have?
+a: 18
+h: The two angles add to 180°.
+s: The exterior angle is \(180\div9=20\), and \(360\div20=18\).
+q: A stop sign is a regular octagon made by cutting the corners off a square. Each cut-off triangle has legs of length 2. The side of the octagon is \(k\sqrt2\). What is \(k\)?
+fig: .A 0,0; .B 6.8284,0; .C 6.8284,6.8284; .D 0,6.8284; .E 2,0; .F 4.8284,0; .G 6.8284,2; .H 6.8284,4.8284; .I 4.8284,6.8284; .J 2,6.8284; .K 0,4.8284; .L 0,2; dash ABCDA; poly EFGHIJKL; t AE 2; t AL 2
+a: 2
+h: The side is the hypotenuse of a cut-off triangle.
+s: The hypotenuse is \(2\sqrt2\), so \(k=2\).
+q: A regular hexagon \(ABCDEF\) has side 6. What is the length of the long diagonal \(\overline{AD}\)?
+fig: A 6@0; B 6@60; C 6@120; D 6@180; E 6@240; F 6@300; poly ABCDEF; seg AD; t AB 6
+a: 12
+h: It goes through the center.
+s: The center is 6 from every corner, so \(AD=6+6=12\).
+set: Challenge
+q: The angles of a hexagon are in the ratio \(3:4:4:5:5:3\). How many degrees is the largest one?
+a: 150
+h: The angles add to 720°.
+s: There are 24 parts, so each part is 30°. The largest is \(5\cdot30=150\).
+q: In regular hexagon \(ABCDEF\), what fraction of the area is triangle \(ACE\)?
+fig: .O 0,0; A 5@0; B 5@60; C 5@120; D 5@180; E 5@240; F 5@300; poly ABCDEF; shade ACE; dash OA; dash OC; dash OE
+a: 1/2
+h: Join \(A\), \(C\) and \(E\) to the center.
+s: The hexagon splits into 6 equal pieces, 3 inside the triangle and 3 outside it. The fraction is \(\frac12\).
+q: A regular 12-sided polygon has corners on a circle with radius 6. What is its area?
+fig: O 0,0; A 6@0; B 6@30; .C 6@60; .D 6@90; .E 6@120; .F 6@150; .G 6@180; .H 6@210; .I 6@240; .J 6@270; .K 6@300; .L 6@330; poly ABCDEFGHIJKL; shade OAB; dot O
+a: 108
+h: Cut it into 12 triangles, each with a 30° angle at the center.
+s: Each triangle has base 6 and height 3, so its area is 9. \(12\cdot9=108\).
+q: All the angles of a convex polygon are whole numbers of degrees, and each is less than 180°. What is the largest number of sides it can have?
+a: 360
+h: What is the smallest an exterior angle can be?
+s: Each exterior angle is at least 1°, and they add to 360°. So there are at most 360 sides.
+q: A hexagon has all its angles equal to 120°. Four sides in a row are 3, 5, 4 and 6. What is its perimeter?
+a: 27
+h: Extend three sides to make an equilateral triangle.
+s: In such a hexagon, sides 1 + 2 equal sides 4 + 5, and sides 2 + 3 equal sides 5 + 6. So side 5 is 2 and side 6 is 7. The sum is \(3+5+4+6+2+7=27\).
 
 @ch 10
 title: Geometric Inequalities
 pages: 266–283
 rev: 281
 sec: Sides and Angles of a Triangle; Pythagoras – Not Just For Right Triangles?; The Triangle Inequality
+bk: 10.1|1|3|270; 10.2|1|3|273–274; 10.3|1|5|279; RE|18|27|281–282; CH|28|37|282–283
 hook: Can sticks of length 2, 3 and 10 make a triangle? Try it. The short ones can't reach.
 idea: Bigger angle, longer side :: In any triangle, the longest side is across from the largest angle, and the shortest side is across from the smallest angle.
 eg: \(\angle A=50^\circ\), \(\angle B=60^\circ\), \(\angle C=70^\circ\). Which side is longest? >> The side across from \(C\), which is \(\overline{AB}\).
@@ -630,6 +1498,7 @@ step: The third side is greater than \(7-3=4\).
 step: It is less than \(7+3=10\).
 step: The whole numbers strictly between are 5, 6, 7, 8 and 9. That's 5 lengths.
 warn: The third side can't equal the sum or the difference. Then the triangle would be squashed flat into a segment.
+set: Quick check
 q: Two sides of a triangle are 6 and 11. The third side is a whole number. How many lengths are possible?
 a: 11
 h: More than 5, and less than 17.
@@ -650,12 +1519,98 @@ q: An obtuse triangle has sides 6, 8 and \(x\), where \(x\) is a whole number an
 a: 3
 h: You need \(x^2>6^2+8^2\), and the triangle must exist.
 s: \(x>10\) and \(x<14\), so \(x\) is 11, 12 or 13.
+set: Practice 1
+q: In \(\triangle PQR\), \(\angle P=48^\circ\), \(\angle Q=57^\circ\) and \(\angle R=75^\circ\). Which side is the shortest?
+c: *\(\overline{QR}\) || \(\overline{PQ}\) || \(\overline{PR}\) || They are all equal
+h: The shortest side is across from the smallest angle.
+s: \(\angle P\) is the smallest, and the side across from it is \(\overline{QR}\).
+q: Can a triangle have sides 5, 8 and 14?
+c: *No, 5 + 8 is less than 14 || Yes, it is acute || Yes, it is right || Yes, it is obtuse
+h: Check the two short sides.
+s: \(5+8=13<14\), so no, 5 + 8 is less than 14.
+q: A triangle has sides 8, 9 and 12. What kind is it?
+c: *Acute || Obtuse || Right || There is no such triangle
+h: Compare \(8^2+9^2\) with \(12^2\).
+s: \(64+81=145\) and \(145>144\), so it is acute.
+q: Two sides of a triangle are 7 and 10. The third side is a whole number. What is the smallest it can be?
+a: 4
+h: It must be more than the difference.
+s: It must be more than \(10-7=3\), so 4.
+q: Two sides of a triangle are 7 and 10. The third side is a whole number. What is the largest it can be?
+a: 16
+h: It must be less than the sum.
+s: It must be less than \(7+10=17\), so 16.
+set: Practice 2
+q: A triangle has sides \(x\), \(x+1\) and \(x+5\), where \(x\) is a whole number. What is the smallest \(x\) can be?
+a: 5
+h: The two short sides must add to more than the long one.
+s: \(x+x+1>x+5\) means \(x>4\), so \(x=5\).
+q: In \(\triangle PQR\), \(PQ=7\), \(QR=9\) and \(PR=5\). Which angle is the smallest?
+c: *\(\angle Q\) || \(\angle P\) || \(\angle R\) || They are all equal
+h: Look across from the shortest side.
+s: The shortest side is \(\overline{PR}\), and the angle across from it is \(\angle Q\).
+q: A triangle has sides 9, 40 and 41. What kind is it?
+c: *Right || Acute || Obtuse || There is no such triangle
+h: Square the sides.
+s: \(81+1600=1681=41^2\), so it is right.
+q: How many of these can be the third side of a triangle with sides 4 and 9: 3, 5, 6, 8, 13, 14?
+a: 2
+h: The third side is between 5 and 13.
+s: Only 6 and 8 are strictly between 5 and 13, so 2.
+q: The hypotenuse of a right triangle is 10. What is the smallest whole number that the perimeter is always less than?
+a: 25
+h: The legs add up to the most when they are equal.
+s: Then each leg is \(5\sqrt2\approx7.07\), and the perimeter is about 24.14. So the answer is 25.
+set: Mixed
+q: A triangle has whole-number sides and perimeter 15. What is the longest a side can be?
+a: 7
+h: A side must be less than half of the perimeter.
+s: It must be less than 7.5, so 7. The triangle 7, 7, 1 works.
+q: Ann lives 3 miles from school, and Bo lives 5 miles from school. What is the greatest distance, in miles, that their homes can be apart?
+a: 8
+h: Put the school between them.
+s: When the school is right between the homes, they are \(3+5=8\) miles apart.
+q: How many triangles with whole-number sides have 6 as the longest side and 6 as another side?
+a: 6
+h: The third side can't be longer than 6.
+s: The third side can be 1, 2, 3, 4, 5 or 6. That makes 6.
+q: In \(\triangle ABC\), \(AB=8\) and \(AC=11\). \(D\) is on \(\overline{BC}\). What must be true of \(AD\)?
+c: *It is less than 11 || It is less than 8 || It is more than 8 || It is exactly 9.5
+h: Try \(D\) close to \(C\), then in the middle.
+s: \(AD\) can be close to 11 near \(C\), and short near the middle. It is always less than 11, the longer side.
+q: A 13-foot and a 6-foot board are two sides of a triangle. The third board comes in whole feet. How many different lengths would work?
+a: 11
+h: It must be more than 7 and less than 19.
+s: 8 to 18 is 11 lengths.
+set: Challenge
+q: How many different triangles have whole-number sides and longest side 5?
+a: 9
+h: Go through the shortest side.
+s: The other two sides can be 1-5, 2-4, 2-5, 3-3, 3-4, 3-5, 4-4, 4-5 and 5-5. That makes 9.
+q: An acute triangle has sides 5, 12 and \(x\), where \(x\) is a whole number. How many values can \(x\) have?
+a: 2
+h: Neither 12 nor \(x\) may be too long.
+s: \(x^2<169\) and \(x^2+25>144\) give \(x=11\) or \(12\). That makes 2.
+q: Point \(P\) is inside \(\triangle ABC\), which has perimeter 20. What is the largest number that \(PA+PB+PC\) is always more than?
+fig: A 2,5; B 0,0; C 7,0; P 3,2; poly ABC; seg PA; seg PB; seg PC; dot P
+a: 10
+h: Use the triangle inequality in \(PAB\), \(PBC\) and \(PCA\).
+s: \(PA+PB>AB\), and so on. Adding, \(2(PA+PB+PC)>20\), so the sum is more than 10.
+q: Quadrilateral \(ABCD\) has \(AB=3\), \(BC=4\), \(CD=9\) and \(DA=x\), a whole number. What is the largest \(x\) can be?
+a: 15
+h: A straight path is shorter than any other path.
+s: \(DA<3+4+9=16\), so the largest is 15.
+q: How many obtuse triangles have whole-number sides and a perimeter of 15?
+a: 3
+h: List all 7 triangles first.
+s: The triangles are 1-7-7, 2-6-7, 3-5-7, 3-6-6, 4-4-7, 4-5-6 and 5-5-5. In 2-6-7, 3-5-7 and 4-4-7 the longest side is too long to be acute or right. That makes 3.
 
 @ch 11
 title: Circles
 pages: 284–303
 rev: 300
 sec: Arc Measure, Arc Length, and Circumference; Area; Funky Areas
+bk: 11.1|1|4|289; 11.2|1|7|292; 11.3|1|6|298; RE|14|20|300; CH|21|37|301–302
 hook: Every circle, from a coin to a Ferris wheel, hides the same number: \(\pi\).
 idea: Circumference :: The distance around a circle is \(2\pi r\), which is the same as \(\pi d\).
 eg: A circle has radius 5. What is its circumference? >> \(2\pi\cdot5=10\pi\).
@@ -673,6 +1628,7 @@ step: The sector has area \(\frac14\cdot36\pi=9\pi\).
 step: The triangle has legs 6 and 6, so its area is 18.
 step: Subtract the triangle from the sector: \(9\pi-18\).
 warn: Check whether you were given the radius or the diameter. And don't mix up arc measure (degrees) with arc length (a distance).
+set: Quick check
 q: A circle has circumference \(18\pi\). Its area is \(k\pi\). What is \(k\)?
 a: 81
 h: Find the radius first.
@@ -695,6 +1651,101 @@ fig: .O 0,0; .A O+5@45; .B O+5@135; .C O+5@225; .D O+5@315; hdisk O 5; plain ABC
 c: *\(25\pi-50\) || \(25\pi-25\) || \(100-25\pi\) || \(10\pi-50\)
 h: The square's diagonal is a diameter.
 s: The diagonal is 10, so the square's area is \(\frac12\cdot10\cdot10=50\). The circle's area is \(25\pi\).
+set: Practice 1
+q: A circle has radius 7. Its circumference is \(k\pi\). What is \(k\)?
+a: 14
+h: Use \(2\pi r\).
+s: \(2\pi\cdot7=14\pi\), so \(k=14\).
+q: A circle has diameter 20. Its area is \(k\pi\). What is \(k\)?
+a: 100
+h: Find the radius first.
+s: The radius is 10, so the area is \(100\pi\) and \(k=100\).
+q: A circle has radius 12. A 90° arc of it has length \(k\pi\). What is \(k\)?
+fig: O 0,0; .A O+12@0; .B O+12@90; circ O 12; seg OA; seg OB; right AOB; t OA 12; dot O
+a: 6
+h: It is a quarter of the circumference.
+s: \(\frac14\cdot24\pi=6\pi\), so \(k=6\).
+q: A circle has area \(36\pi\). Its circumference is \(k\pi\). What is \(k\)?
+a: 12
+h: Find the radius first.
+s: The radius is 6, so the circumference is \(12\pi\) and \(k=12\).
+q: A sector with a 120° angle is cut from a circle of radius 3. Its area is \(k\pi\). What is \(k\)?
+fig: .O 0,0; .A 3@0; .B 3@120; circ O 3; sector O 3 0 120; ang AOB 120°; t OA 3; dot O
+a: 3
+h: What fraction of the circle is it?
+s: It is \(\frac13\) of \(9\pi\), which is \(3\pi\). So \(k=3\).
+set: Practice 2
+q: An arc of length \(5\pi\) is on a circle of radius 10. How many degrees is the arc?
+a: 90
+h: Compare it with the circumference.
+s: The circumference is \(20\pi\), so the arc is \(\frac14\) of the circle: 90.
+q: The radius of a circle is made 4 times as long. The new area is how many times the old area?
+a: 16
+h: Areas use the square of the scale factor.
+s: \(4^2=16\).
+q: A half circle is drawn on the top side of an 8-by-5 rectangle, with the 8 side as its diameter. The total area is \(40+k\pi\). What is \(k\)?
+fig: .A 0,0; .B 8,0; .C 8,5; .D 0,5; .O 4,5; .T 4,9; sector O 4 0 180; poly ABCD; t AB 8; t BC 5
+a: 8
+h: Find the radius of the half circle.
+s: The radius is 4, so the half circle has area \(8\pi\) and \(k=8\).
+q: A wheel has radius 1 foot. It rolls \(50\pi\) feet. How many turns does it make?
+a: 25
+h: How far does it go in one turn?
+s: One turn is \(2\pi\) feet, and \(50\pi\div2\pi=25\).
+q: A ring has outer radius 10 and inner radius 6. Its area is \(k\pi\). What is \(k\)?
+fig: O 0,0; .A O+10@20; .B O+6@150; ring O 10 6; seg OA; seg OB; txt 7.4,4.4 10; t- OB 6; dot O
+a: 64
+h: Subtract the inner circle.
+s: \(100\pi-36\pi=64\pi\), so \(k=64\).
+set: Mixed
+q: A dog is tied to the corner of a square shed with a 9-foot rope. The shed is 12 feet on each side. The dog can reach an area of \(k\pi\) square feet. What is \(k\)? (Give a fraction.)
+fig: .O 0,0; .A 12,0; .B 12,12; .C 0,12; .R -9,0; .S 0,-9; sector O 9 90 360; poly OABC; dot O; t OA 12; t OR 9
+a: 243/4
+h: The shed blocks a quarter of the circle.
+s: \(\frac34\cdot81\pi=\frac{243}4\pi\), so \(k=\frac{243}4\).
+q: Two half circles are drawn on opposite sides of a square with side 6, outside the square. The perimeter of the shape is \(12+k\pi\). What is \(k\)?
+fig: .A 0,0; .B 6,0; .C 6,6; .D 0,6; .O 0,3; .P 6,3; .L -3,3; .R 9,3; sector O 3 90 270; sector P 3 -90 90; shade ABCD; dash AD; dash BC; t AB 6
+a: 6
+h: Two half circles make one circle.
+s: The curved parts make a whole circle with diameter 6: \(6\pi\). So \(k=6\).
+q: A pizza with a diameter of 12 inches costs $9. At the same price per square inch, how many dollars would a 16-inch pizza cost?
+a: 16
+h: Compare the areas, not the diameters.
+s: The area is \(\left(\frac{16}{12}\right)^2=\frac{16}9\) times as big, so the cost is \(9\cdot\frac{16}9=16\).
+q: A circle is drawn inside a square, touching all four sides. The circle has area \(25\pi\). What is the area of the square?
+fig: .A -5,-5; .B 5,-5; .C 5,5; .D -5,5; O 0,0; poly ABCD; circ O 5; dot O
+a: 100
+h: The side of the square is a diameter.
+s: The radius is 5, so the side is 10 and the area is 100.
+q: A 6-by-8 rectangle has its corners on a circle. The circle's area is \(k\pi\). What is \(k\)?
+fig: .A -4,-3; .B 4,-3; .C 4,3; .D -4,3; .O 0,0; circ O 5; poly ABCD; dash AC; t- AB 8; t- BC 6
+a: 25
+h: The rectangle's diagonal is a diameter.
+s: The diagonal is 10, so the radius is 5 and \(k=25\).
+set: Challenge
+q: Three circles of radius 4 each touch the other two. A tight string goes around all three. The string has length \(24+k\pi\). What is \(k\)?
+fig: A 0,0; B 8,0; C 8@60; circ A 4; circ B 4; circ C 4; dash ABCA
+a: 8
+h: Split the string into straight parts and curved parts.
+s: The three curved parts make one full circle of radius 4, which is \(8\pi\). So \(k=8\).
+q: A square has side 4. Two quarter circles of radius 4 are drawn inside it, with centers at opposite corners. The area where they overlap is \(k\pi-16\). What is \(k\)?
+fig: A 0,0; .B 4,0; C 4,4; .D 0,4; poly ABCD; sector A 4 0 90; sector C 4 180 270; t AB 4
+a: 8
+h: Add the two quarter circles and compare with the square.
+s: The two quarter circles have total area \(8\pi\), and they cover the square with the overlap counted twice. The overlap is \(8\pi-16\), so \(k=8\).
+q: Half circles are drawn outward on all three sides of a right triangle. The two on the legs have areas 18 and 32. What is the area of the one on the hypotenuse?
+a: 50
+h: Areas go with the squares of the sides.
+s: Because \(a^2+b^2=c^2\), the two small areas add to the large one: \(18+32=50\).
+q: An equilateral triangle has side 6. An arc is drawn around each corner with radius 3. The area inside the triangle but outside the three sectors is \(9\sqrt3-k\pi\). What is \(k\)? (Give a decimal.)
+fig: .A 0,0; .B 6,0; .C 6@60; poly ABC; sector A 3 0 60; sector B 3 120 180; sector C 3 240 300; t AB 6
+a: 4.5
+h: The three sectors fit together.
+s: The three 60° sectors make a half circle of radius 3: \(4.5\pi\). So \(k=4.5\).
+q: A circle of radius 1 rolls all the way around the outside of a 5-by-3 rectangle. Its center travels a distance of \(16+k\pi\). What is \(k\)?
+a: 2
+h: What does the center do at a corner?
+s: At each corner the center goes through a quarter circle of radius 1. The four make \(2\pi\), so \(k=2\).
 
 @ch 12
 title: Circles and Angles
@@ -702,6 +1753,7 @@ pages: 304–339
 rev: 333
 widget: insc
 sec: Inscribed Angles; Angles Inside and Outside Circles; Tangents; Problems; Construction: Tangents
+bk: 12.1|1|8|309–310; 12.2|1|5|315–316; 12.3|1|6|321–322; 12.4|1|9|326–327; 12.5|1|3|330; RE|28|45|333–336; CH|46|64|336–338
 hook: Slide a point around a circle and watch an angle that refuses to change.
 idea: Inscribed angles :: An angle with its corner on the circle is half the arc it cuts off.
 eg: An inscribed angle cuts off a 100° arc. How big is the angle? >> \(100^\circ\div2=50^\circ\).
@@ -720,6 +1772,7 @@ step: \(\angle A\) is inscribed, so arc \(BCD\) is \(2\cdot75^\circ=150^\circ\).
 step: The rest of the circle, arc \(BAD\), is \(360^\circ-150^\circ=210^\circ\).
 step: \(\angle C\) cuts off arc \(BAD\), so \(\angle C=105^\circ\). Notice that \(\angle A+\angle C=180^\circ\). This always happens.
 warn: A central angle equals its arc. An inscribed angle is half its arc. Check where the corner of the angle is.
+set: Quick check
 q: An inscribed angle measures 35°. How many degrees is the arc it cuts off?
 a: 70
 h: The angle is half the arc.
@@ -742,6 +1795,104 @@ q: \(ABCD\) has all four corners on a circle. \(\angle A=3x^\circ\) and \(\angle
 a: 30
 h: Opposite angles of an inscribed quadrilateral add to 180°.
 s: \(3x+2x+30=180\), so \(5x=150\) and \(x=30\).
+set: Practice 1
+q: An arc measures 84°. How many degrees is an inscribed angle that cuts it off?
+fig: .O 0,0; A O+5@228; B O+5@312; P O+5@100; circ O 5; seg PA; seg PB; ang APB ?; txt 0,-4.1 84°
+a: 42
+h: The inscribed angle is half of the arc.
+s: \(84\div2=42\).
+q: \(\overline{AB}\) is a diameter, and \(C\) is on the circle. \(\angle A=37^\circ\). How many degrees is \(\angle B\)?
+fig: .O 0,0; A O+5@180; B O+5@0; C O+5@74; circ O 5; poly ABC; right ACB; ang BAC 37°; ang CBA ?
+a: 53
+h: How big is \(\angle C\)?
+s: \(\angle C=90^\circ\), so \(\angle B=90^\circ-37^\circ=53^\circ\).
+q: A line is tangent to a circle at \(T\), and \(O\) is the center. How many degrees is the angle between the line and \(\overline{OT}\)?
+a: 90
+h: Draw the picture.
+s: A tangent is perpendicular to the radius at the point where it touches: 90.
+q: \(P\) is 17 from the center of a circle with radius 8. How long is a tangent from \(P\) to the circle?
+fig: O 0,0; P 17,0; T 3.7647,7.0588; circ O 8; seg OT; seg TP; seg OP; right OTP; t- OT 8; txt 11.5,-1.3 17; t PT ?
+a: 15
+h: Use the Pythagorean theorem.
+s: \(\sqrt{289-64}=\sqrt{225}=15\).
+q: Two inscribed angles cut off the same arc. One is 48°. How many degrees is the other?
+fig: .O 0,0; A O+5@222; B O+5@318; P O+5@65; Q O+5@125; circ O 5; seg PA; seg PB; seg QA; seg QB; ang APB 48°; ang AQB ?
+a: 48
+h: Both are half of the same arc.
+s: They are equal, so 48.
+set: Practice 2
+q: Two chords cross inside a circle. They cut off arcs of 70° and 50° across from each other. How many degrees is the angle between the chords that opens to those arcs?
+fig: .O 0,0; A O+5@-35; B O+5@35; C O+5@150; D O+5@200; X -0.859,0.2886; circ O 5; seg AC; seg BD; ang AXB ?; txt 6.1,0 70°; txt -6,0.4 50°
+a: 60
+h: Take half of the sum of the arcs.
+s: \((70+50)\div2=60\).
+q: Two secants from \(P\) cut off arcs of 100° and 30°. How many degrees is \(\angle P\)?
+fig: .O 0,0; .A O+5@15; .B O+5@-15; .C O+5@130; .D O+5@-130; P 8.934,0; circ O 5; seg PC; seg PD; ang CPD ?
+a: 35
+h: Take half of the difference of the arcs.
+s: \((100-30)\div2=35\).
+q: \(\overline{PA}\) and \(\overline{PB}\) are tangent to a circle at \(A\) and \(B\). \(PA=2x+5\) and \(PB=4x-7\). What is \(PA\)?
+a: 17
+h: The two tangents from a point are equal.
+s: \(2x+5=4x-7\) gives \(x=6\), so \(PA=17\).
+q: \(O\) is the center of a circle, and \(A\) and \(B\) are on it. \(\angle AOB=130^\circ\). \(C\) is on the long arc from \(A\) to \(B\). How many degrees is \(\angle ACB\)?
+fig: O 0,0; A O+5@205; B O+5@335; C O+5@80; circ O 5; seg OA; seg OB; seg CA; seg CB; ang AOB 130°; ang ACB ?; dot O
+a: 65
+h: The central angle equals its arc.
+s: The arc is 130°, and \(130\div2=65\).
+q: \(\overline{TA}\) is a chord, and a tangent touches the circle at \(T\). The arc from \(T\) to \(A\) is 110°. How many degrees is the angle between the chord and the tangent, on the side of that arc?
+fig: .O 0,0; T O+5@-90; A O+5@20; .S 7,-5; .R -5,-5; circ O 5; seg RS; seg TA; ang STA ?
+a: 55
+h: It works like an inscribed angle.
+s: It is half of the arc: \(110\div2=55\).
+set: Mixed
+q: \(ABCD\) has all four corners on a circle. \(\angle A\) is 3 times \(\angle C\). How many degrees is \(\angle A\)?
+a: 135
+h: Opposite angles add to 180°.
+s: \(4\cdot\angle C=180^\circ\), so \(\angle C=45^\circ\) and \(\angle A=135^\circ\).
+q: Three points on a circle cut it into arcs in the ratio \(2:3:4\). They are joined to make a triangle. How many degrees is its largest angle?
+fig: .O 0,0; A O+5@0; B O+5@80; C O+5@200; circ O 5; poly ABC; ang CBA ?
+a: 80
+h: Find the largest arc first.
+s: The arcs are 80°, 120° and 160°, and half of 160 is 80.
+q: A chord of a circle is 30 long and is 8 from the center. What is the radius?
+fig: O 0,0; .A -15,-8; .B 15,-8; .M 0,-8; circ O 17; seg AB; dash OM; seg OB; right OMB; t- OM 8; t MB 15; t OB ?
+a: 17
+h: The radius to the middle of the chord cuts it in half.
+s: \(\sqrt{15^2+8^2}=\sqrt{289}=17\).
+q: A circle touches the sides of \(\triangle ABC\) at \(D\) on \(\overline{BC}\), \(E\) on \(\overline{CA}\) and \(F\) on \(\overline{AB}\). \(AF=3\), \(BD=4\) and \(CE=5\). What is the perimeter of \(\triangle ABC\)?
+fig: B 0,0; C 9,0; A 3.6667,5.9628; .I 4,2.2361; D 4,0; E 5.6667,3.7268; F 2.0952,3.4073; poly ABC; circ I 2.2361; dot DEF; t AF 3; t BD 4; t CE 5
+a: 24
+h: Tangents from the same corner are equal.
+s: Each length appears twice: \(2(3+4+5)=24\).
+q: Two circles with radii 9 and 4 touch each other on the outside. How far apart are their centers?
+a: 13
+h: The centers and the touching point are on one line.
+s: \(9+4=13\).
+set: Challenge
+q: \(\overline{PA}\) and \(\overline{PB}\) are tangent to a circle at \(A\) and \(B\). \(C\) is on the long arc from \(A\) to \(B\), and \(\angle P=44^\circ\). How many degrees is \(\angle ACB\)?
+fig: .O 0,0; A O+5@68; B O+5@-68; P 13.3473,0; C O+5@170; circ O 5; seg PA; seg PB; seg CA; seg CB; ang APB 44°; ang ACB ?
+a: 68
+h: Find the central angle \(AOB\) first.
+s: \(\angle AOB=180^\circ-44^\circ=136^\circ\), and \(136\div2=68\).
+q: A circle is inside a quadrilateral and touches all four sides. Three sides in a row are 7, 10 and 12. How long is the fourth side?
+a: 9
+h: Tangents from each corner are equal.
+s: Opposite sides have the same sum: \(7+12=10+x\), so \(x=9\).
+q: Circles with radii 3 and 8 are on the same side of a line that touches both. The points where they touch the line are 12 apart. How far apart are the centers?
+fig: P 0,8; Q 12,3; .A 0,0; .B 12,0; .X -9,0; .Y 16,0; .H 0,3; circ P 8; circ Q 3; seg XY; dash PA; dash QB; dash QH; seg PQ; dot PQ; t AB 12; t PQ ?
+a: 13
+h: Draw a line through the smaller center, parallel to the first line.
+s: It makes a right triangle with legs 12 and \(8-3=5\), so the distance is 13.
+q: \(ABCDE\) is a regular pentagon with its corners on a circle. How many degrees is the angle where diagonals \(\overline{AC}\) and \(\overline{BD}\) cross, on the side facing \(\overline{BC}\)?
+fig: .O 0,0; A 5@90; B 5@162; C 5@234; D 5@306; E 5@18; X -1.8164,-0.5902; circ O 5; poly ABCDE; seg AC; seg BD; ang BXC ?
+a: 108
+h: Each side cuts off an arc of 72°.
+s: That angle opens to arc \(BC\), which is 72°, and to arc \(DEA\), which is 144°. \((72+144)\div2=108\).
+q: A right triangle has its corners on a circle of radius 10. One leg is 12. How long is the other leg?
+a: 16
+h: The hypotenuse is a diameter.
+s: The hypotenuse is 20, and \(\sqrt{400-144}=16\).
 
 @ch 13
 title: Power of a Point
@@ -749,6 +1900,7 @@ pages: 340–355
 rev: 353
 widget: power
 sec: What is Power of a Point?; Power of a Point Problems
+bk: 13.1|1|6|344–345; 13.2|1|4|350–351; RE|11|23|353–354; CH|24|36|354–355
 hook: Pick a point and draw any line through it that hits a circle twice. Multiply the two distances. You always get the same number.
 idea: Two chords :: If chords \(\overline{AB}\) and \(\overline{CD}\) cross at \(P\), then \(PA\cdot PB=PC\cdot PD\).
 eg: \(PA=3\), \(PB=8\) and \(PC=4\). What is \(PD\)? >> \(3\cdot8=4\cdot PD\), so \(PD=6\).
@@ -765,6 +1917,7 @@ step: The power of \(P\) is \(13^2-5^2=144\).
 step: \(PA\cdot PB=144\), so \(9\cdot PB=144\) and \(PB=16\).
 step: \(AB=PB-PA=16-9=7\).
 warn: For outside points, always measure from \(P\). Use \(PB\), the whole distance, not just the piece \(AB\) inside the circle.
+set: Quick check
 q: Chords \(\overline{AB}\) and \(\overline{CD}\) cross at \(P\). \(PA=6\), \(PB=10\) and \(PC=4\). What is \(PD\)?
 a: 15
 h: \(PA\cdot PB=PC\cdot PD\).
@@ -786,12 +1939,106 @@ fig: .O 0,0; .A -10,0; .B 10,0; .P -8,0; C -8,6; D -8,-6; circ O 10; seg AB; seg
 a: 12
 h: The diameter cuts the chord in half.
 s: If half the chord is \(x\), then \(x^2=2\cdot18=36\). So \(x=6\) and the chord is 12.
+set: Practice 1
+q: Two chords cross at \(P\). One is cut into pieces 4 and 9. The other has a piece of length 6. How long is its other piece?
+a: 6
+h: The products of the pieces are equal.
+s: \(4\cdot9=6\cdot x\), so \(x=6\).
+q: From \(P\), a tangent touches a circle at \(T\). A line from \(P\) hits the circle at \(A\), then \(B\), with \(PA=4\) and \(PB=25\). What is \(PT\)?
+a: 10
+h: Use \(PT^2=PA\cdot PB\).
+s: \(PT^2=4\cdot25=100\), so \(PT=10\).
+q: Two secants from \(P\) hit a circle at \(A,B\) and \(C,D\), with \(A\) and \(C\) closer to \(P\). \(PA=3\), \(PB=16\) and \(PC=4\). What is \(PD\)?
+a: 12
+h: Use \(PA\cdot PB=PC\cdot PD\).
+s: \(3\cdot16=48=4\cdot PD\), so \(PD=12\).
+q: Chord \(\overline{AB}\) passes through \(P\) with \(PA=2\) and \(PB=18\). Chord \(\overline{CD}\) has its midpoint at \(P\). What is \(CD\)?
+fig: P 0,0; A -2,0; B 18,0; C 6@80; D 6@260; .O 8,-1.4106; circ O 10.0995; seg AB; seg CD; dot P; tick CP 1; tick PD 1
+a: 12
+h: Both pieces of \(\overline{CD}\) are the same length.
+s: \(x^2=2\cdot18=36\), so \(x=6\) and \(CD=12\).
+q: \(P\) is 13 from the center of a circle with radius 12. How long is a tangent from \(P\)?
+a: 5
+h: The radius to the touching point makes a right angle.
+s: \(\sqrt{169-144}=5\).
+set: Practice 2
+q: From \(P\), a line hits a circle at \(A\), then \(B\). \(PA=5\) and \(AB=15\). A tangent from \(P\) touches at \(T\). What is \(PT\)?
+a: 10
+h: Find \(PB\) first.
+s: \(PB=20\), and \(PT^2=5\cdot20=100\), so \(PT=10\).
+q: \(P\) is 5 from the center of a circle with radius 13. A chord through \(P\) has one piece of length 9. How long is the other piece?
+fig: O 0,0; P 5,0; .E -13,0; .F 13,0; A 11.3,6.4273; B -6.2,-11.4263; circ O 13; dash EF; seg AB; dot OP; t AP 9; t- OP 5
+a: 16
+h: Use the diameter through \(P\).
+s: The diameter gives \(8\cdot18=144\), and \(144\div9=16\).
+q: Chords \(\overline{AB}\) and \(\overline{CD}\) cross at \(P\). \(PA=x\), \(PB=x+5\), \(PC=4\) and \(PD=9\). What is \(x\)?
+a: 4
+h: Set the products equal.
+s: \(x(x+5)=36\) gives \(x=4\), since \(4\cdot9=36\).
+q: A circle has radius 5. \(P\) is outside it, and a tangent from \(P\) is 12 long. How far is \(P\) from the closest point of the circle?
+fig: O 0,0; P 13,0; T 1.9231,4.6154; A 5,0; circ O 5; seg OT; seg TP; seg OP; right OTP; t- OT 5; t TP 12; t- AP ?; dot A
+a: 8
+h: Find the distance to the center.
+s: \(PO=\sqrt{25+144}=13\), so the closest point is \(13-5=8\) away.
+q: Two secants from \(P\) hit a circle at \(A,B\) and \(C,D\), with \(A\) and \(C\) closer to \(P\). \(PA=6\), \(AB=4\) and \(PC=5\). What is \(CD\)?
+a: 7
+h: Find \(PD\) first.
+s: \(6\cdot10=60=5\cdot PD\), so \(PD=12\) and \(CD=7\).
+set: Mixed
+q: A round window has a crossbar 40 inches long. From the middle of the crossbar to the top of the window is 10 inches, straight up. How many inches is the radius?
+fig: .O 0,0; .A -20,15; .B 20,15; .M 0,15; .T 0,25; circ O 25; seg AB; seg MT; right BMT; t- AB 40; t- MT 10; dot O
+a: 25
+h: Extend the 10-inch piece to a full diameter.
+s: \(20\cdot20=10\cdot x\), so \(x=40\). The diameter is 50 and the radius is 25.
+q: Two circles cross at \(X\) and \(Y\). \(P\) is on line \(XY\), outside both circles. The tangent from \(P\) to the first circle is 9. How long is the tangent from \(P\) to the second circle?
+a: 9
+h: Use \(PX\cdot PY\) for both circles.
+s: Both tangents squared equal \(PX\cdot PY\), so they are the same length: 9.
+q: From \(P\), a tangent to a circle is 8, and a line through the center of the circle first hits it at \(A\), with \(PA=4\). What is the radius?
+fig: O 0,0; P 10,0; A 6,0; B -6,0; .T 3.6,4.8; circ O 6; seg PT; seg PB; dot OAB; t PT 8; t- PA 4
+a: 6
+h: Find the far point \(B\) on the line.
+s: \(64=4\cdot PB\), so \(PB=16\). The diameter is 12 and the radius is 6.
+q: Chords \(\overline{AB}\) and \(\overline{CD}\) cross at \(P\). \(AB=17\), \(PC=6\), \(PD=11\), and \(PA<PB\). What is \(PA\)?
+a: 6
+h: The pieces of \(\overline{AB}\) add to 17 and multiply to what?
+s: They multiply to 66. \(6\cdot11=66\) and \(6+11=17\), so \(PA=6\).
+q: \(P\) is outside a circle. A line from \(P\) hits the circle at \(A\), then \(B\), and \(A\) is the midpoint of \(\overline{PB}\). A tangent from \(P\) has length \(5\sqrt2\). What is \(PA\)?
+a: 5
+h: Call \(PA\) \(x\).
+s: \(x\cdot2x=50\), so \(x^2=25\) and \(PA=5\).
+set: Challenge
+q: Point \(P\) is inside a circle with radius 10, and \(OP=6\). How many chords through \(P\) have a whole-number length?
+a: 8
+h: Find the shortest and longest chords through \(P\).
+s: The shortest is \(2\sqrt{64}=16\) and the longest is 20, one of each. The lengths 17, 18 and 19 happen twice each: \(1+1+6=8\).
+q: \(\overline{AB}\) is a diameter of a circle, and \(AB=20\). Chord \(\overline{CD}\) is perpendicular to \(\overline{AB}\) at \(P\), and \(CD=16\). What is the longer piece of \(\overline{AB}\)?
+fig: .O 0,0; A -10,0; B 10,0; P 6,0; C 6,8; D 6,-8; circ O 10; seg AB; seg CD; right CPA; t- AB 20
+a: 16
+h: Each half of \(\overline{CD}\) is 8.
+s: \(x(20-x)=64\) gives 16 and 4. The longer piece is 16.
+q: A chord of the larger of two circles with the same center is tangent to the smaller one, and it is 14 long. The area between the circles is \(k\pi\). What is \(k\)?
+fig: O 0,0; .M 0,-5; .A -7,-5; .B 7,-5; ring O 8.6023 5; seg AB; dash OM; dash OB; right OMB; t AB 14; dot O
+a: 49
+h: The tangent point is the middle of the chord.
+s: \(R^2-r^2=7^2=49\), so \(k=49\).
+q: Triangle \(ABC\) has its corners on a circle. \(D\) is on \(\overline{BC}\) with \(BD=4\) and \(DC=6\), and \(AD=3\). Line \(AD\) hits the circle again at \(E\). What is \(AE\)?
+fig: B 0,0; C 10,0; D 4,0; A 4.5209,2.9544; E 2.6108,-7.8785; .O 5,-2.7149; circ O 5.6293; poly ABC; seg AE; t- BD 4; t- DC 6
+a: 11
+h: Chords \(\overline{AE}\) and \(\overline{BC}\) cross at \(D\).
+s: \(3\cdot DE=4\cdot6\), so \(DE=8\) and \(AE=11\).
+q: From \(P\), two tangents touch a circle at \(A\) and \(B\), and \(AB=24\). The radius is 13. What is \(PA\)? (Give a decimal.)
+fig: O 0,0; M 5,0; A 5,12; B 5,-12; P 33.8,0; circ O 13; seg PA; seg PB; seg AB; seg OP; seg OA; right OAP
+a: 31.2
+h: Let \(M\) be the middle of \(\overline{AB}\). Find \(OM\).
+s: \(OM=\sqrt{169-144}=5\). Triangles \(PAM\) and \(AOM\) are similar, so \(\frac{PA}{13}=\frac{12}5\) and \(PA=31.2\).
 
 @ch 14
 title: Three-Dimensional Geometry
 pages: 356–379
 rev: 376
 sec: Planes; Prisms; Pyramids; Regular Polyhedra
+bk: 14.1|1|5|359; 14.2|1|8|365–366; 14.3|1|5|369; 14.4|1|3|374; RE|13|30|376–377; CH|31|47|378–379
 hook: Step off the page. Most 3-D problems are really flat problems, once you find the right slice.
 idea: Planes :: Three points that are not on one line determine exactly one plane. Two different planes that meet do so in a line.
 eg: Why does a three-legged stool never wobble? >> The tips of its legs are 3 points, and there is always a plane, the floor, through 3 points.
@@ -808,6 +2055,7 @@ step: Slice from the top, through the center, to the middle of a side. That righ
 step: Each triangular face has area \(\frac12\cdot6\cdot5=15\), and there are four: 60.
 step: Add the base, 36. The total is 96.
 warn: Use the height for volume and the slant height for the triangular faces. They are not the same length.
+set: Quick check
 q: A box measures 2 by 5 by 7. What is its total surface area?
 a: 118
 h: There are three pairs of matching faces.
@@ -828,12 +2076,102 @@ q: A prism has height 10, and its bases are right triangles with legs 3 and 4. W
 a: 132
 h: Two triangles and three rectangles.
 s: The triangles total \(2\cdot6=12\). The rectangles total \(10(3+4+5)=120\). Together: 132.
+set: Practice 1
+q: A box measures 4 by 5 by 6. What is its volume?
+fig: .Z9 0,0; .A 0,0; .B 6,0; .C 6,4; .D 0,4; .E 2,1.5; .F 8,1.5; .G 8,5.5; .H 2,5.5; poly ABCD; seg BF; seg CG; seg DH; seg FG; seg GH; dash AE; dash EF; dash EH; t AB 6; t- AD 4; t BF 5
+a: 120
+h: Multiply the three sides.
+s: \(4\cdot5\cdot6=120\).
+q: A cube has edge 4. What is its total surface area?
+a: 96
+h: It has 6 square faces.
+s: \(6\cdot16=96\).
+q: A pyramid has a square base with side 6, and its height is 10. What is its volume?
+a: 120
+h: Use one third of base area times height.
+s: \(\frac13\cdot36\cdot10=120\).
+q: How many edges does a cube have?
+a: 12
+h: Count the top, the bottom and the sides.
+s: \(4+4+4=12\).
+q: A prism has a base of area 15 and a height of 8. What is its volume?
+a: 120
+h: Multiply.
+s: \(15\cdot8=120\).
+set: Practice 2
+q: A box measures 3 by 4 by 12. How long is the diagonal from one corner to the opposite corner, through the inside?
+a: 13
+h: Use \(\sqrt{a^2+b^2+c^2}\).
+s: \(\sqrt{9+16+144}=\sqrt{169}=13\).
+q: A cube has volume 125. What is its total surface area?
+a: 150
+h: Find the edge first.
+s: The edge is 5, so \(6\cdot25=150\).
+q: All the edges of a cube are doubled. The new volume is how many times the old volume?
+a: 8
+h: Three directions all double.
+s: \(2^3=8\).
+q: How many faces does an octahedron have?
+a: 8
+h: The start of its name tells you.
+s: "Octa" means eight, so it has 8 faces.
+q: A prism has a regular hexagon as its base. How many faces does it have in all?
+a: 8
+h: Count the sides, the top and the bottom.
+s: 6 side faces and 2 bases make 8.
+set: Mixed
+q: A fish tank is 50 cm long, 30 cm wide and 40 cm high. The water is 32 cm deep. How many cubic cm of water are in it?
+a: 48000
+h: Use the depth of the water, not the height of the tank.
+s: \(50\cdot30\cdot32=48000\).
+q: A box has faces with areas 6, 10 and 15. What is its volume?
+a: 30
+h: Multiply the three areas.
+s: \(ab\cdot bc\cdot ca=(abc)^2=900\), so the volume is 30.
+q: A 3-by-3-by-3 cube is made of 27 small cubes. The outside is painted red. How many small cubes have exactly two red faces?
+a: 12
+h: Where are these cubes?
+s: They are in the middle of each edge, and there are 12 edges: 12.
+q: A pyramid has a square base with side 16 and height 6. Its top is above the center of the base. What is the area of one of its triangle faces?
+fig: .Z9 0,0; .A 0,0; .B 6,0; .C 8,2.2; .D 2,2.2; .T 4,5; .O 4,1.1; .M 7,1.1; poly ABT; seg BC; seg CT; dash AD; dash DC; dash DT; dash TO; dash OM; hiseg TM; right TOM; t- TO 6; t AB 16
+a: 80
+h: Find the slant height first.
+s: The slant height is \(\sqrt{6^2+8^2}=10\), so the area is \(\frac12\cdot16\cdot10=80\).
+q: A box with no lid is made from a 12-by-10 sheet by cutting a 2-by-2 square from each corner and folding up the sides. What is its volume?
+fig: .A 2,0; .B 10,0; .C 10,2; .D 12,2; .E 12,8; .F 10,8; .G 10,10; .H 2,10; .I 2,8; .J 0,8; .K 0,2; .L 2,2; poly ABCDEFGHIJKL; dash LC; dash CF; dash FI; dash IL; t DE 6; t AB 8; t AL 2
+a: 96
+h: Find the size of the bottom.
+s: The bottom is 8 by 6, and the height is 2: \(8\cdot6\cdot2=96\).
+set: Challenge
+q: An ant walks on the outside of a 4-by-4-by-4 cube, from one corner to the opposite corner. The shortest path has length \(k\sqrt5\). What is \(k\)?
+fig: .A 0,0; .B 8,0; .C 8,4; .D 0,4; .M 4,0; .N 4,4; poly ABCD; dash MN; hiseg AC; dot AC; t AM 4; t MB 4; t- AD 4
+a: 4
+h: Unfold two faces so that they are flat.
+s: They make a 4-by-8 rectangle with diagonal \(\sqrt{16+64}=4\sqrt5\). So \(k=4\).
+q: A corner is cut off a cube with edge 6. The cut goes through the three corners next to it. What is the volume of the piece that is cut off?
+fig: .Z9 0,0; .A 0,0; .B 6,0; .C 6,6; .D 0,6; .E 2.5,2; .F 8.5,2; .G 8.5,8; .H 2.5,8; poly ABCD; seg BF; seg CG; seg DH; seg FG; seg GH; dash AE; dash EF; dash EH; hiseg DB; hiseg BG; hiseg GD
+a: 36
+h: The piece is a pyramid. Use a right triangle as its base.
+s: The base has area 18 and the height is 6: \(\frac13\cdot18\cdot6=36\).
+q: A regular tetrahedron has 4 faces that are equilateral triangles with side 6. Its total surface area is \(k\sqrt3\). What is \(k\)?
+a: 36
+h: Find the area of one face.
+s: One face is \(\frac{\sqrt3}4\cdot36=9\sqrt3\), and four of them make \(36\sqrt3\). So \(k=36\).
+q: A box has a total surface area of 94 and edges that add up to 48. How long is its inside diagonal? Its length is \(\sqrt k\). What is \(k\)?
+a: 50
+h: Call the sides \(a\), \(b\), \(c\). Square \(a+b+c\).
+s: \(a+b+c=12\) and \(2(ab+bc+ca)=94\). So \(a^2+b^2+c^2=144-94=50\).
+q: The centers of the six faces of a cube with edge 6 are the corners of an octahedron. What is the volume of the octahedron?
+a: 36
+h: Split it into two pyramids.
+s: The shared square base has diagonals of 6, so its area is 18. Each pyramid has height 3 and volume 18. The total is 36.
 
 @ch 15
 title: Curved Surfaces
 pages: 380–407
 rev: 404
 sec: Cylinders; Cones; Spheres; Problems
+bk: 15.1|1|6|384; 15.2|1|8|389–390; 15.3|1|7|393–394; 15.4|1|9|400–401; RE|20|32|404; CH|33|51|405–407
 hook: Unroll a soup can's label and you get a rectangle. Curved surfaces are friendlier than they look.
 idea: Cylinders :: Volume: \(\pi r^2h\). The curved side unrolls into a rectangle with area \(2\pi rh\). Add \(2\pi r^2\) for the two ends.
 eg: A cylinder has radius 3 and height 5. Find its volume and curved area. >> The volume is \(45\pi\) and the curved area is \(30\pi\).
@@ -852,6 +2190,7 @@ step: The cylinder has radius 3 and height 6, so its volume is \(9\pi\cdot6=54\p
 step: The ball's volume is \(\frac43\pi\cdot27=36\pi\).
 step: The fraction is \(\frac{36\pi}{54\pi}=\frac23\). This works for every radius.
 warn: Check whether a question wants the total surface area, including the flat ends, or only the curved part.
+set: Quick check
 q: A cylinder has radius 4 and height 10. Its volume is \(k\pi\). What is \(k\)?
 a: 160
 h: \(\pi r^2h\)
@@ -872,12 +2211,101 @@ q: You double the radius of a cylinder and cut its height in half. The new volum
 a: 2
 h: The radius is squared in the formula.
 s: \(\pi(2r)^2\cdot\frac h2=2\pi r^2h\), so it is 2 times as big.
+set: Practice 1
+q: A cylinder has radius 3 and height 7. Its volume is \(k\pi\). What is \(k\)?
+fig: .A -3,0; .B 3,0; .C 3,7; .D -3,7; .O 0,7; ell 0,0 3 1.1; ell 0,7 3 1.1; seg AD; seg BC; seg OC; t- OC 3; t BC 7
+a: 63
+h: Base area times height.
+s: \(9\pi\cdot7=63\pi\), so \(k=63\).
+q: A cone has radius 6 and height 5. Its volume is \(k\pi\). What is \(k\)?
+a: 60
+h: It is one third of a cylinder.
+s: \(\frac13\cdot36\pi\cdot5=60\pi\), so \(k=60\).
+q: A sphere has radius 3. Its volume is \(k\pi\). What is \(k\)?
+a: 36
+h: Use \(\frac43\pi r^3\).
+s: \(\frac43\cdot27\pi=36\pi\), so \(k=36\).
+q: A sphere has radius 6. Its surface area is \(k\pi\). What is \(k\)?
+a: 144
+h: Use \(4\pi r^2\).
+s: \(4\cdot36\pi=144\pi\), so \(k=144\).
+q: A cone has radius 8 and height 15. What is its slant height?
+fig: .A -8,0; .B 8,0; .T 0,15; .O 0,0; ell 0,0 8 2.6; seg AT; seg BT; dash TO; dash OB; right TOB; t- TO 15; t OB 8; t BT ?
+a: 17
+h: The radius, height and slant height make a right triangle.
+s: \(\sqrt{64+225}=17\).
+set: Practice 2
+q: A cylinder has radius 5 and height 6. The area of its curved side is \(k\pi\). What is \(k\)?
+a: 60
+h: Unroll the side into a rectangle.
+s: The rectangle is \(10\pi\) by 6, so the area is \(60\pi\) and \(k=60\).
+q: A cylinder has radius 4 and height 6. Its total surface area is \(k\pi\). What is \(k\)?
+a: 80
+h: Add the two circles and the side.
+s: \(2\cdot16\pi+8\pi\cdot6=80\pi\), so \(k=80\).
+q: A cone has radius 9 and slant height 15. The area of its curved side is \(k\pi\). What is \(k\)?
+a: 135
+h: Use \(\pi r\) times the slant height.
+s: \(\pi\cdot9\cdot15=135\pi\), so \(k=135\).
+q: A sphere has volume \(288\pi\). What is its radius?
+a: 6
+h: Solve \(\frac43r^3=288\).
+s: \(r^3=216\), so \(r=6\).
+q: The radius of a sphere is made 3 times as long. The new volume is how many times the old volume?
+a: 27
+h: Volumes use the cube of the scale factor.
+s: \(3^3=27\).
+set: Mixed
+q: A metal ball with radius 3 is melted and made into a cylinder with radius 2. How tall is the cylinder?
+a: 9
+h: The volume stays the same.
+s: The ball has volume \(36\pi\), and \(4\pi h=36\pi\) gives \(h=9\).
+q: A cylinder of radius 5 has some water in it. A ball of radius 3 sinks to the bottom and is completely under water. How far does the water rise? (Give a decimal.)
+a: 1.44
+h: The water rises by the volume of the ball.
+s: \(25\pi h=36\pi\), so \(h=1.44\).
+q: An ice cream cone has radius 3 cm and height 10 cm. A half ball of ice cream with radius 3 cm sits on top. The total volume of the cone and the half ball is \(k\pi\). What is \(k\)?
+fig: .O 0,0; .A -3,0; .B 3,0; .T 0,-10; .Z 0,3; ell 0,0 3 0.6; sector O 3 0 180; seg AT; seg BT; dash OT; txt 1.5,1.3 3; txt -1,-2.6 10
+a: 48
+h: Find each volume and add.
+s: The cone is \(30\pi\) and the half ball is \(18\pi\), so \(k=48\).
+q: A pipe is 10 long, with outer radius 4 and inner radius 3. The volume of the pipe material is \(k\pi\). What is \(k\)?
+a: 70
+h: Subtract the hole.
+s: \(16\pi\cdot10-9\pi\cdot10=70\pi\), so \(k=70\).
+q: A rectangle that is 4 by 9 is spun around its side of length 9. The solid it makes has volume \(k\pi\). What is \(k\)?
+a: 144
+h: What shape does it make?
+s: It is a cylinder with radius 4 and height 9: \(16\pi\cdot9=144\pi\). So \(k=144\).
+set: Challenge
+q: A cone with height 12 is cut by a plane parallel to its base, 6 below the top. The small cone on top has volume 10. What is the volume of the part below?
+fig: .A -5,0; .B 5,0; .T 0,12; .C -2.5,6; .D 2.5,6; .O 0,0; ell 0,0 5 1; ell 0,6 2.5 0.5; seg AT; seg BT; dash TO
+a: 70
+h: The two cones are similar.
+s: The scale factor is 2, so the whole cone has volume \(10\cdot8=80\), and \(80-10=70\).
+q: A half circle of paper with radius 10 is rolled up so that its straight edges meet, making a cone. What is the radius of the cone's base?
+a: 5
+h: The arc becomes the circle at the bottom.
+s: The arc has length \(10\pi=2\pi r\), so \(r=5\).
+q: A cube has its 8 corners on a sphere with radius \(3\sqrt3\). What is the volume of the cube?
+a: 216
+h: The cube's inside diagonal is a diameter.
+s: The diagonal is \(6\sqrt3\), so the edge is 6 and the volume is \(6^3=216\).
+q: A right triangle with legs 6 and 8 is spun around its hypotenuse. The solid is two cones joined at their bases. Its volume is \(k\pi\). What is \(k\)? (Give a decimal.)
+a: 76.8
+h: The shared radius is the altitude to the hypotenuse.
+s: The radius is 4.8, and the two heights add to 10. The volume is \(\frac13\pi\cdot4.8^2\cdot10=76.8\pi\), so \(k=76.8\).
+q: A sphere fits exactly inside a cube, touching all 6 faces. The cube has edge 6. The sphere's volume is what fraction of the cube's volume?
+c: *\(\dfrac{\pi}6\) || \(\dfrac{\pi}4\) || \(\dfrac{\pi}3\) || \(\dfrac23\)
+h: The radius is 3.
+s: \(\frac{36\pi}{216}=\frac{\pi}6\).
 
 @ch 16
 title: The More Things Change...
 pages: 408–434
 rev: 431
 sec: Translations; Rotations; Reflections; Dilation; Changing the Question; Construction: Transformations
+bk: 16.1|1|1|410; 16.2|1|4|413; 16.3|1|5|417–418; 16.4|1|4|421–422; 16.5|1|5|426–427; 16.6|1|2|429; RE|22|39|431–432; CH|40|55|433–434
 hook: Slide it, spin it, flip it, stretch it. Sometimes moving a figure turns a hard problem into an easy one.
 idea: Translations :: A translation slides every point the same distance in the same direction. Lengths and angles stay the same.
 eg: Slide \((2,3)\) right 4 and down 1. Where does it land? >> \((2+4,\,3-1)=(6,2)\).
@@ -895,6 +2323,7 @@ step: Reflect \(A\) over the \(x\)-axis to get \(D(0,-2)\). For any point \(P\) 
 step: So the trip \(AP+PB\) equals \(DP+PB\). That is shortest when \(D\), \(P\) and \(B\) are on one line.
 step: \(DB=\sqrt{6^2+8^2}=10\).
 warn: Translations, rotations and reflections keep size and shape. Dilations keep the shape but change the size.
+set: Quick check
 q: Slide the point \((5,-1)\) left 3 and up 4. Where does it land?
 c: *\((2,3)\) || \((8,3)\) || \((2,-5)\) || \((9,-4)\)
 h: Left makes \(x\) smaller. Up makes \(y\) bigger.
@@ -915,12 +2344,104 @@ q: The point \((7,2)\) is reflected over the vertical line \(x=3\). What is the 
 a: -1
 h: How far is the point from the line?
 s: It is 4 to the right of the line, so its image is 4 to the left: \(3-4=-1\).
+set: Practice 1
+q: Slide \((2,-3)\) right 5 and up 7. What is the \(y\)-coordinate of its image?
+a: 4
+h: Up changes only \(y\).
+s: \(-3+7=4\).
+q: Reflect \((4,-6)\) over the \(x\)-axis. Where does it land?
+c: *\((4,6)\) || \((-4,-6)\) || \((-4,6)\) || \((-6,4)\)
+h: The \(x\)-coordinate stays the same.
+s: Only the sign of \(y\) changes: \((4,6)\).
+q: Rotate \((4,-1)\) by 90° counterclockwise about the origin. Where does it land?
+fig: O 0,0; A 4,-1; .X 4.8,0; .Y -1.5,0; .U 0,4.6; .V 0,-1.4; dash YX; dash VU; seg OA; dot OA
+c: *\((1,4)\) || \((-1,-4)\) || \((-4,1)\) || \((-1,4)\)
+h: \((x,y)\) goes to \((-y,x)\).
+s: \((4,-1)\) goes to \((1,4)\).
+q: A segment of length 6 is dilated by a scale factor of 2.5. How long is its image?
+a: 15
+h: Multiply.
+s: \(6\cdot2.5=15\).
+q: How many lines of symmetry does a square have?
+a: 4
+h: Look at the diagonals too.
+s: 2 through the middles of the sides and 2 along the diagonals make 4.
+set: Practice 2
+q: A translation takes \((1,4)\) to \((6,2)\). It takes \((3,5)\) to \((a,b)\). What is \(a+b\)?
+a: 11
+h: Find how far it moves right and down.
+s: It moves right 5 and down 2, so \((3,5)\) goes to \((8,3)\), and \(8+3=11\).
+q: \((5,2)\) is reflected over the line \(y=x\). Where does it land?
+c: *\((2,5)\) || \((-5,2)\) || \((-2,-5)\) || \((5,-2)\)
+h: The coordinates trade places.
+s: \((5,2)\) goes to \((2,5)\).
+q: What is the smallest rotation, in degrees, that turns a regular pentagon onto itself?
+fig: O 0,0; .A 5@90; .B 5@162; .C 5@234; .D 5@306; .E 5@18; poly ABCDE; dash OA; dash OB; dot O; ang AOB ?
+a: 72
+h: There are 5 equal turns in a full circle.
+s: \(360\div5=72\).
+q: A dilation centered at the origin takes \((4,6)\) to \((10,15)\). What is the scale factor?
+a: 2.5
+h: Divide matching coordinates.
+s: \(10\div4=2.5\).
+q: A figure with area 48 is dilated by a scale factor of \(\frac12\). What is the area of its image?
+a: 12
+h: Square the scale factor.
+s: \(48\cdot\frac14=12\).
+set: Mixed
+q: A point is reflected over the \(x\)-axis, then over the \(y\)-axis. Which single move does the same thing?
+c: *A 180° rotation about the origin || A 90° rotation about the origin || A reflection over \(y=x\) || A translation
+h: Follow \((x,y)\) through both steps.
+s: \((x,y)\) becomes \((x,-y)\), then \((-x,-y)\). That is a 180° rotation about the origin.
+q: \(P(1,2)\) is reflected over a point \(M(4,3)\), so that \(M\) is the midpoint of \(\overline{PP'}\). What is the \(x\)-coordinate of \(P'\)?
+a: 7
+h: Go from \(P\) to \(M\), then the same again.
+s: \(x\) goes from 1 to 4, then to 7.
+q: A light is 2 meters from a 1-meter-tall puppet, and the wall is 6 meters from the light. How many meters tall is the puppet's shadow on the wall?
+fig: .O 0,0; .A 2,0; .B 2,1; .C 6,0; .D 6,3; seg OC; seg OD; hiseg AB; hiseg CD; dot O; t- AB 1; t CD ?
+a: 3
+h: It is a dilation centered at the light.
+s: The scale factor is \(6\div2=3\), so the shadow is 3 meters tall.
+q: \((3,0)\) is rotated by 60° counterclockwise about the origin again and again until it is back where it started. How many rotations does that take?
+a: 6
+h: A full turn is 360°.
+s: \(360\div60=6\).
+q: \(A(0,4)\) and \(B(9,8)\) are on the same side of the \(x\)-axis. You walk from \(A\) to the \(x\)-axis, then to \(B\). What is the length of the shortest trip?
+fig: A 0,4; B 9,8; D 0,-4; .P 3,0; .X -1,0; .Y 10,0; seg XY; hiseg AP; hiseg PB; dash DP; dot ABD
+a: 15
+h: Reflect \(A\) over the \(x\)-axis.
+s: \(A\) goes to \((0,-4)\), and the distance to \((9,8)\) is \(\sqrt{81+144}=15\).
+set: Challenge
+q: A point is reflected over the line \(x=2\), then over the line \(x=7\). How far does it end up from where it started?
+a: 10
+h: Try a point such as \((0,0)\).
+s: \((0,0)\) goes to \((4,0)\), then to \((10,0)\). It always moves twice the distance between the lines: 10.
+q: \((7,1)\) is rotated by 90° counterclockwise about \((2,1)\). The image is \((a,b)\). What is \(a+b\)?
+a: 8
+h: Think of the point as 5 to the right of the center.
+s: 5 to the right becomes 5 up: \((2,6)\), and \(2+6=8\).
+q: A ball on a pool table starts at \((0,3)\) and must bounce once off the wall \(y=0\) to reach \((10,2)\). At what \(x\)-coordinate should it hit the wall?
+fig: A 0,3; B 10,2; C 10,-2; P 6,0; .X -1,0; .Y 11,0; seg XY; hiseg AP; hiseg PB; dash PC; dot ABCP
+a: 6
+h: Reflect one of the points over the wall.
+s: The line from \((0,3)\) to \((10,-2)\) drops 1 for every 2 across, so it reaches \(y=0\) at \(x=6\).
+q: A square with area 16 is rotated by 45° about its center. What is the area of the shape covered by both the old and the new square? It is \(a\sqrt2-b\). What is \(a+b\)?
+fig: .O 0,0; .A 2.8284@45; .B 2.8284@135; .C 2.8284@225; .D 2.8284@315; .E 2.8284@0; .F 2.8284@90; .G 2.8284@180; .H 2.8284@270; poly ABCD; dash EFGHE; dot O
+a: 64
+h: The shape is a regular octagon. Find one of the cut-off corners.
+s: Each cut-off corner has legs \(x\) with \(2x+x\sqrt2=4\), so \(x=4-2\sqrt2\). The area is \(16-2x^2=16-2(24-16\sqrt2)=32\sqrt2-32\). So \(a+b=64\).
+q: \(P\) is inside a 40° angle with corner \(O\), and \(OP=8\). \(P\) is reflected over each side of the angle to make \(Q\) and \(R\). How many degrees is \(\angle QOR\)?
+fig: O 0,0; .A 9@0; .B 9@40; P 8@15; Q 8@65; R 8@-15; seg OA; seg OB; dash OP; dash OQ; dash OR; dot PQR
+a: 80
+h: Each reflection makes two equal angles at \(O\).
+s: The angle between \(\overline{OQ}\) and \(\overline{OR}\) is twice the 40° angle: 80.
 
 @ch 17
 title: Analytic Geometry
 pages: 435–477
 rev: 475
 sec: Lines; Circles; Basic Analytic Geometry Problems; Proofs with Analytic Geometry; Distance Between a Point and a Line; Advanced Analytic Geometry Problems
+bk: 17.1|1|9|443–444; 17.2|1|4|446; 17.3|1|5|452; 17.4|1|4|460–461; 17.5|1|5|465–466; 17.6|1|8|472–473; RE|27|48|475–476; CH|49|57|476–477
 hook: Put a figure on a grid, and geometry problems turn into algebra problems.
 idea: Lines and slope :: The slope through two points is \(\frac{y_2-y_1}{x_2-x_1}\). Parallel lines have equal slopes. Slopes of perpendicular lines multiply to \(-1\).
 eg: Find the slope through \((1,2)\) and \((4,8)\), and the slope of a perpendicular line. >> The slope is \(\frac63=2\). A perpendicular line has slope \(-\frac12\).
@@ -936,6 +2457,7 @@ step: Group the terms: \((x^2-6x)+(y^2+4y)=12\).
 step: Complete each square by adding 9 and 4 to both sides: \((x-3)^2+(y+2)^2=25\).
 step: The center is \((3,-2)\) and the radius is 5.
 warn: Watch the signs in a circle's equation. \((y+1)^2\) means the center's \(y\)-coordinate is \(-1\). And the right side is \(r^2\), not \(r\).
+set: Quick check
 q: How far apart are \((-2,1)\) and \((4,9)\)?
 a: 10
 h: Find the change in \(x\) and the change in \(y\).
@@ -957,6 +2479,96 @@ q: How far is the point \((3,1)\) from the line \(5x+12y-1=0\)?
 a: 2
 h: Plug the point into \(\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}\).
 s: \(\frac{|15+12-1|}{13}=\frac{26}{13}=2\).
+set: Practice 1
+q: How far apart are \((1,2)\) and \((6,14)\)?
+a: 13
+h: Use the Pythagorean theorem.
+s: \(\sqrt{5^2+12^2}=13\).
+q: The midpoint of the segment from \((2,7)\) to \((10,1)\) is \((a,b)\). What is \(a+b\)?
+a: 10
+h: Average the coordinates.
+s: The midpoint is \((6,4)\), and \(6+4=10\).
+q: What is the slope of the line through \((1,3)\) and \((4,15)\)?
+a: 4
+h: Rise over run.
+s: \(\frac{15-3}{4-1}=\frac{12}3=4\).
+q: What is the radius of the circle \((x-2)^2+(y+5)^2=49\)?
+a: 7
+h: The right side is \(r^2\).
+s: \(r^2=49\), so \(r=7\).
+q: What is the slope of a line parallel to \(y=-3x+8\)?
+a: -3
+h: Parallel lines have equal slopes.
+s: The slope is the same: \(-3\).
+set: Practice 2
+q: What is the center of the circle \((x+3)^2+(y-1)^2=16\)?
+c: *\((-3,1)\) || \((3,-1)\) || \((3,1)\) || \((-3,-1)\)
+h: What makes each part equal to 0?
+s: \(x=-3\) and \(y=1\), so it is \((-3,1)\).
+q: A line passes through \((0,6)\) and \((9,0)\). What is the slope of a line perpendicular to it? (Give a fraction or a decimal.)
+a: 3/2
+h: Find the slope, then flip it and change the sign.
+s: The slope is \(-\frac23\), so the perpendicular slope is \(\frac32\).
+q: What is the area of the triangle with corners \((1,1)\), \((9,1)\) and \((4,7)\)?
+fig: A 1,1; B 9,1; C 4,7; .D 4,1; poly ABC; dash CD; right CDB
+a: 24
+h: One side is flat.
+s: The base is 8 and the height is 6: \(\frac12\cdot8\cdot6=24\).
+q: How far is the point \((5,5)\) from the line \(3x+4y=10\)?
+a: 5
+h: Use \(\frac{|ax+by-c|}{\sqrt{a^2+b^2}}\).
+s: \(\frac{|15+20-10|}5=5\).
+q: What is the radius of the circle \(x^2+y^2+10x-6y=2\)?
+a: 6
+h: Complete the square twice.
+s: \((x+5)^2+(y-3)^2=2+25+9=36\), so the radius is 6.
+set: Mixed
+q: The points \((1,2)\), \((3,8)\) and \((6,k)\) are on one line. What is \(k\)?
+a: 17
+h: Find the slope first.
+s: The slope is 3, so from \(x=3\) to \(x=6\), \(y\) goes up 9: \(k=17\).
+q: Three corners of a parallelogram \(ABCD\) are \(A(0,0)\), \(B(7,1)\) and \(C(9,6)\). \(D\) is \((a,b)\). What is \(a+b\)?
+fig: A 0,0; B 7,1; C 9,6; .D 2,5; seg AB; seg BC; dash CD; dash DA; dot ABC
+a: 7
+h: Going from \(B\) to \(C\) is the same move as from \(A\) to \(D\).
+s: \(D=(2,5)\), and \(2+5=7\).
+q: A circle has center \((3,4)\) and passes through the origin. Where else does it cross the \(x\)-axis? Give the \(x\)-coordinate.
+fig: C 3,4; O 0,0; .P 6,0; .X -3,0; .Y 9,0; circ C 5; seg XY; dash CO; dot COP
+a: 6
+h: Use symmetry around the center.
+s: \((x-3)^2+16=25\) gives \(x=0\) or \(x=6\).
+q: The line \(3x+4y=24\) makes a triangle with the two axes. What is its perimeter?
+fig: .O 0,0; .A 8,0; .B 0,6; poly OAB; right AOB; t OA 8; t OB 6
+a: 24
+h: Find where the line crosses each axis.
+s: It crosses at \((8,0)\) and \((0,6)\). The sides are 6, 8 and 10, and they add to 24.
+q: Which point is the same distance from \((0,0)\), \((8,0)\) and \((0,6)\)?
+c: *\((4,3)\) || \((3,4)\) || \((4,4)\) || \((2,2)\)
+h: The three points make a right triangle.
+s: It is the midpoint of the hypotenuse: \((4,3)\).
+set: Challenge
+q: How many points with whole-number coordinates (they can be negative or zero) are on the circle \(x^2+y^2=25\)?
+a: 12
+h: Use 0, 5 and 3, 4.
+s: There are 4 from \((0,\pm5)\) and \((\pm5,0)\), and 8 from 3 and 4: 12.
+q: What is the area of the quadrilateral with corners \((0,0)\), \((6,1)\), \((7,5)\) and \((2,6)\)?
+fig: A 0,0; B 6,1; C 7,5; D 2,6; poly ABCD; dash AC
+a: 27.5
+h: Cut it from \((0,0)\) to \((7,5)\). A triangle with corners \((0,0)\), \((a,b)\), \((c,d)\) has area \(\frac12|ad-bc|\).
+s: The two triangles have areas \(\frac12|30-7|=11.5\) and \(\frac12|42-10|=16\), and \(11.5+16=27.5\).
+q: The line \(y=x+k\), with \(k>0\), is tangent to the circle \(x^2+y^2=18\). What is \(k\)?
+a: 6
+h: The distance from the center to the line equals the radius.
+s: \(\frac{k}{\sqrt2}=\sqrt{18}\), so \(k=\sqrt{36}=6\).
+q: \(P\) moves so that its distance from \((0,0)\) is always twice its distance from \((6,0)\). Its path is a circle. What is the radius?
+a: 4
+h: Find the two points on the \(x\)-axis.
+s: They are \((4,0)\) and \((12,0)\), the ends of a diameter. The radius is \(8\div2=4\).
+q: What is the shortest distance from the point \((9,12)\) to the circle \(x^2+y^2=36\)?
+fig: O 0,0; P 9,12; .A 3.6,4.8; circ O 6; seg OP; dot OPA; t- OA 6; t AP ?
+a: 9
+h: Find the distance to the center first.
+s: It is \(\sqrt{81+144}=15\) from the center, so \(15-6=9\).
 
 @ch 18
 title: Introduction to Trigonometry
@@ -964,6 +2576,7 @@ pages: 478–504
 rev: 501
 widget: trig
 sec: Trigonometry and Right Triangles; Not Just For Right Triangles; Law of Sines and Law of Cosines
+bk: 18.1|1|7|487–488; 18.2|1|5|494; 18.3|1|7|499–500; RE|24|36|501–502; CH|37|52|503–504
 hook: All right triangles with a 40° angle are similar, so their side ratios never change. Trigonometry gives those ratios names.
 idea: Sine, cosine, tangent :: In a right triangle, \(\sin\theta=\frac{\text{opposite}}{\text{hypotenuse}}\), \(\cos\theta=\frac{\text{adjacent}}{\text{hypotenuse}}\) and \(\tan\theta=\frac{\text{opposite}}{\text{adjacent}}\).
 eg: In a 3-4-5 triangle, \(\theta\) is across from the side of length 3. Find all three values. >> \(\sin\theta=\frac35\), \(\cos\theta=\frac45\), \(\tan\theta=\frac34\).
@@ -983,6 +2596,7 @@ step: \(BC\) is across from \(A\), and \(AC\) is across from \(B\). Use the Law 
 step: \(\frac{6}{1/2}=12\), so \(AC=12\sin45^\circ\).
 step: \(AC=12\cdot\frac{\sqrt2}{2}=6\sqrt2\).
 warn: "Opposite" and "adjacent" depend on which angle you use. If you use a calculator, set it to degrees.
+set: Quick check
 q: A right triangle has sides 5, 12 and 13. What is the tangent of its smallest angle? (Give a fraction.)
 a: 5/12
 h: The smallest angle is across from the shortest side.
@@ -1004,12 +2618,103 @@ q: In \(\triangle ABC\), \(\angle A=30^\circ\) and \(BC=10\). What is the radius
 a: 10
 h: \(\frac{a}{\sin A}=2R\).
 s: \(2R=\frac{10}{1/2}=20\), so \(R=10\).
+set: Practice 1
+q: A right triangle has legs 8 and 15. What is the sine of the angle across from the side of length 8? (Give a fraction.)
+fig: .A 0,0; .B 15,0; .C 15,8; poly ABC; right ABC; ang BAC θ; t AB 15; t BC 8; t AC 17
+a: 8/17
+h: Opposite over hypotenuse.
+s: The hypotenuse is 17, so the sine is \(\frac8{17}\).
+q: What is \(\tan30^\circ\cdot\tan60^\circ\)?
+a: 1
+h: Use a 30-60-90 triangle with sides 1, \(\sqrt3\) and 2.
+s: \(\frac1{\sqrt3}\cdot\sqrt3=1\).
+q: \(\sin\theta=\frac35\), and \(\theta\) is acute. What is \(\cos\theta\)? (Give a fraction.)
+a: 4/5
+h: Draw a 3-4-5 triangle.
+s: The adjacent side is 4, so \(\cos\theta=\frac45\).
+q: In a right triangle, one angle is 30° and the hypotenuse is 14. How long is the side across from the 30° angle?
+a: 7
+h: \(\sin30^\circ=\frac12\).
+s: \(14\cdot\frac12=7\).
+q: Which is equal to \(\sin20^\circ\)?
+c: *\(\cos70^\circ\) || \(\cos20^\circ\) || \(\sin70^\circ\) || \(\tan70^\circ\)
+h: Use the other acute angle of the right triangle.
+s: The angles 20° and 70° are complementary, so it is \(\cos70^\circ\).
+set: Practice 2
+q: Two sides of a triangle are 5 and 8, and the angle between them is 60°. How long is the third side?
+fig: .A 0,0; .B 8,0; .C 5@60; poly ABC; ang BAC 60°; t AB 8; t AC 5; t BC ?
+a: 7
+h: Use the Law of Cosines.
+s: \(25+64-2\cdot5\cdot8\cdot\frac12=49\), so it is 7.
+q: Two sides of a triangle are 12 and 9, and the angle between them is 150°. What is its area?
+fig: .A 0,0; .B 12,0; .C 9@150; poly ABC; ang BAC; t AB 12; t AC 9
+a: 27
+h: Use \(\frac12ab\sin C\).
+s: \(\sin150^\circ=\frac12\), so \(\frac12\cdot12\cdot9\cdot\frac12=27\).
+q: What is \(\cos120^\circ\)? (Give a fraction or a decimal.)
+a: -1/2
+h: Use the unit circle. 120° is on the left side.
+s: It is the opposite of \(\cos60^\circ\): \(-\frac12\).
+q: In \(\triangle ABC\), \(\sin A=\frac14\), \(\sin B=\frac13\) and \(BC=6\). What is \(AC\)?
+a: 8
+h: Use the Law of Sines.
+s: \(\frac{6}{1/4}=\frac{AC}{1/3}\), so \(AC=24\cdot\frac13=8\).
+q: What is \((\sin25^\circ)^2+(\cos25^\circ)^2\)?
+a: 1
+h: It is the same for every angle.
+s: By the Pythagorean theorem on the unit circle, it is always 1.
+set: Mixed
+q: A ramp rises 1 foot for every 10 feet along the ramp itself. What is the sine of the angle it makes with the ground? (Give a fraction or a decimal.)
+a: 1/10
+h: The ramp is the hypotenuse.
+s: Opposite over hypotenuse is \(\frac1{10}\).
+q: You stand 40 feet from a tree and look up at a 45° angle to see the top. Your eyes are 5 feet above the ground. How many feet tall is the tree?
+fig: .A 0,5; .B 40,5; .C 40,45; .D 0,0; .E 40,0; dash AB; seg AC; hiseg EC; seg DE; seg DA; ang BAC 45°; t DE 40; t- AD 5
+a: 45
+h: Find the height above your eyes first.
+s: \(40\cdot\tan45^\circ=40\), and \(40+5=45\).
+q: A triangle has sides 7, 8 and 13. How many degrees is its largest angle?
+a: 120
+h: Use the Law of Cosines on the side of length 13.
+s: \(\cos C=\frac{49+64-169}{2\cdot56}=-\frac12\), so the angle is 120°.
+q: A regular hexagon with side 4 has a short diagonal, joining two corners with one corner between them. The length is \(k\sqrt3\). What is \(k\)?
+fig: .A 4@0; .B 4@60; .C 4@120; .D 4@180; .E 4@240; .F 4@300; poly ABCDEF; hiseg AC; t AB 4; ang CBA
+a: 4
+h: Use the Law of Cosines with a 120° angle.
+s: \(16+16-2\cdot16\cdot\left(-\frac12\right)=48\), and \(\sqrt{48}=4\sqrt3\). So \(k=4\).
+q: \(\tan\theta=\frac{5}{12}\), and \(\theta\) is acute. What is \(\sin\theta+\cos\theta\)? (Give a fraction.)
+a: 17/13
+h: Draw a 5-12-13 triangle.
+s: \(\frac5{13}+\frac{12}{13}=\frac{17}{13}\).
+set: Challenge
+q: In \(\triangle ABC\), \(AB=5\), \(BC=7\) and \(CA=8\). How many degrees is \(\angle A\)?
+a: 60
+h: Use the Law of Cosines on \(\overline{BC}\).
+s: \(\cos A=\frac{25+64-49}{80}=\frac12\), so \(\angle A=60^\circ\).
+q: How many angles \(\theta\) between 0° and 360° have \(\sin\theta=\frac13\)?
+a: 2
+h: Where on the unit circle is \(y=\frac13\)?
+s: The line \(y=\frac13\) crosses the unit circle at two points, so 2.
+q: A parallelogram has sides 5 and 8 and one angle of 60°. Its short diagonal is 7. What is the square of its long diagonal?
+fig: .A 0,0; .B 8,0; .D 5@60; .C 10.5,4.3301; poly ABCD; seg BD; dash AC; t AB 8; t AD 5; ang BAD
+a: 129
+h: Use the 120° angle.
+s: \(25+64-2\cdot40\cdot\left(-\frac12\right)=129\).
+q: What is \(\sin10^\circ\cdot\cos80^\circ+\cos10^\circ\cdot\sin80^\circ\)?
+a: 1
+h: Change \(\cos80^\circ\) and \(\sin80^\circ\) into functions of 10°.
+s: It becomes \((\sin10^\circ)^2+(\cos10^\circ)^2=1\).
+q: A triangle has a side of length 6 across from a 45° angle. The radius of the circle through its corners is \(k\sqrt2\). What is \(k\)?
+a: 3
+h: Use \(\frac a{\sin A}=2R\).
+s: \(2R=\frac6{\sin45^\circ}=6\sqrt2\), so \(R=3\sqrt2\) and \(k=3\).
 
 @ch 19
 title: Problem Solving Strategies in Geometry
 pages: 505–524
 after: Then work through the book's Challenge Problems, starting on page 521.
 sec: The Extra Line; Assigning Variables; Proofs
+bk: 19.1|1|4|509–510; 19.2|1|4|514; 19.3|1|5|520; CH|11|37|521–524
 hook: The final boss: hard problems that crack open when you draw one more line or name one more length.
 idea: The extra line :: Stuck? Add a line that makes something you know: a radius to a key point, a height, or a line parallel to a side.
 eg: A chord of length 16 lies in a circle of radius 10. How far is it from the center? >> Draw a radius to one end and a perpendicular to the chord. The right triangle has hypotenuse 10 and leg 8, so the distance is 6.
@@ -1027,6 +2732,7 @@ step: Draw the radii to the line and join the centers. The centers are \(9+4=13\
 step: Add one more line: through the small center, parallel to the ground. It makes a right triangle with hypotenuse 13 and one leg \(9-4=5\).
 step: The other leg is \(\sqrt{169-25}=12\), and that is the distance along the line.
 warn: Don't assume what you are trying to prove. Every step needs a reason that doesn't depend on the conclusion.
+set: Quick check
 q: A chord of length 24 lies in a circle of radius 13. How far is the chord from the center?
 a: 5
 h: Draw a radius to one end of the chord.
@@ -1050,6 +2756,104 @@ fig: A 0,3; B 0,0; C 4,0; D 11.2,9.6; poly ABCD; dash AC; right ABC; t AB 3; t B
 a: 36
 h: Draw \(\overline{AC}\).
 s: \(AC=5\), and 5-12-13 is a right triangle. The areas are \(6+30=36\).
+set: Practice 1
+q: An isosceles triangle has sides 25, 25 and 14. How long is the altitude to the side of length 14?
+fig: .A 7,24; .B 0,0; .C 14,0; .D 7,0; poly ABC; dash AD; right ADC; t AB 25; t AC 25; t BC 14; t- AD ?
+a: 24
+h: The altitude cuts the base in half.
+s: \(\sqrt{25^2-7^2}=24\).
+q: A chord is 6 from the center of a circle with radius 10. How long is the chord?
+a: 16
+h: Draw a radius to one end of the chord.
+s: Half of the chord is \(\sqrt{100-36}=8\), so the chord is 16.
+q: A rectangle is twice as long as it is wide, and its area is 98. How long is it?
+a: 14
+h: Call the width \(x\).
+s: \(2x^2=98\) gives \(x=7\), so the length is 14.
+q: A right triangle has sides \(x\), \(x+1\) and 5, where 5 is the longest. What is \(x\)?
+a: 3
+h: Use the Pythagorean theorem.
+s: \(x^2+(x+1)^2=25\) works for \(x=3\).
+q: A trapezoid has bases 10 and 16, a height of 4, and two equal legs. How long is each leg?
+fig: .A 0,0; .B 16,0; .C 13,4; .D 3,4; .H 3,0; .K 13,0; poly ABCD; dash DH; dash CK; right DHB; t CD 10; t AB 16; t AD ?
+a: 5
+h: Drop altitudes from the ends of the short base.
+s: Each end piece is 3, and \(\sqrt{3^2+4^2}=5\).
+set: Practice 2
+q: In quadrilateral \(ABCD\), \(\angle A=\angle C=90^\circ\). \(AB=7\), \(AD=24\) and \(BC=15\). What is \(CD\)?
+fig: A 0,0; B 7,0; D 0,24; C 16,12; poly ABCD; dash BD; right BAD; right BCD; t AB 7; t AD 24; t BC 15; t CD ?
+a: 20
+h: Draw \(\overline{BD}\).
+s: \(BD=25\), so \(CD=\sqrt{625-225}=20\).
+q: The sides of a right triangle are \(x\), \(x+7\) and \(x+8\). What is \(x\)?
+a: 5
+h: \(x+8\) is the hypotenuse.
+s: \(x^2+(x+7)^2=(x+8)^2\) gives \(x^2-2x-15=0\), so \(x=5\).
+q: A square has its corners on the sides of a larger square. It cuts each side of the larger square into pieces 5 and 12. What is the area of the smaller square?
+fig: .A 0,0; .B 17,0; .C 17,17; .D 0,17; .E 5,0; .F 17,5; .G 12,17; .H 0,12; poly ABCD; shade EFGH; t AE 5; t EB 12
+a: 169
+h: Each cut-off corner is a right triangle.
+s: The side is \(\sqrt{25+144}=13\), so the area is 169.
+q: Two circles with radii 5 and 5 pass through each other's centers. How long is the segment between the two points where they cross? It is \(k\sqrt3\). What is \(k\)?
+fig: P 0,0; Q 5,0; A 5@60; B 5@-60; circ P 5; circ Q 5; seg AB; dash PQ; dash PA; dash QA; dot PQAB
+a: 5
+h: Draw the triangle with the two centers and one crossing point.
+s: The triangle is equilateral with height \(\frac{5\sqrt3}2\). The segment is twice that, \(5\sqrt3\), so \(k=5\).
+q: A point inside a square with side 10 is joined to all four corners. The triangle on the top side has area 18. What is the area of the triangle on the bottom side?
+fig: .A 0,0; .B 10,0; .C 10,10; .D 0,10; P 4,6.4; poly ABCD; shade PCD; seg PA; seg PB; dot P
+a: 32
+h: Add the heights of these two triangles.
+s: The heights add to 10, so the two areas add to \(\frac12\cdot10\cdot10=50\). \(50-18=32\).
+set: Mixed
+q: Two trees are 15 and 8 meters tall and 24 meters apart. A bird flies straight from the top of one to the top of the other. How many meters does it fly?
+fig: .A 0,0; .B 0,15; .C 24,0; .D 24,8; .H 0,8; seg AC; seg AB; seg CD; hiseg BD; dash HD; right BHD; t AC 24; t AB 15; t CD 8; t BD ?
+a: 25
+h: Draw a flat line from the top of the short tree.
+s: The right triangle has legs 24 and \(15-8=7\), so the distance is 25.
+q: A path 2 meters wide goes all the way around a square garden. The path has area 96 square meters. How long is one side of the garden?
+a: 10
+h: Call the side \(x\). The outside square has side \(x+4\).
+s: \((x+4)^2-x^2=8x+16=96\), so \(x=10\).
+q: A triangle has area 20, and two of its sides are 5 and 10. The angle between them is acute. What is the sine of that angle? (Give a fraction or a decimal.)
+a: 4/5
+h: Use \(\frac12ab\sin C\).
+s: \(\frac12\cdot5\cdot10\cdot\sin C=20\), so \(\sin C=\frac{20}{25}=\frac45\).
+q: A rectangle is folded along its diagonal. One side is 8, the other is 6. How far is each of the two loose corners from the fold? (Give a decimal.)
+fig: .A 0,0; .B 8,0; .C 8,6; .D 0,6; .H 5.12,3.84; poly ABCD; seg AC; dash BH; right BHC; t AB 8; t BC 6; t- BH ?
+a: 4.8
+h: Find the altitude to the diagonal.
+s: The diagonal is 10, and \(\frac{6\cdot8}{10}=4.8\).
+q: In \(\triangle ABC\), \(AB=13\), \(AC=20\) and the altitude from \(A\) is 12 and lies inside the triangle. What is \(BC\)?
+fig: B 0,0; C 21,0; A 5,12; D 5,0; poly ABC; dash AD; right ADC; t AB 13; t AC 20; t- AD 12; t BC ?
+a: 21
+h: The altitude makes two right triangles.
+s: The pieces are 5 and 16, so \(BC=21\).
+set: Challenge
+q: A circle is drawn inside a rhombus with diagonals 30 and 40, touching all four sides. What is its radius?
+fig: .A -20,0; .B 0,-15; .C 20,0; .D 0,15; O 0,0; poly ABCD; dash AC; dash BD; circ O 12; dot O
+a: 12
+h: Look at one of the four right triangles.
+s: Its legs are 15 and 20 and its hypotenuse is 25. The radius is its altitude: \(\frac{15\cdot20}{25}=12\).
+q: In square \(ABCD\) with side 12, \(E\) is the midpoint of \(\overline{BC}\), and \(\overline{AE}\) meets \(\overline{BD}\) at \(F\). What is the area of \(\triangle BEF\)?
+fig: A 0,0; B 12,0; C 12,12; D 0,12; E 12,6; F 8,4; poly ABCD; seg AE; seg BD; shade BEF; t AB 12
+a: 12
+h: Triangles \(BEF\) and \(DAF\) are similar.
+s: The ratio is \(6:12\), so the height from \(F\) to \(\overline{BC}\) is \(\frac13\cdot12=4\). The area is \(\frac12\cdot6\cdot4=12\).
+q: Three circles of radius 1 fit in a row inside a rectangle, each touching the next and the long sides. The two at the ends touch the short sides. What is the area inside the rectangle but outside the circles?
+fig: .A 0,0; .B 6,0; .C 6,2; .D 0,2; .O 1,1; .P 3,1; .Q 5,1; shade ABCD; disk O 1; disk P 1; disk Q 1
+c: *\(12-3\pi\) || \(12-\pi\) || \(6-3\pi\) || \(18-3\pi\)
+h: Find the size of the rectangle.
+s: The rectangle is 6 by 2, so the area is \(12-3\pi\).
+q: In \(\triangle ABC\), \(\angle C=90^\circ\), \(AC=6\) and \(BC=8\). A half circle has its diameter on \(\overline{BC}\), starts at \(C\) and is tangent to \(\overline{AB}\). What is its radius?
+fig: C 0,0; B 8,0; A 0,6; O 3,0; .T 4.8,2.4; poly ABC; sector O 3 0 180; dash OT; dash OA; dot O; right ACB; t AC 6; t AB 10
+a: 3
+h: Join the center to \(A\) and add areas.
+s: Let the center be \(O\). \(\triangle ACO+\triangle ABO=\frac12\cdot6r+\frac12\cdot10r=24\), so \(r=3\).
+q: In \(\triangle ABC\), \(\angle B\) is twice \(\angle C\). \(AB=4\) and \(BC=5\). What is \(AC\)?
+fig: B 0,0; C 5,0; A 0.5,3.9686; D 2.5,2.2048; poly ABC; seg BD; t AB 4; t BC 5
+a: 6
+h: Draw the bisector of \(\angle B\) and find similar triangles.
+s: Let \(\overline{BD}\) be the bisector. \(\triangle ABD\sim\triangle ACB\), so \(AB^2=AD\cdot AC\). Also \(BD=DC\) and \(\frac{BD}{BC}=\frac{AB}{AC}\), so \(DC=\frac{20}{AC}\) and \(AD=\frac{16}{AC}\). Adding, \(AC=\frac{36}{AC}\), so \(AC=6\).
 </script>
 
 <script>
@@ -1059,14 +2863,15 @@ const CH=[];
 {let cur,q,tgt;
 for(const line of document.getElementById('book').textContent.split('\n')){
   const t=line.trim();if(!t)continue;
-  if(t.startsWith('@ch')){tgt=null;cur={n:+t.slice(3),ideas:[],steps:[],qs:[]};CH.push(cur);continue}
+  if(t.startsWith('@ch')){tgt=null;cur={n:+t.slice(3),ideas:[],steps:[],sets:[],qs:[]};CH.push(cur);continue}
   const i=t.indexOf(':'),k=t.slice(0,i),v=t.slice(i+1).trim();
   if(k==='idea'){const[a,b]=v.split('::');cur.ideas.push(tgt={t:a.trim(),d:b.trim()})}
   else if(k==='fig')tgt.fig=v;
   else if(k==='ex'){cur.ex=v;tgt=cur}
   else if(k==='eg'){const[a,b]=v.split('>>');cur.ideas[cur.ideas.length-1].eg={p:a.trim(),s:b.trim()}}
   else if(k==='step')cur.steps.push(v);
-  else if(k==='q'){q=tgt={q:v,ch:cur.n};cur.qs.push(q)}
+  else if(k==='set')cur.sets.push(v);
+  else if(k==='q'){q=tgt={q:v,ch:cur.n,set:cur.sets.length-1};cur.qs.push(q)}
   else if(k==='c'){const c=v.split('||').map(s=>s.trim());q.ans=c.findIndex(s=>s.startsWith('*'));q.c=c.map(s=>s.replace(/^\*/,''))}
   else if(k==='a'||k==='h'||k==='s')q[k]=v;
   else cur[k]=v;
@@ -1078,11 +2883,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const KEY='geometry-quest-v1';
 let P={done:{},xp:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)P=s}catch(e){}
+if(!P.sets)P.sets={};if(!P.book)P.book={};
+/* set 0 lives in P.done (older saves), later sets in P.sets['chapter-set'] */
+const setRes=(n,k)=>k?P.sets[n+'-'+k]:P.done[n];
+const chStars=c=>c.sets.reduce((a,_,k)=>a+((setRes(c.n,k)||{}).stars||0),0),chMax=c=>c.sets.length*3;
+const bookOf=c=>c.bk.split(';').map(g=>{const[t,a,b,p]=g.trim().split('|'),ex=t.includes('.');return{t:ex?'Exercises '+t+': '+c.sec.split(';')[t.split('.')[1]-1].trim():t==='RE'?'Review Problems':'Challenge Problems',p,ids:Array.from({length:b-a+1},(_,i)=>(ex?t:c.n)+'.'+(+a+i))}});
+const ticked=ids=>ids.filter(i=>P.book[i]).length,pps=p=>(p.includes('–')?'pages ':'page ')+p;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const starsFor=(c,t)=>c===t?3:c>=t-1?2:c>=Math.ceil(t/2)?1:0;
 const starHTML=(n,cls='stars')=>`<span class="${cls}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')}</span>`;
-const totalStars=()=>Object.values(P.done).reduce((a,d)=>a+d.stars,0);
-const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>P.done[c.n].stars<3)||CH[0]);
+const totalStars=()=>CH.reduce((a,c)=>a+chStars(c),0);
+const nextCh=()=>(CH.find(c=>!P.done[c.n])||CH.find(c=>chStars(c)<chMax(c))||CH[0]);
 function stats(){$('xp').textContent=P.xp;$('st').textContent=totalStars()}
 function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
 function val(s){s=String(s).trim().replace(/[\s,$%°]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+=/i,'');
@@ -1102,7 +2913,7 @@ function mapSVG(){
   const nx=nextCh().n;
   const nodes=pts.map(p=>{const dn=P.done[p.c.n],cur=p.c.n===nx;
     const fill=dn?'#ffd43b':cur?'#ffffff':'#8453c9',tc=dn||cur?'#141a3a':'#ffffff';
-    const st=dn?[0,1,2].map(i=>`<text x="${p.x-14+i*14}" y="${p.y+38}" font-size="13" text-anchor="middle" fill="${i<dn.stars?'#ffd43b':'rgba(255,255,255,.3)'}">★</text>`).join(''):'';
+    const sn=chStars(p.c),st=dn?`<text x="${p.x}" y="${p.y+39}" font-size="13" font-weight="600" text-anchor="middle" fill="#ffd43b">★ ${sn}/${chMax(p.c)}</text>`:'';
     return `<g class="node" tabindex="0" role="link" data-ch="${p.c.n}" aria-label="Chapter ${p.c.n}: ${esc(p.c.title)}">
       ${cur?`<circle cx="${p.x}" cy="${p.y}" r="30" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="4 5"/>`:''}
       <circle class="ring" cx="${p.x}" cy="${p.y}" r="22" fill="${fill}" stroke="${dn||cur?'#ffffff':'rgba(255,255,255,.55)'}" stroke-width="2"/>
@@ -1121,7 +2932,7 @@ function home(){
   <section class="band blue"><div class="wrap hero">
     <div>
       <h1>Geometry Quest</h1>
-      <p class="lead">A guided path through <em>Introduction to Geometry</em>: 19 chapters, each with a short lesson, diagrams, a worked example and a 5-question quiz. Earn up to 3 stars per chapter.</p>
+      <p class="lead">A guided path through <em>Introduction to Geometry</em>: 19 chapters, each with a short lesson, diagrams, a worked example and 25 quiz questions in sets of five. Earn up to 3 stars per set.</p>
       <div style="margin-top:18px;font-weight:600">${done} of ${CH.length} chapters complete</div>
       <div class="bar"><i style="width:${done/CH.length*100}%"></i></div>
       <div class="cta">
@@ -1134,19 +2945,19 @@ function home(){
   </div></section>
   <section class="band"><div class="wrap">
     ${UNITS.map((u,ui)=>`<div class="unit"><div class="unit-h"><h2>Unit ${ui+1}: ${u.n}</h2><span>${u.d}</span></div>
-      <div class="grid">${u.ch.map(k=>{const c=CH[k-1],dn=P.done[k];return `<button class="card" data-ch="${k}">
+      <div class="grid">${u.ch.map(k=>{const c=CH[k-1];return `<button class="card" data-ch="${k}">
         <div class="n">Chapter ${k}</div><h3>${esc(c.title)}</h3>
-        <div class="meta"><span>Book pp. ${esc(c.pages)}</span>${starHTML(dn?dn.stars:0)}</div></button>`}).join('')}</div></div>`).join('')}
+        <div class="meta"><span>Book pp. ${esc(c.pages)}</span><span><span class="st1">★</span> ${chStars(c)}/${chMax(c)}</span></div></button>`}).join('')}</div></div>`).join('')}
   </div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap">
     <h2>How to study with the book</h2>
     <div class="tips">
       <div><h3>Draw it yourself</h3><p>The book poses problems first. Copy each figure onto paper, mark what you know, and try it before you read the solution.</p></div>
       <div><h3>Take hints one at a time</h3><p>Stuck on a quiz question? Open the hint, think again, and only then check. A hint costs you 5 of the 10 XP.</p></div>
-      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that chapter's quiz a few days later. You've mastered it when you can solve it on your own.</p></div>
-      <div><h3>Finish with the book's problems</h3><p>After each quiz, do the Review Problems at the end of the chapter, then try the Challenge Problems.</p></div>
+      <div><h3>Come back in a week</h3><p>If you needed the solution, retry that quiz set a few days later. You've mastered it when you can solve it on your own.</p></div>
+      <div><h3>Finish with the book's problems</h3><p>Each chapter's Book problems tab lists every exercise, review and challenge problem by number and page. Solve them in the book and tick them off.</p></div>
     </div>
-    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use the quiz as an exit ticket.</p>
+    <p class="note">For teachers: each chapter card lists the book's page range and sections, so you can assign the reading, then use a quiz set as an exit ticket.</p>
   </div></section>`;
   $('goNext').onclick=()=>go('ch-'+n.n);
   $('goMix').onclick=()=>go('review');
@@ -1162,12 +2973,13 @@ function chTop(c,tab){
     <p class="hook">${esc(c.hook)}</p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab==='learn'}" id="tLearn">Learn</button>
-      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quiz${P.done[c.n]?' · best '+P.done[c.n].best+'/5':''}</button>
+      <button role="tab" aria-selected="${tab==='quiz'}" id="tQuiz">Quizzes${chStars(c)?` · ★ ${chStars(c)}/${chMax(c)}`:''}</button>
+      <button role="tab" aria-selected="${tab==='book'}" id="tBook">Book problems</button>
       <button class="sec" id="tHome" style="color:#fff">Quest map</button>
     </div>
   </div></section>`;
 }
-function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tHome').onclick=()=>go('home')}
+function bindTop(c){$('tLearn').onclick=()=>go('ch-'+c.n);$('tQuiz').onclick=()=>go('ch-'+c.n+'-quiz');$('tBook').onclick=()=>go('ch-'+c.n+'-book');$('tHome').onclick=()=>go('home')}
 function learn(c){
   app.innerHTML=chTop(c,'learn')+`
   <section class="band"><div class="wrap">
@@ -1183,10 +2995,10 @@ function learn(c){
         <div class="warn"><h3>Watch out</h3><p>${esc(c.warn)}</p></div>
         <div class="book"><h3>In the book</h3><p>Read pages ${esc(c.pages)}. Sections:</p>
           <p>${c.sec.split(';').map((s,i)=>`${c.n}.${i+1} ${esc(s.trim())}`).join('<br>')}</p>
-          <p class="small">${c.after?esc(c.after):`After the quiz, try the Review Problems, starting on page ${esc(c.rev)}.`}</p></div>
+          <p class="small">${c.after?esc(c.after):`After the quizzes, try the Review Problems, starting on page ${esc(c.rev)}.`}</p><button class="ghost" id="toBook">Book problem checklist</button></div>
       </div>
     </div>
-    <div class="go"><button class="pri" id="startQ">Start the quiz: 5 questions</button>
+    <div class="go"><button class="pri" id="startQ">Go to the quizzes: ${c.qs.length} questions</button>
       ${c.n<CH.length?`<button class="ghost" id="skip">Next chapter: ${esc(CH[c.n].title)}</button>`:''}</div>
   </div></section>`;
   bindTop(c);
@@ -1197,6 +3009,7 @@ function learn(c){
   const egs=[...app.querySelectorAll('.egb')],tog=(b,open)=>{b.nextElementSibling.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide solution':'Show solution'};
   egs.forEach(b=>b.onclick=()=>tog(b,b.nextElementSibling.hidden));
   $('allEg').onclick=()=>{const open=egs.some(b=>b.nextElementSibling.hidden);egs.forEach(b=>tog(b,open));$('allEg').textContent=open?'Hide all solutions':'Show all solutions'};
+  $('toBook').onclick=()=>go('ch-'+c.n+'-book');
   $('startQ').onclick=()=>go('ch-'+c.n+'-quiz');
   if($('skip'))$('skip').onclick=()=>go('ch-'+(c.n+1));
   if(c.widget)W[c.widget].init();
@@ -1342,10 +3155,27 @@ function figure(src){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function newSession(mode,qs){return{mode,qs:qs.map(q=>({ch:q.ch,i:CH[q.ch-1].qs.indexOf(q),perm:q.c?shuffle(q.c.map((_,k)=>k)):null,res:null,hint:false,input:''})),at:0,done:false}}
 const qOf=s=>CH[s.ch-1].qs[s.i];
-function quiz(c){
-  const mode=c?'ch-'+c.n:'review';
+const SETD={'Quick check':'The main ideas of the chapter','Practice 1':'One skill at a time','Practice 2':'More skills from the chapter','Practice 3':'A bit further','Mixed':'Word problems and combined skills','Challenge':'Harder problems that take some thought'};
+function pickSet(c){
+  app.innerHTML=chTop(c,'quiz')+`<section class="band"><div class="wrap"><div class="unit-h"><h2>Pick a set</h2><span>Five questions each. Start with the Quick check.</span></div>
+    <div class="grid">${c.sets.map((n,k)=>{const r=setRes(c.n,k);return `<button class="card" data-set="${k}"><div class="n">Set ${k+1}</div><h3>${esc(n)}</h3><p class="sd">${SETD[n]}</p>
+      <div class="meta"><span>${r?`Best ${r.best}/5`:'Not tried yet'}</span>${starHTML(r?r.stars:0)}</div></button>`}).join('')}</div></div></section>`;
+  bindTop(c);math(app);
+  app.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>go('ch-'+c.n+'-quiz-'+(+b.dataset.set+1)));
+}
+function book(c){
+  const gs=bookOf(c),all=gs.flatMap(g=>g.ids);
+  app.innerHTML=chTop(c,'book')+`<section class="band"><div class="wrap"><div class="unit-h"><h2>Problems in the book</h2><span id="bkT"></span></div>
+    <p style="max-width:44em">Solve these in your copy of the book. Tap a number when you have finished it. Tap again to undo.</p>
+    ${gs.map((g,i)=>`<div class="bk"><h3>${esc(g.t)}</h3><p class="small">Book ${pps(g.p)} · <span id="bk${i}"></span></p><div class="bkn">${g.ids.map(d=>`<button data-b="${d}" aria-pressed="${!!P.book[d]}">${d}</button>`).join('')}</div></div>`).join('')}</div></section>`;
+  bindTop(c);math(app);
+  const upd=()=>{$('bkT').textContent=`${ticked(all)} of ${all.length} done`;gs.forEach((g,i)=>$('bk'+i).textContent=`${ticked(g.ids)} of ${g.ids.length} done`)};upd();
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const d=b.dataset.b;if(P.book[d])delete P.book[d];else P.book[d]=1;b.setAttribute('aria-pressed',!!P.book[d]);save();upd()});
+}
+function quiz(c,k){
+  const mode=c?'ch-'+c.n+'-'+k:'review';
   if(!S||S.mode!==mode){
-    if(c)S=newSession(mode,c.qs);
+    if(c){S=newSession(mode,c.qs.filter(q=>q.set===k));S.k=k}
     else{const pool=Object.keys(P.done).length>=3?CH.filter(x=>P.done[x.n]).flatMap(x=>x.qs):CH.flatMap(x=>x.qs);S=newSession(mode,shuffle(pool).slice(0,10))}
   }
   const top=c?chTop(c,'quiz'):`<section class="band blue ch-top"><div class="wrap"><div class="kick">Mixed review · 10 questions</div><h1>Mixed review</h1>
@@ -1376,7 +3206,7 @@ function question(c){
       <p>The answer is <b>${esc(q.c?q.c[q.ans]:q.a)}</b>.</p><p>${esc(q.s)}</p></div>`;
   else if(s.tries)fb=`<div class="fb try" role="status"><strong class="pop">${esc(s.nudge)}</strong><p>${q.c?'Pick another answer.':'Change your answer and check again.'}${s.hint?'':' A hint might help!'}</p></div>`;
   a.innerHTML=`<div class="dots" aria-label="Question ${S.at+1} of ${S.qs.length}">${dots}</div>
-    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):''}</div>
+    <div class="qbox"><div class="from">Question ${S.at+1} of ${S.qs.length}${S.mode==='review'?' · Chapter '+s.ch+': '+esc(CH[s.ch-1].title):' · '+esc(c.sets[S.k])}</div>
       <div class="qtext">${esc(q.q)}</div>${q.fig?figure(q.fig):''}${body}
       ${s.hint?`<div class="hint"><b>Hint:</b> ${esc(q.h)}</div>`:''}${fb}
       <div class="qact">${!fin?(s.hint?'':`<button class="ghost" id="hintB">Show a hint</button>`):`<button class="pri" id="nextB">${S.at<S.qs.length-1?'Next question':'See results'}</button>`}</div>
@@ -1390,7 +3220,7 @@ function question(c){
   if(q.c)a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>grade(+b.dataset.k===q.ans,b.dataset.k));
   else{$('nf').onsubmit=e=>{e.preventDefault();const v=$('ans').value;if(!v.trim()){$('ans').focus();return}const x=val(v);
       if(Number.isNaN(x)){$('ans').setCustomValidity('Type a number like 12, -3, 0.5 or 3/4');$('ans').reportValidity();return}
-      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=0.005),v)};
+      const t=val(q.a);grade(Math.abs(x-t)<1e-9||(/\./.test(v)&&!Number.isInteger(t)&&Math.abs(x-t)<=Math.min(.005,Math.abs(t)*.03)),v)};
     $('ans').oninput=e=>{e.target.setCustomValidity('');s.input=e.target.value;snap()};
     if(!fin){$('ans').focus({preventScroll:true});if(s.tries)$('ans').select()}}
   if($('hintB'))$('hintB').onclick=()=>{s.hint=true;question(c);snap()};
@@ -1400,27 +3230,30 @@ function question(c){
 function question2(c){S.done?results(c):question(c);snap()}
 function finish(c){
   S.done=true;const n=S.qs.filter(x=>x.res&&!x.tries).length;
-  if(c){const st=starsFor(n,5),old=P.done[c.n];if(!old||n>old.best)P.done[c.n]={best:n,stars:st};save();stats()}
+  if(c){const r={best:n,stars:starsFor(n,5)},old=setRes(c.n,S.k);if(!old||n>old.best){if(S.k)P.sets[c.n+'-'+S.k]=r;else P.done[c.n]=r}save();stats()}
 }
 function results(c){
   const n=S.qs.filter(x=>x.res&&!x.tries).length,n2=S.qs.filter(x=>x.res&&x.tries).length,t=S.qs.length,st=starsFor(n,t),a=$('qarea');
+  const nx=!c?null:S.k<c.sets.length-1?[c.sets[S.k+1],'ch-'+c.n+'-quiz-'+(S.k+2)]:c.n<CH.length?['Chapter '+(c.n+1),'ch-'+(c.n+1)]:null;
   const xp=S.qs.reduce((s,x)=>s+ptsOf(x),0);
   const msg=st===3?'Perfect score! You\'re a geometry champion! 🏆':st===2?'Great work, almost perfect! 🌟':st===1?'Good start! Review the misses and try again. 💪':'Keep going, you\'re learning! Reread the lesson and try again. 🌱';
   a.innerHTML=`<div class="res">
     <div class="big-stars">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
     <h2>${msg}</h2><p class="score">You got <b>${n} of ${t}</b> right on the first try${n2?` and ${n2} more on the second try`:''}, earning <b>${xp} XP</b>.</p><p class="small">Stars count first-try answers.</p>
-    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems, starting on page ${esc(c.rev)}.`}</p>`:''}
+    ${c?`<p class="small">${c.after?esc(c.after):`Next in the book: the Review Problems, starting on page ${esc(c.rev)}. Tick them off in the Book problems tab.`}</p>`:''}
     <div class="qact">
       <button class="ghost" id="again">${c?'Retry quiz':'New mixed set'}</button>
       ${c?`<button class="ghost" id="relearn">Review lesson</button>`:''}
-      ${c&&c.n<CH.length?`<button class="pri" id="nxt">Next: Chapter ${c.n+1}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
+      ${c?'<button class="ghost" id="setsB">All sets</button>':''}
+      ${nx?`<button class="pri" id="nxt">Next: ${nx[0]}</button>`:`<button class="pri" id="mapB">Quest map</button>`}
     </div>
     <div class="rev">${S.qs.map((x,i)=>{const q=qOf(x);return `<div class="${x.res?'':'no'}"><b>${i+1}. ${x.res?'✓':'✗'}</b> ${esc(q.q)}
       ${x.res?'':`<p style="margin:.4em 0 0"><b>Answer:</b> ${esc(q.c?q.c[q.ans]:q.a)}. ${esc(q.s)}</p>`}</div>`}).join('')}</div>
   </div>`;
-  $('again').onclick=()=>{S=null;quiz(c)};
+  $('again').onclick=()=>{const k=S.k;S=null;quiz(c,k)};
+  if($('setsB'))$('setsB').onclick=()=>go('ch-'+c.n+'-quiz');
   if($('relearn'))$('relearn').onclick=()=>go('ch-'+c.n);
-  if($('nxt'))$('nxt').onclick=()=>go('ch-'+(c.n+1));
+  if($('nxt'))$('nxt').onclick=()=>go(nx[1]);
   if($('mapB'))$('mapB').onclick=()=>go('home');
   if(st===3&&!S.boom){S.boom=1;confetti()}
   math(a);
@@ -1433,10 +3266,10 @@ function confetti(){const d=document.createElement('div');d.className='confetti'
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function route(){
   const h=location.hash.slice(1);let m;
-  if((m=h.match(/^ch-(\d+)(-quiz)?$/))&&CH[m[1]-1]){const c=CH[m[1]-1];if(m[2])quiz(c);else{learn(c)}}
+  if((m=h.match(/^ch-(\d+)(-quiz|-book)?(?:-(\d+))?$/))&&CH[m[1]-1]){const c=CH[m[1]-1],k=m[3]-1;if(m[2]==='-book')book(c);else if(!m[2])learn(c);else if(k>=0&&k<c.sets.length)quiz(c,k);else pickSet(c)}
   else if(h==='review')quiz(null);
   else home();
-  if(!(m&&m[2])&&h!=='review')S=S&&S.done?null:S;
+  if(!(m&&m[3])&&h!=='review')S=S&&S.done?null:S;
   stats();snap();
   window.scrollTo({top:0});
 }
